@@ -12,8 +12,11 @@ p :: proc()
   (package
     (package_name))
   (const_declaration
-    (identifier)
-    (procedure_type)))
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)))))
 
 ====================
 Simple procedure type (empty results)
@@ -29,9 +32,12 @@ p :: proc() -> ()
   (package
     (package_name))
   (const_declaration
-    (identifier)
-    (procedure_type
-      (procedure_result))))
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)
+        (procedure_results)))))
 
 ====================
 Diverging procedure type
@@ -47,10 +53,13 @@ p :: proc() -> !
   (package
     (package_name))
   (const_declaration
-    (identifier)
-    (procedure_type
-      (procedure_result
-        (diverging)))))
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)
+        (procedure_results
+          (diverging))))))
 
 ====================
 Procedure type returning a diverging procedure
@@ -66,12 +75,15 @@ p :: proc() -> proc () -> !
   (package
     (package_name))
   (const_declaration
-    (identifier)
-    (procedure_type
-      (procedure_result
-        (type
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)
+        (procedure_results
           (procedure_type
-            (procedure_result
+            (parameters)
+            (procedure_results
               (diverging))))))))
 
 ====================
@@ -88,10 +100,12 @@ p :: proc() -> int
   (package
     (package_name))
   (const_declaration
-    (identifier)
-    (procedure_type
-      (procedure_result
-        (type
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)
+        (procedure_results
           (identifier))))))
 
 ====================
@@ -108,11 +122,14 @@ p :: proc() -> (int)
   (package
     (package_name))
   (const_declaration
-    (identifier)
-    (procedure_type
-      (procedure_result
-        (type
-          (identifier))))))
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)
+        (procedure_results
+          (field
+            (identifier)))))))
 
 ====================
 Procedure type with multiple results
@@ -128,13 +145,16 @@ p :: proc() -> (foo, bar)
   (package
     (package_name))
   (const_declaration
-    (identifier)
-    (procedure_type
-      (procedure_result
-        (type
-          (identifier))
-        (type
-          (identifier))))))
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)
+        (procedure_results
+          (field
+            (identifier))
+          (field
+            (identifier)))))))
 
 ====================
 Procedure type with a single named result
@@ -150,12 +170,16 @@ p :: proc() -> (a : foo)
   (package
     (package_name))
   (const_declaration
-    (identifier)
-    (procedure_type
-      (procedure_result
-        (identifier)
-        (type
-          (identifier))))))
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)
+        (procedure_results
+          (field
+            (names
+              (identifier))
+            (identifier)))))))
 
 ====================
 Procedure type with a multiple named results
@@ -171,15 +195,20 @@ p :: proc() -> (a : foo, b : bar)
   (package
     (package_name))
   (const_declaration
-    (identifier)
-    (procedure_type
-      (procedure_result
-        (identifier)
-        (type
-          (identifier))
-        (identifier)
-        (type
-          (identifier))))))
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)
+        (procedure_results
+          (field
+            (names
+              (identifier))
+            (identifier))
+          (field
+            (names
+              (identifier))
+            (identifier)))))))
 
 ====================
 Procedure type with a multiple packed named results
@@ -195,18 +224,23 @@ p :: proc() -> (a1, a2 : foo, b1, b2, b3 : bar)
   (package
     (package_name))
   (const_declaration
-    (identifier)
-    (procedure_type
-      (procedure_result
-        (identifier)
-        (identifier)
-        (type
-          (identifier))
-        (identifier)
-        (identifier)
-        (identifier)
-        (type
-          (identifier))))))
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)
+        (procedure_results
+          (field
+            (names
+              (identifier)
+              (identifier))
+            (identifier))
+          (field
+            (names
+              (identifier)
+              (identifier)
+              (identifier))
+            (identifier)))))))
 
 ====================
 Procedure type with a result and default value
@@ -222,14 +256,18 @@ p :: proc() -> (a1 : foo = bar)
   (package
     (package_name))
   (const_declaration
-    (identifier)
-    (procedure_type
-      (procedure_result
-        (identifier)
-        (type
-          (identifier))
-        (default_value
-          (identifier))))))
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)
+        (procedure_results
+          (field
+            (names
+              (identifier))
+            (identifier)
+            (default_value
+              (identifier))))))))
 
 ====================
 Procedure type with multiple results and default values
@@ -245,19 +283,24 @@ p :: proc() -> (a1 : foo = bar, a2 : baz = quux)
   (package
     (package_name))
   (const_declaration
-    (identifier)
-    (procedure_type
-      (procedure_result
-        (identifier)
-        (type
-          (identifier))
-        (default_value
-          (identifier))
-        (identifier)
-        (type
-          (identifier))
-        (default_value
-          (identifier))))))
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)
+        (procedure_results
+          (field
+            (names
+              (identifier))
+            (identifier)
+            (default_value
+              (identifier)))
+          (field
+            (names
+              (identifier))
+            (identifier)
+            (default_value
+              (identifier))))))))
 
 ====================
 Procedure type with an inferred results from default values
@@ -273,12 +316,19 @@ p :: proc() -> (a1 := bar, a2 : = quux)
   (package
     (package_name))
   (const_declaration
-    (identifier)
-    (procedure_type
-      (procedure_result
-        (identifier)
-        (default_value
-          (identifier))
-        (identifier)
-        (default_value
-          (identifier))))))
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)
+        (procedure_results
+          (field
+            (names
+              (identifier))
+            (default_value
+              (identifier)))
+          (field
+            (names
+              (identifier))
+          (default_value
+            (identifier))))))))

@@ -353,6 +353,7 @@ module.exports = grammar({
     $.lhs_unary_expression, // TODO: drop from supertypes, eventually
     $.rhs_unary_expression_cc, // TODO: drop from supertypes, eventually
     $.lhs_unary_expression_cc, // TODO: drop from supertypes, eventually
+    $.type,
   ],
 
   conflicts : $ => [
@@ -1947,8 +1948,8 @@ module.exports = grammar({
       $._t_arrowright,
       choice(
         alias($._t_not, $.diverging),
-        alias($._procedure_results_single_type, $.single_type),
-        alias($._procedure_results_multiple, $.multiple),
+        $._procedure_results_single_type,
+        $._procedure_results_multiple,
       ),
     ),
 
@@ -1956,7 +1957,7 @@ module.exports = grammar({
 
     _procedure_results_multiple : $ => seq(
       $._t_openparen,
-      optional(alias($._result_field_list, $.field_list)),
+      optional($._result_field_list),
       $._t_closeparen,
     ),
 

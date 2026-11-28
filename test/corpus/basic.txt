@@ -47,10 +47,16 @@ import sl "core/slice"
   (package
     (package_name))
   (import_declaration
-    (string))
+    (string
+      (open)
+      (string_content)
+      (close)))
   (import_declaration
     (package_name)
-    (string)))
+    (string
+      (open)
+      (string_content)
+      (close))))
 
 ====================
 Minimal valid source file with imports, using semicolons
@@ -64,7 +70,13 @@ package foo; import "core/fmt"; import sl "core/slice"
   (package
     (package_name))
   (import_declaration
-    (string))
+    (string
+      (open)
+      (string_content)
+      (close)))
   (import_declaration
     (package_name)
-    (string)))
+    (string
+      (open)
+      (string_content)
+      (close))))

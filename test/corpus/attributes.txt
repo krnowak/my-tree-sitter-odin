@@ -18,21 +18,32 @@ package foo
       (attribute
         (identifier)))
     (import_declaration
-      (string)))
+      (string
+        (open)
+        (string_content)
+        (close))))
   (attribute_statement
     (attributes
       (attribute
         (identifier)))
     (import_declaration
       (package_name)
-      (string)))
+      (string
+        (open)
+        (string_content)
+        (close))))
   (attribute_statement
     (attributes
       (attribute
         (identifier))
       (attribute
         (identifier)
-        (value
-          (string))))
+        (string
+          (open)
+          (string_content)
+          (close))))
   (import_declaration
-    (string))))
+    (string
+      (open)
+      (string_content)
+      (close)))))
