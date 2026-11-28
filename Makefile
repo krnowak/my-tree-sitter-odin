@@ -98,8 +98,8 @@ test:
 
 gengperf:
 	gperf --multiple-iterations=100 src/hash/word-list >src/hash/odin.c.tmp
-	# Make odin_kwad_lookup a static function.
-	sed -i'' -e 's/^\(const struct OdinKwad \*\)/static \1/' src/hash/odin.c.tmp
+	# Make odin_kwd_lookup a static function.
+	sed -i'' -e 's/^\(const struct OdinKwd \*\)/static \1/' src/hash/odin.c.tmp
 	mv -f src/hash/odin.c.tmp src/hash/odin.c
 
 .PHONY: all install uninstall clean test gengperf tsg tsb tsp tst

@@ -52,116 +52,116 @@
 
 // keywords that may add a semicolon
 #define ODIN_SEMICOLON_KW_SYMBOLS \
-  ODIN_SYMBOL(KWAD_BREAK), \
-  ODIN_SYMBOL(KWAD_CONTEXT), \
-  ODIN_SYMBOL(KWAD_CONTINUE), \
-  ODIN_SYMBOL(KWAD_FALLTHROUGH), \
-  ODIN_SYMBOL(KWAD_OR_BREAK), \
-  ODIN_SYMBOL(KWAD_OR_CONTINUE), \
-  ODIN_SYMBOL(KWAD_OR_RETURN), \
-  ODIN_SYMBOL(KWAD_RETURN), \
-  ODIN_SYMBOL(KWAD_TYPEID)
+  ODIN_SYMBOL(KWD_BREAK), \
+  ODIN_SYMBOL(KWD_CONTEXT), \
+  ODIN_SYMBOL(KWD_CONTINUE), \
+  ODIN_SYMBOL(KWD_FALLTHROUGH), \
+  ODIN_SYMBOL(KWD_OR_BREAK), \
+  ODIN_SYMBOL(KWD_OR_CONTINUE), \
+  ODIN_SYMBOL(KWD_OR_RETURN), \
+  ODIN_SYMBOL(KWD_RETURN), \
+  ODIN_SYMBOL(KWD_TYPEID)
 
 // keywords that do not add a semicolon
 #define ODIN_NO_SEMICOLON_KW_SYMBOLS \
-  ODIN_SYMBOL(KWAD_ASM), \
-  ODIN_SYMBOL(KWAD_AUTO_CAST), \
-  ODIN_SYMBOL(KWAD_BIT_FIELD), \
-  ODIN_SYMBOL(KWAD_BIT_SET), \
-  ODIN_SYMBOL(KWAD_CASE), \
-  ODIN_SYMBOL(KWAD_CAST), \
-  ODIN_SYMBOL(KWAD_DEFER), \
-  ODIN_SYMBOL(KWAD_DISTINCT), \
-  ODIN_SYMBOL(KWAD_DO), \
-  ODIN_SYMBOL(KWAD_DYNAMIC), \
-  ODIN_SYMBOL(KWAD_ELSE), \
-  ODIN_SYMBOL(KWAD_ENUM), \
-  ODIN_SYMBOL(KWAD_FOR), \
-  ODIN_SYMBOL(KWAD_FOREIGN), \
-  ODIN_SYMBOL(KWAD_IF), \
-  ODIN_SYMBOL(KWAD_IMPORT), \
-  ODIN_SYMBOL(KWAD_IN), \
-  ODIN_SYMBOL(KWAD_MAP), \
-  ODIN_SYMBOL(KWAD_MATRIX), \
-  ODIN_SYMBOL(KWAD_NOT_IN), \
-  ODIN_SYMBOL(KWAD_OR_ELSE), \
-  ODIN_SYMBOL(KWAD_PACKAGE), \
-  ODIN_SYMBOL(KWAD_PROC), \
-  ODIN_SYMBOL(KWAD_STRUCT), \
-  ODIN_SYMBOL(KWAD_SWITCH), \
-  ODIN_SYMBOL(KWAD_TRANSMUTE), \
-  ODIN_SYMBOL(KWAD_UNION), \
-  ODIN_SYMBOL(KWAD_USING), \
-  ODIN_SYMBOL(KWAD_WHEN), \
-  ODIN_SYMBOL(KWAD_WHERE)
+  ODIN_SYMBOL(KWD_ASM), \
+  ODIN_SYMBOL(KWD_AUTO_CAST), \
+  ODIN_SYMBOL(KWD_BIT_FIELD), \
+  ODIN_SYMBOL(KWD_BIT_SET), \
+  ODIN_SYMBOL(KWD_CASE), \
+  ODIN_SYMBOL(KWD_CAST), \
+  ODIN_SYMBOL(KWD_DEFER), \
+  ODIN_SYMBOL(KWD_DISTINCT), \
+  ODIN_SYMBOL(KWD_DO), \
+  ODIN_SYMBOL(KWD_DYNAMIC), \
+  ODIN_SYMBOL(KWD_ELSE), \
+  ODIN_SYMBOL(KWD_ENUM), \
+  ODIN_SYMBOL(KWD_FOR), \
+  ODIN_SYMBOL(KWD_FOREIGN), \
+  ODIN_SYMBOL(KWD_IF), \
+  ODIN_SYMBOL(KWD_IMPORT), \
+  ODIN_SYMBOL(KWD_IN), \
+  ODIN_SYMBOL(KWD_MAP), \
+  ODIN_SYMBOL(KWD_MATRIX), \
+  ODIN_SYMBOL(KWD_NOT_IN), \
+  ODIN_SYMBOL(KWD_OR_ELSE), \
+  ODIN_SYMBOL(KWD_PACKAGE), \
+  ODIN_SYMBOL(KWD_PROC), \
+  ODIN_SYMBOL(KWD_STRUCT), \
+  ODIN_SYMBOL(KWD_SWITCH), \
+  ODIN_SYMBOL(KWD_TRANSMUTE), \
+  ODIN_SYMBOL(KWD_UNION), \
+  ODIN_SYMBOL(KWD_USING), \
+  ODIN_SYMBOL(KWD_WHEN), \
+  ODIN_SYMBOL(KWD_WHERE)
 
 // directives
 #define ODIN_DIRECTIVE_SYMBOLS \
-  ODIN_SYMBOL(KWAD_ALIGN_STACK), \
-  ODIN_SYMBOL(KWAD_ALL_OR_NONE), \
-  ODIN_SYMBOL(KWAD_ANY_INT), \
-  ODIN_SYMBOL(KWAD_ASSERT), \
-  ODIN_SYMBOL(KWAD_BOUNDS_CHECK), \
-  ODIN_SYMBOL(KWAD_BRANCH_LOCATION), \
-  ODIN_SYMBOL(KWAD_BY_PTR), \
-  ODIN_SYMBOL(KWAD_BYTE), \
-  ODIN_SYMBOL(KWAD_CALLER_EXPRESSION), \
-  ODIN_SYMBOL(KWAD_CALLER_LOCATION), \
-  ODIN_SYMBOL(KWAD_CLOBBER), \
-  ODIN_SYMBOL(KWAD_COLUMN_MAJOR), \
-  ODIN_SYMBOL(KWAD_CONFIG), \
-  ODIN_SYMBOL(KWAD_CONST), \
-  ODIN_SYMBOL(KWAD_C_VARARG), \
-  ODIN_SYMBOL(KWAD_DEFINED), \
-  ODIN_SYMBOL(KWAD_DIRECTORY), \
-  ODIN_SYMBOL(KWAD_EXISTS), \
-  ODIN_SYMBOL(KWAD_FILE), \
-  ODIN_SYMBOL(KWAD_FORCE_INLINE), \
-  ODIN_SYMBOL(KWAD_FORCE_NO_INLINE), \
-  ODIN_SYMBOL(KWAD_HASH), \
-  ODIN_SYMBOL(KWAD_LINE), \
-  ODIN_SYMBOL(KWAD_LOAD), \
-  ODIN_SYMBOL(KWAD_LOAD_DIRECTORY), \
-  ODIN_SYMBOL(KWAD_LOAD_HASH), \
-  ODIN_SYMBOL(KWAD_LOCATION), \
-  ODIN_SYMBOL(KWAD_MAX_FIELD_ALIGN), \
-  ODIN_SYMBOL(KWAD_MIN_FIELD_ALIGN), \
-  ODIN_SYMBOL(KWAD_MUST_TAIL), \
-  ODIN_SYMBOL(KWAD_NO_ALIAS), \
-  ODIN_SYMBOL(KWAD_NO_BOUNDS_CHECK), \
-  ODIN_SYMBOL(KWAD_NO_BROADCAST), \
-  ODIN_SYMBOL(KWAD_NO_INIT), \
-  ODIN_SYMBOL(KWAD_NO_NIL), \
-  ODIN_SYMBOL(KWAD_NO_TYPE_ASSERT), \
-  ODIN_SYMBOL(KWAD_NOP), \
-  ODIN_SYMBOL(KWAD_OPTIONAL_ALLOCATOR_ERROR), \
-  ODIN_SYMBOL(KWAD_OPTIONAL_OK), \
-  ODIN_SYMBOL(KWAD_PACKED), \
-  ODIN_SYMBOL(KWAD_PANIC), \
-  ODIN_SYMBOL(KWAD_PARTIAL), \
-  ODIN_SYMBOL(KWAD_POST), \
-  ODIN_SYMBOL(KWAD_PRE), \
-  ODIN_SYMBOL(KWAD_PRESERVE), \
-  ODIN_SYMBOL(KWAD_PROCEDURE), \
-  ODIN_SYMBOL(KWAD_PURE), \
-  ODIN_SYMBOL(KWAD_RAW_UNION), \
-  ODIN_SYMBOL(KWAD_REVERSE), \
-  ODIN_SYMBOL(KWAD_ROW_MAJOR), \
-  ODIN_SYMBOL(KWAD_SHARED_NIL), \
-  ODIN_SYMBOL(KWAD_SIMD), \
-  ODIN_SYMBOL(KWAD_SIMPLE), \
-  ODIN_SYMBOL(KWAD_SKIP), \
-  ODIN_SYMBOL(KWAD_SOA), \
-  ODIN_SYMBOL(KWAD_SOA_SPLIT), \
-  ODIN_SYMBOL(KWAD_SPARSE), \
-  ODIN_SYMBOL(KWAD_SUBTYPE), \
-  ODIN_SYMBOL(KWAD_TYPE), \
-  ODIN_SYMBOL(KWAD_TYPE_ASSERT), \
-  ODIN_SYMBOL(KWAD_UNROLL), \
-  ODIN_SYMBOL(KWAD_VOLATILE)
+  ODIN_SYMBOL(KWD_ALIGN_STACK), \
+  ODIN_SYMBOL(KWD_ALL_OR_NONE), \
+  ODIN_SYMBOL(KWD_ANY_INT), \
+  ODIN_SYMBOL(KWD_ASSERT), \
+  ODIN_SYMBOL(KWD_BOUNDS_CHECK), \
+  ODIN_SYMBOL(KWD_BRANCH_LOCATION), \
+  ODIN_SYMBOL(KWD_BY_PTR), \
+  ODIN_SYMBOL(KWD_BYTE), \
+  ODIN_SYMBOL(KWD_CALLER_EXPRESSION), \
+  ODIN_SYMBOL(KWD_CALLER_LOCATION), \
+  ODIN_SYMBOL(KWD_CLOBBER), \
+  ODIN_SYMBOL(KWD_COLUMN_MAJOR), \
+  ODIN_SYMBOL(KWD_CONFIG), \
+  ODIN_SYMBOL(KWD_CONST), \
+  ODIN_SYMBOL(KWD_C_VARARG), \
+  ODIN_SYMBOL(KWD_DEFINED), \
+  ODIN_SYMBOL(KWD_DIRECTORY), \
+  ODIN_SYMBOL(KWD_EXISTS), \
+  ODIN_SYMBOL(KWD_FILE), \
+  ODIN_SYMBOL(KWD_FORCE_INLINE), \
+  ODIN_SYMBOL(KWD_FORCE_NO_INLINE), \
+  ODIN_SYMBOL(KWD_HASH), \
+  ODIN_SYMBOL(KWD_LINE), \
+  ODIN_SYMBOL(KWD_LOAD), \
+  ODIN_SYMBOL(KWD_LOAD_DIRECTORY), \
+  ODIN_SYMBOL(KWD_LOAD_HASH), \
+  ODIN_SYMBOL(KWD_LOCATION), \
+  ODIN_SYMBOL(KWD_MAX_FIELD_ALIGN), \
+  ODIN_SYMBOL(KWD_MIN_FIELD_ALIGN), \
+  ODIN_SYMBOL(KWD_MUST_TAIL), \
+  ODIN_SYMBOL(KWD_NO_ALIAS), \
+  ODIN_SYMBOL(KWD_NO_BOUNDS_CHECK), \
+  ODIN_SYMBOL(KWD_NO_BROADCAST), \
+  ODIN_SYMBOL(KWD_NO_INIT), \
+  ODIN_SYMBOL(KWD_NO_NIL), \
+  ODIN_SYMBOL(KWD_NO_TYPE_ASSERT), \
+  ODIN_SYMBOL(KWD_NOP), \
+  ODIN_SYMBOL(KWD_OPTIONAL_ALLOCATOR_ERROR), \
+  ODIN_SYMBOL(KWD_OPTIONAL_OK), \
+  ODIN_SYMBOL(KWD_PACKED), \
+  ODIN_SYMBOL(KWD_PANIC), \
+  ODIN_SYMBOL(KWD_PARTIAL), \
+  ODIN_SYMBOL(KWD_POST), \
+  ODIN_SYMBOL(KWD_PRE), \
+  ODIN_SYMBOL(KWD_PRESERVE), \
+  ODIN_SYMBOL(KWD_PROCEDURE), \
+  ODIN_SYMBOL(KWD_PURE), \
+  ODIN_SYMBOL(KWD_RAW_UNION), \
+  ODIN_SYMBOL(KWD_REVERSE), \
+  ODIN_SYMBOL(KWD_ROW_MAJOR), \
+  ODIN_SYMBOL(KWD_SHARED_NIL), \
+  ODIN_SYMBOL(KWD_SIMD), \
+  ODIN_SYMBOL(KWD_SIMPLE), \
+  ODIN_SYMBOL(KWD_SKIP), \
+  ODIN_SYMBOL(KWD_SOA), \
+  ODIN_SYMBOL(KWD_SOA_SPLIT), \
+  ODIN_SYMBOL(KWD_SPARSE), \
+  ODIN_SYMBOL(KWD_SUBTYPE), \
+  ODIN_SYMBOL(KWD_TYPE), \
+  ODIN_SYMBOL(KWD_TYPE_ASSERT), \
+  ODIN_SYMBOL(KWD_UNROLL), \
+  ODIN_SYMBOL(KWD_VOLATILE)
 
 #define ODIN_MIXED_SYMBOLS \
-  ODIN_SYMBOL(KWAD_ALIGN)
+  ODIN_SYMBOL(KWD_ALIGN)
 
 // other terminals that may add a semicolon
 #define ODIN_SEMICOLON_TERMINAL_SYMBOLS \
@@ -247,11 +247,11 @@ enum {
 
   ODIN_LAST_SYMBOL,
 
-  ODIN_FIRST_SEMICOLON_KEYWORD = ODIN_KWAD_BREAK,
-  ODIN_LAST_SEMICOLON_KEYWORD = ODIN_KWAD_TYPEID,
+  ODIN_FIRST_SEMICOLON_KEYWORD = ODIN_KWD_BREAK,
+  ODIN_LAST_SEMICOLON_KEYWORD = ODIN_KWD_TYPEID,
   // from first attribute to last mixed, directives are inbetween
-  ODIN_FIRST_IDENTIFIER_LIKE = ODIN_KWAD_ALIGN_STACK,
-  ODIN_LAST_IDENTIFIER_LIKE = ODIN_KWAD_ALIGN,
+  ODIN_FIRST_IDENTIFIER_LIKE = ODIN_KWD_ALIGN_STACK,
+  ODIN_LAST_IDENTIFIER_LIKE = ODIN_KWD_ALIGN,
   ODIN_FIRST_SEMICOLON_OTHER_TERMINAL = ODIN_INTEGER,
   ODIN_LAST_SEMICOLON_OTHER_TERMINAL = ODIN_UNINIT,
   ODIN_FIRST_QUOTE_TERMINAL = ODIN_SINGLE_DOUBLE_QUOTE,
@@ -500,20 +500,20 @@ static const TSCharacterRange odin_hex_es[] = {
 //
 // NOTE(krnowak): hash map for keywords, attributes, directives
 //
-// Generated APIs: struct OdinKwad, odin_kwad_lookup,
-// ODIN_KWAD_MAX_WORD_LENGTH.
+// Generated APIs: struct OdinKwd, odin_kwd_lookup,
+// ODIN_KWD_MAX_WORD_LENGTH.
 //
 
 #include "hash/odin.c"
 
-#define ODIN_KWAD_LENGTH_POW_2 32
-typedef struct OdinKwad OdinKwad;
+#define ODIN_KWD_LENGTH_POW_2 32
+typedef struct OdinKwd OdinKwd;
 
 // Power of 2 be at least max length + 1 for the null terminator.
-GB_STATIC_ASSERT(ODIN_KWAD_LENGTH_POW_2 > ODIN_KWAD_MAX_WORD_LENGTH);
+GB_STATIC_ASSERT(ODIN_KWD_LENGTH_POW_2 > ODIN_KWD_MAX_WORD_LENGTH);
 
 // Check if power of 2 is not excessive.
-GB_STATIC_ASSERT((ODIN_KWAD_LENGTH_POW_2 >> 1) <= ODIN_KWAD_MAX_WORD_LENGTH);
+GB_STATIC_ASSERT((ODIN_KWD_LENGTH_POW_2 >> 1) <= ODIN_KWD_MAX_WORD_LENGTH);
 
 // NOTE(krnowak): lexer helpers
 
@@ -694,7 +694,7 @@ odin_scanner_deserialize(OdinScanner *scanner, const char *buffer, unsigned leng
 #undef BIT_TO_BOOL
 
 static inline bool
-odin_is_kwad_char(TSLexer *lexer) {
+odin_is_kwd_char(TSLexer *lexer) {
   return set_contains(odin_keyword_set_letters, ODIN_KEYWORD_SET_LETTERS_LEN, lexer->lookahead);
 }
 
@@ -1071,7 +1071,7 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
     // We assume that identifier's character set is a superset of
     // keyword's/attribute's/directive's character set.
     if (set_contains(odin_identifier_set_letters, ODIN_IDENTIFIER_SET_LETTERS_LEN, lexer->lookahead)) {
-      if (!odin_is_kwad_char(lexer)) {
+      if (!odin_is_kwd_char(lexer)) {
         LOG_LEXER(lexer, "Non keyword/attribute/directive lookahead found, only identifier possible at this point");
         odin_consume(lexer);
         while (!odin_eof(lexer) && set_contains(odin_identifier_set_letters_digits, ODIN_IDENTIFIER_SET_LETTERS_DIGITS_LEN, lexer->lookahead)) {
@@ -1084,61 +1084,61 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
         return true;
       }
 
-      char kwad[ODIN_KWAD_LENGTH_POW_2];
-      uint32_t kwad_idx = 0;
+      char kwd[ODIN_KWD_LENGTH_POW_2];
+      uint32_t kwd_idx = 0;
       if (valid_symbols[ODIN_KEYWORD_AS_IDENTIFIER]) {
         LOG_LEXER(lexer, "Forcing keywords to be identifiers");
-        kwad_idx = ODIN_KWAD_MAX_WORD_LENGTH + 1;
+        kwd_idx = ODIN_KWD_MAX_WORD_LENGTH + 1;
       } else {
         // NOTE(krnowak): Assigning i32 lookahead to char here is fine,
-        // we know that current lookahead is a kwad char, which means
+        // we know that current lookahead is a kwd char, which means
         // ascii.
-        kwad[kwad_idx] = lexer->lookahead;
-        kwad_idx++;
+        kwd[kwd_idx] = lexer->lookahead;
+        kwd_idx++;
       }
       odin_consume(lexer);
       while (!odin_eof(lexer) && set_contains(odin_identifier_set_letters_digits, ODIN_IDENTIFIER_SET_LETTERS_DIGITS_LEN, lexer->lookahead)) {
-        if (kwad_idx < ODIN_KWAD_MAX_WORD_LENGTH) {
-          if (odin_is_kwad_char(lexer)) {
+        if (kwd_idx < ODIN_KWD_MAX_WORD_LENGTH) {
+          if (odin_is_kwd_char(lexer)) {
             // NOTE(krnowak): Assigning i32 lookahead to char here is fine,
-            // we know that current lookahead is a kwad char, which
+            // we know that current lookahead is a kwd char, which
             // means ascii.
-            kwad[kwad_idx] = lexer->lookahead;
-            kwad_idx++;
+            kwd[kwd_idx] = lexer->lookahead;
+            kwd_idx++;
           } else {
             LOG_LEXER(lexer, "Non keyword/attribute/directive lookahead found, only identifier possible at this point");
-            kwad_idx = ODIN_KWAD_MAX_WORD_LENGTH + 1;
+            kwd_idx = ODIN_KWD_MAX_WORD_LENGTH + 1;
           }
         }
         odin_consume(lexer);
       }
 
-      if (kwad_idx <= ODIN_KWAD_MAX_WORD_LENGTH) {
-        kwad[kwad_idx] = '\0';
-        LOG_LEXER(lexer, "checking if %s is a keyword/attribute/directive", kwad);
-        const OdinKwad *kwad_entry = odin_kwad_lookup(kwad, kwad_idx);
-        if (kwad_entry != NULL) {
-          if (!valid_symbols[kwad_entry->valid_symbols_idx]) {
-            if (kwad_entry->is_a_keyword) {
-              LOG_LEXER(lexer, "%s is a keyword, but not valid in this context", kwad);
+      if (kwd_idx <= ODIN_KWD_MAX_WORD_LENGTH) {
+        kwd[kwd_idx] = '\0';
+        LOG_LEXER(lexer, "checking if %s is a keyword/attribute/directive", kwd);
+        const OdinKwd *kwd_entry = odin_kwd_lookup(kwd, kwd_idx);
+        if (kwd_entry != NULL) {
+          if (!valid_symbols[kwd_entry->valid_symbols_idx]) {
+            if (kwd_entry->is_a_keyword) {
+              LOG_LEXER(lexer, "%s is a keyword, but not valid in this context", kwd);
               return false;
             }
             // attribute name or directive name can be an identifier
             // too
-            LOG_LEXER(lexer, "%s is an attribute/directive, but no attributes or directives are valid in this context, so it is actually an identifier", kwad);
+            LOG_LEXER(lexer, "%s is an attribute/directive, but no attributes or directives are valid in this context, so it is actually an identifier", kwd);
             lexer->result_symbol = ODIN_IDENTIFIER;
             lexer->mark_end(lexer);
             return true;
           }
-          LOG_LEXER(lexer, "%s is a keyword/attribute/directive", kwad);
+          LOG_LEXER(lexer, "%s is a keyword/attribute/directive", kwd);
 
-          lexer->result_symbol = kwad_entry->valid_symbols_idx;
+          lexer->result_symbol = kwd_entry->valid_symbols_idx;
           lexer->mark_end(lexer);
           return true;
         }
       }
 
-      LOG_LEXER(lexer, "%s is not a keyword/attribute/directive, making it an identifier", kwad);
+      LOG_LEXER(lexer, "%s is not a keyword/attribute/directive, making it an identifier", kwd);
       lexer->result_symbol = ODIN_IDENTIFIER;
       odin_mark_end(lexer);
       return true;
@@ -1146,39 +1146,39 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
   } else {
     // Maybe only keyword/attribute/directive valid.
     LOG_LEXER(lexer, "trying for keyword/attribute/directive only");
-    if (odin_is_kwad_char(lexer)) {
-      char kwad[ODIN_KWAD_LENGTH_POW_2];
-      uint32_t kwad_idx = 0;
+    if (odin_is_kwd_char(lexer)) {
+      char kwd[ODIN_KWD_LENGTH_POW_2];
+      uint32_t kwd_idx = 0;
       // NOTE(krnowak): Assigning i32 lookahead to char here is fine,
-      // we know that current lookahead is a kwad char, which means
+      // we know that current lookahead is a kwd char, which means
       // ascii.
-      kwad[kwad_idx] = lexer->lookahead;
-      kwad_idx++;
+      kwd[kwd_idx] = lexer->lookahead;
+      kwd_idx++;
       odin_consume(lexer);
-      while (!odin_eof(lexer) && odin_is_kwad_char(lexer)) {
-        if (kwad_idx >= ODIN_KWAD_MAX_WORD_LENGTH) {
+      while (!odin_eof(lexer) && odin_is_kwd_char(lexer)) {
+        if (kwd_idx >= ODIN_KWD_MAX_WORD_LENGTH) {
           return false;
         }
         // NOTE(krnowak): Assigning i32 lookahead to char here is
-        // fine, we know that current lookahead is a kwad char, which
+        // fine, we know that current lookahead is a kwd char, which
         // means ascii.
-        kwad[kwad_idx] = lexer->lookahead;
-        kwad_idx++;
+        kwd[kwd_idx] = lexer->lookahead;
+        kwd_idx++;
         odin_consume(lexer);
       }
-      kwad[kwad_idx] = '\0';
-      const OdinKwad *kwad_entry = odin_kwad_lookup(kwad, kwad_idx);
-      if (kwad_entry == NULL) {
-        LOG_LEXER(lexer, "%s is not a keyword/attribute/directive", kwad);
+      kwd[kwd_idx] = '\0';
+      const OdinKwd *kwd_entry = odin_kwd_lookup(kwd, kwd_idx);
+      if (kwd_entry == NULL) {
+        LOG_LEXER(lexer, "%s is not a keyword/attribute/directive", kwd);
         return false;
       }
-      if (!valid_symbols[kwad_entry->valid_symbols_idx]) {
-        LOG_LEXER(lexer, "%s is a keyword/attribute/directive, but not valid in this context", kwad);
+      if (!valid_symbols[kwd_entry->valid_symbols_idx]) {
+        LOG_LEXER(lexer, "%s is a keyword/attribute/directive, but not valid in this context", kwd);
         return false;
       }
 
-      LOG_LEXER(lexer, "%s is a keyword/attribute/directive", kwad);
-      lexer->result_symbol = kwad_entry->valid_symbols_idx;
+      LOG_LEXER(lexer, "%s is a keyword/attribute/directive", kwd);
+      lexer->result_symbol = kwd_entry->valid_symbols_idx;
       lexer->mark_end(lexer);
       return true;
     }
