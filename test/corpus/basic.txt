@@ -80,3 +80,455 @@ package foo; import "core/fmt"; import sl "core/slice"
       (open)
       (string_content)
       (close))))
+
+====================
+Simple const declaration and var declaration
+====================
+
+package foo
+
+a :: b
+c : : d
+e := f
+g : = h
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (identifier)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (identifier)))
+  (var_declaration
+    (names
+      (identifier))
+    (values
+      (identifier)))
+  (var_declaration
+    (names
+      (identifier))
+    (values
+      (identifier))))
+
+====================
+Strings and runes
+====================
+
+package foo
+
+a :: "s"
+b :: `s`
+c :: `s
+s`
+d :: """s"""
+e :: """
+   s
+   """
+f :: ```s```
+g :: ```
+  s
+  ```
+h :: 's'
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (rune
+        (open)
+        (string_content)
+        (close)))))
+
+====================
+Strings and runes with escape sequences
+====================
+
+package foo
+
+a :: "a\a\b\e\f\n\r\t\v\\\'\"a"
+b :: "a\000\111\222\333\444\555\666\777a"
+c :: "a\xaaa"
+d :: "a\uaaaaa"
+e :: "a\Uaaaaaaaaa"
+f :: `a\aa`
+g :: """a\aa"""
+h :: ```a\aa```
+i :: '\a'
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (rune
+        (open)
+        (escape_sequence)
+        (close)))))
+
+====================
+Integers
+====================
+
+package foo
+
+a :: 0
+b :: 0000
+c :: 1234
+d :: 0b0000
+e :: 0o0000
+f :: 0d0000
+g :: 0z0000
+h :: 0x0000
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (integer)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (integer)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (integer)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (integer)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (integer)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (integer)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (integer)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (integer))))
+
+====================
+Floats and imaginary
+====================
+
+package foo
+
+a :: 0.1
+b :: .1
+c :: 1.
+d :: 0h0000
+e :: 1.0e9
+f :: 1.0E9
+g :: 1.0E+9
+h :: 1.0E-9
+
+ai :: 0.1i
+bi :: .1j
+ci :: 1.k
+/* not allowed, see https://github.com/odin-lang/Odin/pull/8665
+di :: 0h0000i
+*/
+ei :: 1.0e9j
+fi :: 1.0E9k
+gi :: 1.0E+9i
+hi :: 1.0E-9j
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (float)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (float)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (float)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (float)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (float)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (float)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (float)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (float)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (imag)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (imag)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (imag)))
+  (comment)
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (imag)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (imag)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (imag)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (imag))))
+
+====================
+Multiple const declaration and var declaration
+====================
+
+package foo
+
+a, b, c :: d, e, f
+g, h, i := j, k, l
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier)
+      (identifier)
+      (identifier))
+    (values
+      (identifier)
+      (identifier)
+      (identifier)))
+  (var_declaration
+    (names
+      (identifier)
+      (identifier)
+      (identifier))
+    (values
+      (identifier)
+      (identifier)
+      (identifier))))
