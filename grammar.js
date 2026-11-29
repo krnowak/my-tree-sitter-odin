@@ -1893,7 +1893,7 @@ module.exports = grammar({
 
     _procedure_parameters : $ => seq(
       $._t_openparen,
-      optional(alias($._procedure_field_list, $.field_list)),
+      optional($._procedure_field_list),
       $._t_closeparen,
     ),
 
@@ -1948,12 +1948,10 @@ module.exports = grammar({
       $._t_arrowright,
       choice(
         alias($._t_not, $.diverging),
-        $._procedure_results_single_type,
+        $.type,
         $._procedure_results_multiple,
       ),
     ),
-
-    _procedure_results_single_type : $ => $.type,
 
     _procedure_results_multiple : $ => seq(
       $._t_openparen,
