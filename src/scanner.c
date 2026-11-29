@@ -1293,6 +1293,15 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
           odin_mark_end(lexer);
           ODIN_RETF_ON_EOF(lexer);
         }
+        if (set_contains(odin_number_set_digits, ODIN_NUMBER_SET_DIGITS_LEN, lexer->lookahead)) {
+          odin_consume(lexer);
+          odin_mark_end(lexer);
+          if (odin_eof(lexer)) {
+            goto number_submit_or_fail;
+          }
+        } else {
+          return false;
+        }
         while (set_contains(odin_number_set_digits, ODIN_NUMBER_SET_DIGITS_LEN, lexer->lookahead)) {
           odin_consume(lexer);
           odin_mark_end(lexer);
