@@ -1195,7 +1195,11 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
       }
       if (digit == '0') {
         switch (lexer->lookahead) {
-        case 'b': case 'o': case 'd': case 'z': case 'x': case 'h':
+        case 'h':
+          // hexadecimal float
+          symbol = ODIN_FLOAT;
+          // fallthrough
+        case 'b': case 'o': case 'd': case 'z': case 'x':
           // base prefixed integer
           odin_consume(lexer);
           ODIN_RETF_ON_EOF(lexer);
