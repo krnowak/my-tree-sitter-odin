@@ -1,5 +1,1 @@
-- Make most of the rules hidden.
-
-- See if I can somehow use the "-ast-dump" in odin and the output of
-  "tree-sitter parse" to see if tree-sitter-generated ast matches
-  odin's.
+- Write corpus tests and adjust grammar so it does not look horrible
