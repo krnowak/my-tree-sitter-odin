@@ -440,7 +440,7 @@ module.exports = grammar({
     //      1:  package  _kw_proc  _t_openparen  (_identifier_or_poly_type_field  identifier)  •  _t_comma  …
     //      2:  package  _kw_proc  _t_openparen  (type  identifier)  •  _t_comma  …
     //
-    [$._obvious_type, $._identifier_or_poly_type_field],
+    [$._obvious_type, $._identifier_or_poly_type],
     //    Unresolved conflict for symbol sequence:
     //
     //      package  _kw_struct  _t_openbrace  identifier  •  _t_comma  …
@@ -450,7 +450,7 @@ module.exports = grammar({
     //      1:  package  _kw_struct  _t_openbrace  (_identifier_list  identifier  •  _identifier_list_repeat1)
     //      2:  package  _kw_struct  _t_openbrace  (type  identifier)  •  _t_comma  …
     //
-    [$._obvious_type, $._identifier_list],
+    [$._obvious_type, $._field_identifier_list],
     //    Unresolved conflict for symbol sequence:
     //
     //      package  _kw_return  _t_hash  _d_partial  _t_openparen  literal_value_atom_expression  •  _t_closeparen  …
@@ -474,7 +474,16 @@ module.exports = grammar({
     //      2:  package  _kw_return  _t_hash  _d_partial  _t_openparen  (rhs_unary_expression  literal_value)  •  _t_closeparen  …  (precedence: 'unary', associativity: Right)
     //
     // Same shit as above, God I hate it.
-    [$.rhs_unary_expression, $.paren_literal_value]
+    [$.rhs_unary_expression, $.paren_literal_value],
+    //    Unresolved conflict for symbol sequence:
+    //
+    //      package  _kw_proc  _t_openparen  field_prefixes_repeat1  •  _t_hash  …
+    //
+    //    Possible interpretations:
+    //
+    //      1:  package  _kw_proc  _t_openparen  (field_prefixes  field_prefixes_repeat1)  •  _t_hash  …
+    //      2:  package  _kw_proc  _t_openparen  (field_prefixes_repeat1  field_prefixes_repeat1  •  field_prefixes_repeat1)
+    [$.field_prefixes],
   ],
 
   precedences : $ => [
@@ -1857,7 +1866,6 @@ module.exports = grammar({
       choice(
         $._t_uninit,
         $.block_statement,
-        $.do_statement,
       ),
     ),
 
@@ -1909,7 +1917,7 @@ module.exports = grammar({
     _name_procedure_field_list : $ => repeatComma1Trailing($, alias($._procedure_parameter_pack, $.field)),
 
     _type_procedure_field : $ => seq(
-      repeat($.field_prefix),
+      optional($.field_prefixes),
       // Variadic type is normally only acceptable for the last
       // parameter, but accepting it for any parameter makes it a
       // slightly simpler grammar.
@@ -1920,14 +1928,9 @@ module.exports = grammar({
     ),
 
     // TODO: move to operator helpers
-    variadic_type : $ => seq(
-      $._t_ellipsis,
-      $._type_maybe_in_parentheses,
-    ),
-
-    // TODO: move to operator helpers
     _procedure_parameter_pack : $ => seq(
-      alias($._identifier_or_poly_type_list, $.names),
+      optional($.field_prefixes),
+      alias($._field_identifier_or_poly_type_list, $.names),
       $._t_colon,
       // Variadic type is normally only acceptable for the last
       // parameter, but accepting it for any parameter makes it
@@ -1943,17 +1946,25 @@ module.exports = grammar({
       ),
     ),
 
+    field_prefixes : $ => repeat1($._field_prefix),
+
+    // TODO: move to operator helpers
+    variadic_type : $ => seq(
+      $._t_ellipsis,
+      $._type_maybe_in_parentheses,
+    ),
+
     // TODO: move to operator helpers
     procedure_results : $ => seq(
       $._t_arrowright,
       choice(
         alias($._t_not, $.diverging),
         $.type,
-        $._procedure_results_multiple,
+        $._procedure_results_in_parens,
       ),
     ),
 
-    _procedure_results_multiple : $ => seq(
+    _procedure_results_in_parens : $ => seq(
       $._t_openparen,
       optional($._result_field_list),
       $._t_closeparen,
@@ -1990,7 +2001,7 @@ module.exports = grammar({
     _type_result_field_list : $ => repeatComma1Trailing($, alias($._type_result_field, $.field)),
 
     _type_result_field : $ => seq(
-      repeat($.field_prefix),
+      optional($.field_prefixes),
       $._type_maybe_in_parentheses,
     ),
 
@@ -1998,8 +2009,8 @@ module.exports = grammar({
 
     // TODO: move to operator helpers
     _result_single_pack : $ => seq(
-      repeat($.field_prefix),
-      alias($._identifier_list, $.names),
+      optional($.field_prefixes),
+      alias($._field_identifier_list, $.names),
       $._t_colon,
       choice(
         $._type_maybe_in_parentheses,
@@ -2184,7 +2195,7 @@ module.exports = grammar({
       optional($.where_clauses),
       //optional($._implicit_semicolon),
       $._t_openbrace,
-      optional(alias($._struct_field_list, $.field_list)),
+      optional(alias($._struct_field_list, $.fields)),
       $._t_closebrace,
     ),
 
@@ -2235,7 +2246,7 @@ module.exports = grammar({
     )),
 
     _type_only_struct_field : $ => seq(
-      repeat($.field_prefix),
+      optional($.field_prefixes),
       $._type_maybe_in_parentheses,
     ),
 
@@ -2245,8 +2256,8 @@ module.exports = grammar({
     )),
 
     _named_struct_field : $ => seq(
-      repeat($.field_prefix),
-      alias($._identifier_list, $.names),
+      optional($.field_prefixes),
+      alias($._field_identifier_list, $.names),
       $._t_colon,
       $._type_maybe_in_parentheses,
       optional(alias($.string, $.tag)),
@@ -2267,7 +2278,7 @@ module.exports = grammar({
     // TODO: move to operator helpers
     struct_union_polyparams : $ => seq(
       $._t_openparen,
-      alias($._struct_union_polyparam_field_list, $.field_list),
+      $._struct_union_polyparam_field_list,
       $._t_closeparen,
     ),
 
@@ -2281,7 +2292,8 @@ module.exports = grammar({
 
     // TODO: move to operator helpers
     _struct_union_polyparam_field : $ => seq(
-      alias($._identifier_or_poly_type_list, $.names),
+      optional($.field_prefixes),
+      alias($._field_identifier_or_poly_type_list, $.names),
       $._t_colon,
       optional($._type_maybe_in_parentheses),
       optional(seq(
@@ -2928,7 +2940,7 @@ module.exports = grammar({
     // TODO: move it to be above atom sub expressions, but below
     // operands
 
-    field_prefix : $ => choice(
+    _field_prefix : $ => choice(
       alias($._kw_using, $.using),
       alias($._field_prefix_directive, $.directive),
     ),
@@ -3071,14 +3083,24 @@ module.exports = grammar({
 
     _identifier_list : $ => repeatComma1($, $.identifier),
 
-    _identifier_or_poly_type_list : $ => repeatComma1($, $._identifier_or_poly_type_field),
+    _field_identifier_list : $ => repeatSep1(
+      $.identifier,
+      $._field_identifier_list_sep
+    ),
 
-    _identifier_or_poly_type_field : $ => seq(
-      repeat($.field_prefix),
-      choice(
-        $.identifier,
-        $.poly_type,
-      ),
+    _field_identifier_or_poly_type_list : $ => repeatSep1(
+      $._identifier_or_poly_type,
+      $._field_identifier_list_sep
+    ),
+
+    _identifier_or_poly_type : $ => choice(
+      $.identifier,
+      $.poly_type,
+    ),
+
+    _field_identifier_list_sep : $ => seq(
+      $._t_comma,
+      optional($.field_prefixes),
     ),
 
     // krnowak: misc

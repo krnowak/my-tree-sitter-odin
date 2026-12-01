@@ -618,7 +618,7 @@ p :: proc "odin" ()
         (parameters)))))
 
 ====================
-Procedure type with a type-only parameters
+Procedure type with type-only parameters
 ====================
 
 package foo
@@ -642,7 +642,7 @@ p :: proc(int, int)
             (identifier)))))))
 
 ====================
-Procedure type with a type-only parameters, trailing comma
+Procedure type with type-only parameters, trailing comma
 ====================
 
 package foo
@@ -667,3 +667,417 @@ p :: proc(
             (identifier))
           (field
             (identifier)))))))
+
+====================
+Procedure type with type-only parameters, including variadic
+====================
+
+package foo
+
+p :: proc(int, int, ..f32)
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (identifier))
+          (field
+            (identifier))
+          (field
+            (variadic_type
+              (identifier))))))))
+
+====================
+Procedure type with field prefixes
+====================
+
+package foo
+
+p :: proc(#by_ptr #any_int int, using foo, #c_vararg ..f32)
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (field_prefixes
+              (directive
+                (directive_name))
+              (directive
+                (directive_name)))
+            (identifier))
+          (field
+            (field_prefixes
+              (using))
+            (identifier))
+          (field
+            (field_prefixes
+              (directive
+                (directive_name)))
+            (variadic_type
+              (identifier))))))))
+
+====================
+Procedure type with named parameters
+====================
+
+package foo
+
+p :: proc(a, b : int, c, d : f32)
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (names
+              (identifier)
+              (identifier))
+            (identifier))
+          (field
+            (names
+              (identifier)
+              (identifier))
+            (identifier)))))))
+
+====================
+Procedure type with named parameters, trailing comma
+====================
+
+package foo
+
+p :: proc(
+          a, b : int,
+          c, d : f32,
+         )
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (names
+              (identifier)
+              (identifier))
+            (identifier))
+          (field
+            (names
+              (identifier)
+              (identifier))
+            (identifier)))))))
+
+====================
+Procedure type with named parameters, multiline, no trailing comma
+====================
+
+package foo
+
+p :: proc(
+          a, b : int,
+          c, d : f32
+         )
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (names
+              (identifier)
+              (identifier))
+            (identifier))
+          (field
+            (names
+              (identifier)
+              (identifier))
+            (identifier)))))))
+
+====================
+Procedure type with named parameters and prefixes
+====================
+
+package foo
+
+p :: proc(#any_int a, b : int, using #by_ptr c, d : f32)
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (field_prefixes
+              (directive
+                (directive_name)))
+            (names
+              (identifier)
+              (identifier))
+            (identifier))
+          (field
+            (field_prefixes
+              (using)
+              (directive
+                (directive_name)))
+            (names
+              (identifier)
+              (identifier))
+            (identifier)))))))
+
+====================
+Procedure type with a named parameter, a prefix and a superfluous prefix
+====================
+
+package foo
+
+p :: proc(#any_int a, #any_int b : int)
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (field_prefixes
+              (directive
+                (directive_name)))
+            (names
+              (identifier)
+              (field_prefixes
+                (directive
+                  (directive_name)))
+              (identifier))
+            (identifier)))))))
+
+====================
+Procedure type with parameters with default values
+====================
+
+package foo
+
+p :: proc(a : int = 5, b := 6)
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (names
+              (identifier))
+            (identifier)
+            (default_value
+              (integer)))
+          (field
+            (names
+              (identifier))
+            (default_value
+              (integer))))))))
+
+====================
+Explicit procedure type
+====================
+
+package foo
+
+p :: #type proc()
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (directive_with_type
+        (directive
+          (directive_name))
+        (procedure_type
+          (parameters))))))
+
+====================
+Polymorphic procedure types
+====================
+
+package foo
+
+p1 :: proc($T)
+p2 :: proc(foo : $T)
+p3 :: proc(foo : $T/int)
+p4 :: proc($foo : int)
+p5 :: proc($foo : $T)
+p6 :: proc($foo : typeid)
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (poly_type
+              (identifier)))))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (names
+              (identifier))
+            (poly_type
+              (identifier)))))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (names
+              (identifier))
+            (poly_type
+              (identifier)
+              (specialization
+                (identifier))))))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (names
+              (poly_type
+                (identifier)))
+            (identifier))))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (names
+              (poly_type
+                (identifier)))
+            (poly_type
+              (identifier)))))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (names
+              (poly_type
+                (identifier)))
+            (poly_type
+              (typeid))))))))
+
+====================
+Procedure groups
+====================
+
+package foo
+
+pg :: proc {
+   a, b,
+}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_group
+        (identifier)
+        (identifier)))))
+
+====================
+Simple procedure
+====================
+
+package foo
+
+p :: proc() {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_literal
+        (procedure_type
+          (parameters))
+        (block_statement)))))

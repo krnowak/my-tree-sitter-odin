@@ -1,0 +1,216 @@
+====================
+Empty struct
+====================
+
+package foo
+
+s :: struct {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (struct_type))))
+
+====================
+Typical struct
+====================
+
+package foo
+
+s :: struct {
+  a : int,
+  b, c : i32,
+}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (struct_type
+        (fields
+          (field
+            (names
+              (identifier))
+            (identifier))
+          (field
+            (names
+              (identifier)
+              (identifier))
+            (identifier)))))))
+
+====================
+Struct with tags
+====================
+
+package foo
+
+s :: struct{
+  a : int `foo`,
+  b : int `bar`,
+}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (struct_type
+        (fields
+          (field
+            (names
+              (identifier))
+            (identifier)
+            (tag
+              (open)
+              (string_content)
+              (close)))
+          (field
+            (names
+              (identifier))
+            (identifier)
+            (tag
+              (open)
+              (string_content)
+              (close))))))))
+
+====================
+Struct with prefixes
+====================
+
+package foo
+
+s :: struct {
+  using a : int,
+  #subtype b : int,
+}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (struct_type
+        (fields
+          (field
+            (field_prefixes
+              (using))
+            (names
+              (identifier))
+            (identifier))
+          (field
+            (field_prefixes
+              (directive
+                (directive_name)))
+            (names
+              (identifier))
+            (identifier)))))))
+
+====================
+Struct with directives
+====================
+
+package foo
+
+s :: struct #packed #all_or_none #align(8) {
+  a, b : int,
+}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (struct_type
+        (struct_directives
+          (directive
+            (directive_name))
+          (directive
+            (directive_name))
+          (directive_call
+            (directive_name)
+            (integer)))
+        (fields
+          (field
+            (names
+              (identifier)
+              (identifier))
+            (identifier)))))))
+
+====================
+Polymorphic struct
+====================
+
+package foo
+
+s :: struct ($T1, $T2 : typeid, $I1, $I2 : uint) {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (struct_type
+        (poly_params
+          (field
+            (names
+              (poly_type
+                (identifier))
+              (poly_type
+                (identifier)))
+            (poly_type
+              (typeid)))
+          (field
+            (names
+              (poly_type
+                (identifier))
+              (poly_type
+                (identifier)))
+            (identifier)))))))
+
+====================
+Struct with where
+====================
+
+package foo
+
+s :: struct where true {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (struct_type
+        (where_clauses
+          (identifier))))))
