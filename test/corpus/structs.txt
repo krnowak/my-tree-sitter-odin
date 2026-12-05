@@ -96,7 +96,7 @@ package foo
 
 s :: struct {
   using a : int,
-  #subtype b : int,
+  #subtype #any_int b : int,
 }
 
 ---
@@ -118,6 +118,8 @@ s :: struct {
             (identifier))
           (field
             (field_prefixes
+              (directive
+                (directive_name))
               (directive
                 (directive_name)))
             (names
@@ -214,3 +216,60 @@ s :: struct where true {}
       (struct_type
         (where_clauses
           (identifier))))))
+
+====================
+Struct with unnamed fields
+====================
+
+package foo
+
+s :: struct {
+  int, f32,
+}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (struct_type
+        (fields
+          (field
+            (identifier))
+          (field
+            (identifier)))))))
+
+====================
+Struct with prefixed unnamed fields
+====================
+
+package foo
+
+s :: struct {
+  using some_struct_type,
+  using some_other_struct_type,
+}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (struct_type
+        (fields
+          (field
+            (field_prefixes
+              (using))
+            (identifier))
+          (field
+            (field_prefixes
+              (using))
+            (identifier)))))))

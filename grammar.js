@@ -1758,7 +1758,7 @@ module.exports = grammar({
     operand : $ => prec('operand', choice(
       $.identifier,
       alias($._kw_context, $.context),
-      $._t_uninit,
+      alias($._t_uninit, $.uninit),
       $._number,
       $.rune,
       $.string,
@@ -1864,7 +1864,7 @@ module.exports = grammar({
       repeat(alias($._procedure_trailing_directive, $.directive)),
       //optional($._implicit_semicolon),
       choice(
-        $._t_uninit,
+        alias($._t_uninit, $.uninit),
         $.block_statement,
       ),
     ),
@@ -2217,9 +2217,9 @@ module.exports = grammar({
       $._t_hash,
       alias($._struct_directive_name, $.directive_name),
       // TODO: expr_level -1
-      '(',
+      $._t_openparen,
       $.rhs_expression_cc,
-      ')',
+      $._t_closeparen,
     ),
 
     _no_arg_struct_directive_name : $ => choice(
@@ -2271,7 +2271,7 @@ module.exports = grammar({
       optional($.where_clauses),
       //optional($._implicit_semicolon),
       $._t_openbrace,
-      optional($.union_field_list),
+      optional(alias($._union_field_list, $.variants)),
       $._t_closebrace,
     ),
 
@@ -2319,7 +2319,9 @@ module.exports = grammar({
     _union_directive_call : $ => seq(
       $._t_hash,
       alias($._d_align, $.directive_name),
-      $.parentheses_expression,
+      $._t_openparen,
+      $.rhs_expression_cc,
+      $._t_closeparen,
     ),
 
     _no_arg_union_directive_name : $ => choice(
@@ -2328,7 +2330,7 @@ module.exports = grammar({
     ),
 
     // TODO: move to operator helpers
-    union_field_list : $ => repeatComma1Trailing($,
+    _union_field_list : $ => repeatComma1Trailing($,
       $._type_maybe_in_parentheses,
     ),
 

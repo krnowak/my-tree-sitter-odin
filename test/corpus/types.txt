@@ -1,0 +1,221 @@
+====================
+Simple types
+====================
+
+package foo
+
+t : int : 0
+pt : some_package.some_type : 0
+it : some_type(t) : 0
+ipt : some_package.other_type(it) : 0
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (identifier)
+    (values
+      (integer)))
+  (const_declaration
+    (names
+      (identifier))
+    (package_type
+      (identifier)
+      (identifier))
+    (values
+      (integer)))
+  (const_declaration
+    (names
+      (identifier))
+    (instantiated_type
+      (identifier)
+      (identifier))
+    (values
+      (integer)))
+  (const_declaration
+    (names
+      (identifier))
+    (instantiated_package_type
+      (identifier)
+      (identifier)
+      (identifier))
+    (values
+      (integer))))
+
+====================
+Other types
+====================
+
+package foo
+
+p : ^int : ---
+pp : ^^int : ---
+s1 : []int : ---
+s2 : [?]int : ---
+s3 : [4]int : ---
+s4 : [some_enum]int : ---
+s5 : [dynamic]int : ---
+s6 : [dynamic; 4]int : ---
+s7 : [^]int : ---
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (pointer_type
+      (identifier))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (pointer_type
+      (pointer_type
+        (identifier)))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (slice_type
+      (identifier))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (inferred_size_fixed_array_type
+      (identifier))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (fixed_array_type
+      (integer)
+      (identifier))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (fixed_array_type
+      (identifier)
+      (identifier))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (dynamic_array_type
+      (identifier))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (fixed_capacity_dynamic_array_type
+      (integer)
+      (identifier))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (multi_pointer_type
+      (identifier))
+    (values
+      (uninit))))
+
+====================
+Directive types
+====================
+
+package foo
+
+p : #type proc() : ---
+mc : #column_major matrix[4,4]f32 : ---
+mr : #row_major matrix[4,4]f32 : ---
+s : #simd[4]u32 : ---
+ss : #soa[]some_type : ---
+sss : #sparse[PP_E]int : ---
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (directive_with_type
+      (directive
+        (directive_name))
+      (procedure_type
+        (parameters)))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (directive_with_type
+      (directive
+        (directive_name))
+      (matrix_type
+        (integer)
+        (integer)
+        (identifier)))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (directive_with_type
+      (directive
+        (directive_name))
+      (matrix_type
+        (integer)
+        (integer)
+        (identifier)))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (directive_with_type
+      (directive
+        (directive_name))
+      (fixed_array_type
+        (integer)
+        (identifier)))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (directive_with_type
+      (directive
+        (directive_name))
+      (slice_type
+        (identifier)))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (directive_with_type
+      (directive
+        (directive_name))
+      (fixed_array_type
+        (identifier)
+        (identifier)))
+    (values
+      (uninit))))

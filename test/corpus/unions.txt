@@ -1,0 +1,123 @@
+====================
+Empty union
+====================
+
+package foo
+
+u :: union {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (union_type))))
+
+====================
+Basic union
+====================
+
+package foo
+
+u :: union { int, string, f32 }
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (union_type
+        (variants
+          (identifier)
+          (identifier)
+          (identifier))))))
+
+====================
+Polymorphic union
+====================
+
+package foo
+
+u :: union($T : typeid) { int, string, f32 }
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (union_type
+        (poly_params
+          (field
+            (names
+              (poly_type
+                (identifier)))
+            (poly_type
+              (typeid))))
+        (variants
+          (identifier)
+          (identifier)
+          (identifier))))))
+
+====================
+Union with directives
+====================
+
+package foo
+
+u :: union #no_nil #align(8) { int, string, f32 }
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (union_type
+        (union_directives
+          (directive
+            (directive_name))
+          (directive_call
+            (directive_name)
+            (integer)))
+        (variants
+          (identifier)
+          (identifier)
+          (identifier))))))
+
+====================
+Union with where
+====================
+
+package foo
+
+u :: union where true { int }
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (union_type
+        (where_clauses
+          (identifier))
+        (variants
+          (identifier))))))
