@@ -524,3 +524,119 @@ import bar "foo"
       (open)
       (string_content)
       (close))))
+
+====================
+Return statements
+====================
+
+package foo
+
+return
+return a
+return a, b
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (return_statement)
+  (return_statement
+    (identifier))
+  (return_statement
+    (identifier)
+    (identifier)))
+
+====================
+Switch statements
+====================
+
+package foo
+
+switch {}
+switch {
+case:
+  a = 4
+  fallthrough
+case true:
+case 1, 2, 3: {}
+}
+switch v in value {}
+switch a = 4; a {}
+switch a = 4; {}
+switch a {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (switch_statement)
+  (switch_statement
+    (clauses
+      (clause
+        (statements
+          (assign_statement
+            (lhs_expressions
+              (identifier))
+            (op)
+            (rhs_expressions
+              (integer)))
+          (fallthrough_statement)))
+      (clause
+        (clause_list
+          (identifier)))
+      (clause
+        (clause_list
+          (integer)
+          (integer)
+          (integer))
+        (statements
+          (block_statement)))))
+  (switch_statement
+    (control
+      (in_expression
+        (identifier)
+        (identifier))))
+  (switch_statement
+    (init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+         (integer))))
+    (control
+      (identifier)))
+  (switch_statement
+    (init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+         (integer)))))
+  (switch_statement
+    (control
+      (identifier)))
+)
+
+====================
+Using statements
+====================
+
+====================
+When statements
+====================
+
+====================
+Expression statements
+====================
+
+====================
+Directive statements
+====================
+
+====================
+Label statements
+====================

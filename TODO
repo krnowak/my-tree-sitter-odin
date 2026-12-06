@@ -1,1 +1,7 @@
 - Write corpus tests and adjust grammar so it does not look horrible
+
+- tests:
+
+  - "return a, b," probably only works if followed up by explicit semicolon or closing brace
+  - all field prefixes
+  - procedure literals vs procedure types followed by block statements

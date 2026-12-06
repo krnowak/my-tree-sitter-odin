@@ -1168,51 +1168,54 @@ module.exports = grammar({
 
     switch_statement : $ => seq(
       $._kw_switch,
-      optional($.switch_control),
+      optional($._switch_control),
       //optional($._implicit_semicolon),
       $._t_openbrace,
-      repeat($.case_clause),
+      optional(alias($._case_clauses, $.clauses)),
       $._t_closebrace,
     ),
 
-    switch_control : $ => choice(
-      $.type_switch_control,
-      $.init_tag_switch_control,
-      $.init_only_switch_control,
-      $.tag_only_switch_control,
+    _case_clauses : $ => repeat1(alias($._case_clause, $.clause)),
+
+    _switch_control : $ => choice(
+      alias($._type_switch_control, $.control),
+      $._init_tag_switch_control,
+      $._init_only_switch_control,
+      // tag only switch control
+      // switch tag {…}
+      // TODO: expr_level -1
+      alias($.simple_statement_nfs_cc_nie, $.control),
     ),
 
     // switch v in value {…}
     // TODO: expr_level -1
-    type_switch_control : $ => $.in_statement_nfs_cc_nie,
+    _type_switch_control : $ => alias($.in_statement_nfs_cc_nie, $.in_expression),
 
     // switch init; tag {…}
     // TODO: expr_level -1
-    init_tag_switch_control : $ => seq(
-      $.simple_statement_nfs_cc_nie,
+    _init_tag_switch_control : $ => seq(
+      alias($.simple_statement_nfs_cc_nie, $.init),
       $._t_semicolon,
-      $.simple_statement_nfs_cc_nie,
+      alias($.simple_statement_nfs_cc_nie, $.control),
     ),
 
     // switch init; {…}
     // TODO: expr_level -1
-    init_only_switch_control : $ => seq(
-      $.simple_statement_nfs_cc_nie,
+    _init_only_switch_control : $ => seq(
+      alias($.simple_statement_nfs_cc_nie, $.init),
       $._t_semicolon,
     ),
 
-    // switch tag {…}
-    // TODO: expr_level -1
-    tag_only_switch_control : $ => $.simple_statement_nfs_cc_nie,
-
-    case_clause : $ => seq(
+    _case_clause : $ => seq(
       $._kw_case,
       // TODO: allow_range = !is_type_switch, but we will allow it anyway
       // TODO: allow_in_expr = !is_type_switch, but we will allow it anyway
-      optional($._rhs_expression_list),
+      optional(alias($._rhs_expression_list, $.clause_list)),
       $._t_colon,
-      repeat($.statement),
+      optional(alias($._case_statements, $.statements)),
     ),
+
+    _case_statements : $ => repeat1($.statement),
 
     // krnowak: using statement
 
