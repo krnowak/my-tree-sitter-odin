@@ -987,17 +987,15 @@ module.exports = grammar({
     // for ; cond; post {…}
     for_statement : $ => seq(
       $._kw_for,
-      seq(
-        optional($.for_init),
-        choice(
-          seq(
-            // TODO: expr_level -1
-            optional(alias($.simple_statement_nfs_cc_nie, $.for_cond)),
-            optional($.for_post),
-          ),
+      optional($._for_init),
+      choice(
+        seq(
           // TODO: expr_level -1
-          alias($.in_statement_nfs_cc_nie, $.for_range),
-        )
+          optional(alias($.simple_statement_nfs_cc_nie, $.for_cond)),
+          optional($._for_post),
+        ),
+        // TODO: expr_level -1
+        alias($.in_statement_nfs_cc_nie, $.for_range),
       ),
       $._typical_block,
     ),
@@ -1007,9 +1005,9 @@ module.exports = grammar({
       $.do_statement,
     ),
 
-    for_init : $ => prec('for_init', seq(
+    _for_init : $ => prec('for_init', seq(
       // TODO: expr_level -1
-      optional($.simple_statement_nfs_cc_nie),
+      optional(alias($.simple_statement_nfs_cc_nie, $.for_init)),
       $._t_semicolon,
     )),
 
@@ -1017,10 +1015,9 @@ module.exports = grammar({
     // grammar currently allows literal values lhs expressions in
     // simple statements, whereas in Odin literal values are only
     // allowed in rhs expressions.
-    for_post : $ => prec('for_post', seq(
+    _for_post : $ => prec('for_post', seq(
       $._t_semicolon,
-      // TODO: expr_level -1
-      optional($.simple_statement_nfs_cc_nie),
+      optional(alias($.simple_statement_nfs_cc_nie, $.for_post)),
     )),
 
     // krnowak: foreign block declaration
@@ -1046,15 +1043,17 @@ module.exports = grammar({
       $._kw_foreign,
       $._kw_import,
       optional($.identifier),
-      choice(
-        seq(
-          $._t_openbrace,
-          $._rhs_expression_list_trailing,
-          $._t_closebrace,
-        ),
-        $.string,
-      ),
+      alias($._foreign_import_paths, $.paths),
       $._statement_separator,
+    ),
+
+    _foreign_import_paths : $ => choice(
+      seq(
+        $._t_openbrace,
+        $._rhs_expression_list_trailing,
+        $._t_closebrace,
+      ),
+      $.string,
     ),
 
     // krnowak: if statement
@@ -1077,26 +1076,30 @@ module.exports = grammar({
       $._kw_if,
       // TODO: expr_level -1
       // TODO: allow_in_expr = true
-      optional(seq(
-        // but "in" or "not_in" not allowed in the statement itself
-        optional(
-          $.simple_statement_nfs_cc,
-        ),
-        $._t_semicolon,
-      )),
+      optional($._if_init),
       // TODO: expr_level -1
-      $.rhs_expression_cc,
+      alias($.rhs_expression_cc, $.if_cond),
       $._typical_block,
       //optional($._implicit_semicolon),
-      optional(seq(
-        $._kw_else,
-        choice(
-          $.if_statement,
-          $.block_statement,
-          $.do_statement,
-        ),
-      )),
+      optional(alias($._if_statement_else_part, $.else)),
     )),
+
+    _if_init : $ => seq(
+      // but "in" or "not_in" not allowed in the statement itself
+      optional(
+        alias($.simple_statement_nfs_cc, $.if_init),
+      ),
+      $._t_semicolon,
+    ),
+
+    _if_statement_else_part : $ => seq(
+      $._kw_else,
+      choice(
+        $.if_statement,
+        $.block_statement,
+        $.do_statement,
+      ),
+    ),
 
     // krnowak: import declaration
 
@@ -1297,16 +1300,16 @@ module.exports = grammar({
     ),
 
     simple_statement_nfs_cc : $ => choice(
-      $._assign_statement_nfs_cc,
-      $._const_declaration_nfs_cc,
-      $._var_declaration_nfs_cc,
+      alias($._assign_statement_nfs_cc, $.assign_statement),
+      alias($._const_declaration_nfs_cc, $.const_declaration),
+      alias($._var_declaration_nfs_cc, $.var_declaration),
       $.lhs_expression_cc, // expression_statement_nfs_cc
     ),
 
     simple_statement_nfs_cc_nie : $ => choice(
-      $._assign_statement_nfs_cc_nie,
-      $._const_declaration_nfs_cc,
-      $._var_declaration_nfs_cc,
+      alias($._assign_statement_nfs_cc_nie, $.assign_statement),
+      alias($._const_declaration_nfs_cc, $.const_declaration),
+      alias($._var_declaration_nfs_cc, $.var_declaration),
       $.lhs_expression_cc_nie, // expression_statement_nfs_cc_nie
     ),
 

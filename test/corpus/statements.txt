@@ -1,0 +1,526 @@
+====================
+Assign statements
+====================
+
+package foo
+
+a, b += 1, 2
+a, b &= 1, 2
+a, b &~= 1, 2
+a, b &&= 1, 2
+a, b ||= 1, 2
+a, b = 1, 2
+a, b %= 1, 2
+a, b %%= 1, 2
+a, b *= 1, 2
+a, b |= 1, 2
+a, b /= 1, 2
+a, b <<= 1, 2
+a, b >>= 1, 2
+a, b -= 1, 2
+a, b ~= 1, 2
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer)))
+  (assign_statement
+    (lhs_expressions
+      (identifier)
+      (identifier))
+    (op)
+    (rhs_expressions
+      (integer)
+      (integer))))
+
+====================
+Attribute statements
+====================
+
+package foo
+
+@require import "core/fmt"
+@(require) import sl "core/slice"
+@(require, tag="tag") import "core/math"
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (attribute_statement
+    (attributes
+      (attribute
+        (identifier)))
+    (import_declaration
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (attribute_statement
+    (attributes
+      (attribute
+        (identifier)))
+    (import_declaration
+      (package_name)
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (attribute_statement
+    (attributes
+      (attribute
+        (identifier))
+      (attribute
+        (identifier)
+        (string
+          (open)
+          (string_content)
+          (close))))
+  (import_declaration
+    (string
+      (open)
+      (string_content)
+      (close)))))
+
+====================
+Block statements
+====================
+
+package foo
+
+{ a = 1 }
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (block_statement
+    (assign_statement
+      (lhs_expressions
+        (identifier))
+      (op)
+      (rhs_expressions
+        (integer)))))
+
+====================
+Break statements
+====================
+
+package foo
+
+break
+break foo
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (break_statement)
+  (break_statement
+    (identifier)))
+
+====================
+Continue statements
+====================
+
+package foo
+
+continue
+continue foo
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (continue_statement)
+  (continue_statement
+    (identifier)))
+
+====================
+Defer statements
+====================
+
+package foo
+
+defer {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (defer_statement
+    (block_statement)))
+
+====================
+Fallthrough statements
+====================
+
+package foo
+
+fallthrough
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (fallthrough_statement))
+
+====================
+For statements
+====================
+
+package foo
+
+for {}
+for ;; {}
+for some_item in some_collection {}
+for some_boolean {}
+for ; some_bool; {}
+for some_bool = true; some_bool {}
+for some_bool = true; some_bool; {}
+for some_bool = true; some_bool; some_bool = false {}
+for ; some_bool; some_bool = false {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (for_statement
+    (block_statement))
+  (for_statement
+    (block_statement))
+  (for_statement
+    (for_range
+      (identifier)
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (identifier))))
+    (for_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (identifier))))
+    (for_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (identifier))))
+    (for_cond
+      (identifier))
+    (for_post
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (identifier))))
+    (block_statement))
+  (for_statement
+    (for_cond
+      (identifier))
+    (for_post
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (identifier))))
+    (block_statement)))
+
+====================
+Foreign block declarations
+====================
+
+package foo
+
+foreign {}
+foreign foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (foreign_block_declaration
+    (block_statement))
+  (foreign_block_declaration
+    (identifier)
+    (block_statement)))
+
+====================
+Foreign import declarations
+====================
+
+package foo
+
+foreign import "foo"
+foreign import bar "bar"
+foreign import { "foo", "bar" }
+foreign import baz { "foo", "bar" }
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (foreign_import_declaration
+    (paths
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (foreign_import_declaration
+    (identifier)
+    (paths
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (foreign_import_declaration
+    (paths
+      (string
+        (open)
+        (string_content)
+        (close))
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (foreign_import_declaration
+    (identifier)
+    (paths
+      (string
+        (open)
+        (string_content)
+        (close))
+      (string
+        (open)
+        (string_content)
+        (close)))))
+
+====================
+If statements
+====================
+
+package foo
+
+if some_bool {}
+if ; some_bool {}
+if some_bool = true; some_bool {}
+if some_bool {} else {}
+if some_bool {} else if some_other_bool {} else {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (if_statement
+    (if_cond
+      (identifier))
+    (block_statement))
+  (if_statement
+    (if_cond
+      (identifier))
+    (block_statement))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (identifier))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (if_statement
+    (if_cond
+      (identifier))
+    (block_statement)
+    (else
+      (block_statement)))
+  (if_statement
+    (if_cond
+      (identifier))
+    (block_statement)
+    (else
+      (if_statement
+        (if_cond
+          (identifier))
+        (block_statement)
+        (else
+          (block_statement))))))
+
+====================
+Import declarations
+====================
+
+package foo
+
+import "foo"
+import bar "foo"
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (import_declaration
+    (string
+      (open)
+      (string_content)
+      (close)))
+  (import_declaration
+    (package_name)
+    (string
+      (open)
+      (string_content)
+      (close))))

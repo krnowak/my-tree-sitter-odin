@@ -396,3 +396,38 @@ b4 : bit_set[0..<7; u32] : ---
       (identifier))
     (values
       (uninit))))
+
+====================
+Ternary types
+====================
+
+package foo
+
+un : uint when (a == b) else
+     u32  when a == 4 else
+     u64 : ---
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (ternary_type
+      (identifier)
+      (parentheses_expression
+        (binary_expression
+          (identifier)
+          (op)
+          (identifier)))
+      (ternary_type
+        (identifier)
+        (binary_expression
+          (identifier)
+          (op)
+          (integer))
+        (identifier)))
+    (values
+      (uninit))))
