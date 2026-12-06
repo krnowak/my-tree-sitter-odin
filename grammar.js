@@ -2138,36 +2138,36 @@ module.exports = grammar({
       $.type,
       //optional($._implicit_semicolon),
       $._t_openbrace,
-      repeatCommaTrailing($, $.bit_field_entry),
+      optional(alias($._bit_field_fields, $.fields)),
       $._t_closebrace,
     ),
 
-    bit_field_entry : $ => seq(
+    _bit_field_fields : $ => repeatComma1Trailing($, alias($._bit_field_field, $.field)),
+
+    _bit_field_field : $ => seq(
       $.identifier,
       $._t_colon,
       $._type_maybe_in_parentheses,
       $._t_or,
       // TODO: expr_level -1
       $.lhs_expression_cc,
-      optional($.string),
+      optional(alias($.string, $.tag)),
     ),
 
     enum_type : $ => seq(
       $._kw_enum,
       optional($._type_maybe_in_parentheses),
       //optional($._implicit_semicolon),
-      $.enum_field_entries,
-    ),
-
-    // TODO: move to operator helpers
-    enum_field_entries : $ => seq(
       $._t_openbrace,
-      repeatCommaTrailing($, $.enum_field_entry),
+      optional(alias($._enum_fields, $.fields)),
       $._t_closebrace,
     ),
 
     // TODO: move to operator helpers
-    enum_field_entry : $ => seq(
+    _enum_fields : $ => repeatComma1Trailing($, alias($._enum_field, $.field)),
+
+    // TODO: move to operator helpers
+    _enum_field : $ => seq(
       $.identifier,
       optional(seq(
         $._t_eq,

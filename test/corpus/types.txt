@@ -4,10 +4,10 @@ Simple types
 
 package foo
 
-t : int : 0
-pt : some_package.some_type : 0
-it : some_type(t) : 0
-ipt : some_package.other_type(it) : 0
+t : int : ---
+pt : some_package.some_type : ---
+it : some_type(t) : ---
+ipt : some_package.other_type(it) : ---
 
 ---
 
@@ -19,7 +19,7 @@ ipt : some_package.other_type(it) : 0
       (identifier))
     (identifier)
     (values
-      (integer)))
+      (uninit)))
   (const_declaration
     (names
       (identifier))
@@ -27,7 +27,7 @@ ipt : some_package.other_type(it) : 0
       (identifier)
       (identifier))
     (values
-      (integer)))
+      (uninit)))
   (const_declaration
     (names
       (identifier))
@@ -35,7 +35,7 @@ ipt : some_package.other_type(it) : 0
       (identifier)
       (identifier))
     (values
-      (integer)))
+      (uninit)))
   (const_declaration
     (names
       (identifier))
@@ -44,7 +44,7 @@ ipt : some_package.other_type(it) : 0
       (identifier)
       (identifier))
     (values
-      (integer))))
+      (uninit))))
 
 ====================
 Other types
@@ -61,6 +61,8 @@ s4 : [some_enum]int : ---
 s5 : [dynamic]int : ---
 s6 : [dynamic; 4]int : ---
 s7 : [^]int : ---
+m1 : map[int]int : ---
+m2 : matrix[4,4]f32 : ---
 
 ---
 
@@ -131,6 +133,23 @@ s7 : [^]int : ---
     (names
       (identifier))
     (multi_pointer_type
+      (identifier))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (map_type
+      (identifier)
+      (identifier))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (matrix_type
+      (integer)
+      (integer)
       (identifier))
     (values
       (uninit))))
@@ -217,5 +236,163 @@ sss : #sparse[PP_E]int : ---
       (fixed_array_type
         (identifier)
         (identifier)))
+    (values
+      (uninit))))
+
+====================
+Bit field types
+====================
+
+package foo
+
+bf : bit_field u8 { foo : u8 | 5 `some-tag` } : ---
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (bit_field_type
+      (identifier)
+      (fields
+        (field
+          (identifier)
+          (identifier)
+          (integer)
+          (tag
+            (open)
+            (string_content)
+            (close)))))
+    (values
+      (uninit))))
+
+====================
+Enumeration types
+====================
+
+package foo
+
+e0 : enum { } : ---
+e1 : enum { foo, bar } : ---
+e2 : enum u8 { baz, quux } : ---
+e3 : enum { a = 1, b = 3 } : ---
+e4 : enum u8 { x = 42, y = 13 } : ---
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (enum_type)
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (enum_type
+      (fields
+        (field
+          (identifier))
+        (field
+          (identifier))))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (enum_type
+      (identifier)
+      (fields
+        (field
+          (identifier))
+        (field
+          (identifier))))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (enum_type
+      (fields
+        (field
+          (identifier)
+          (integer))
+        (field
+          (identifier)
+          (integer))))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (enum_type
+      (identifier)
+      (fields
+        (field
+          (identifier)
+          (integer))
+        (field
+          (identifier)
+          (integer))))
+    (values
+      (uninit)))
+)
+
+====================
+Bit set types
+====================
+
+package foo
+
+b1 : bit_set[some_enum] : ---
+b2 : bit_set[some_enum; u32] : ---
+b3 : bit_set[0..<7] : ---
+b4 : bit_set[0..<7; u32] : ---
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (bit_set_type
+      (identifier))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (bit_set_type
+      (identifier)
+      (identifier))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (bit_set_type
+      (binary_expression
+        (integer)
+        (op)
+        (integer)))
+    (values
+      (uninit)))
+  (const_declaration
+    (names
+      (identifier))
+    (bit_set_type
+      (binary_expression
+        (integer)
+        (op)
+        (integer))
+      (identifier))
     (values
       (uninit))))
