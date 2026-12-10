@@ -852,3 +852,52 @@ package foo
         (identifier))
       (for_statement
         (block_statement)))))
+
+====================
+Do statements
+====================
+
+package foo
+
+/*
+
+not really a legal odin, because do expects a non-empty statement, but
+we only test the do statement, not the statement it contains
+
+*/
+
+for do ;
+if a do ;
+if a do ; else do ;
+when a do ;
+when a do ; else do ;
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (comment)
+  (for_statement
+    (do_statement))
+  (if_statement
+    (if_cond
+      (identifier))
+    (do_statement))
+  (if_statement
+    (if_cond
+      (identifier))
+    (do_statement)
+    (else
+      (do_statement)))
+  (when_statement
+    (when_cond
+      (identifier))
+    (do_statement))
+  (when_statement
+    (when_cond
+      (identifier))
+    (do_statement)
+    (else
+      (do_statement)))
+)
