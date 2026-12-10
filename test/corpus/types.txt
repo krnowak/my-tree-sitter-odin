@@ -177,7 +177,7 @@ sss : #sparse[PP_E]int : ---
       (identifier))
     (directive_with_type
       (directive
-        (directive_name))
+        (d_type))
       (procedure_type
         (parameters)))
     (values
@@ -187,7 +187,7 @@ sss : #sparse[PP_E]int : ---
       (identifier))
     (directive_with_type
       (directive
-        (directive_name))
+        (d_column_major))
       (matrix_type
         (integer)
         (integer)
@@ -199,7 +199,7 @@ sss : #sparse[PP_E]int : ---
       (identifier))
     (directive_with_type
       (directive
-        (directive_name))
+        (d_row_major))
       (matrix_type
         (integer)
         (integer)
@@ -211,7 +211,7 @@ sss : #sparse[PP_E]int : ---
       (identifier))
     (directive_with_type
       (directive
-        (directive_name))
+        (d_simd))
       (fixed_array_type
         (integer)
         (identifier)))
@@ -222,7 +222,7 @@ sss : #sparse[PP_E]int : ---
       (identifier))
     (directive_with_type
       (directive
-        (directive_name))
+        (d_soa))
       (slice_type
         (identifier)))
     (values
@@ -232,7 +232,7 @@ sss : #sparse[PP_E]int : ---
       (identifier))
     (directive_with_type
       (directive
-        (directive_name))
+        (d_sparse))
       (fixed_array_type
         (identifier)
         (identifier)))

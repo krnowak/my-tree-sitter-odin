@@ -201,69 +201,69 @@ module.exports = grammar({
     $._kw_when,
     $._kw_where,
     // directives
-    $._d_align, // call or integer (only in asm)
-    $._d_align_stack, // simple
-    $._d_all_or_none, // simple
-    $._d_any_int, // simple
-    $._d_assert, // call
-    $._d_bounds_check, // simple
-    $._d_branch_location, // simple
-    $._d_by_ptr, // simple
-    $._d_byte, // integers
-    $._d_caller_expression, // simple or call
-    $._d_caller_location, // simple
-    $._d_clobber, // asm operand
-    $._d_column_major, // simple
-    $._d_config, // call
-    $._d_const, // simple
-    $._d_c_vararg, // simple
-    $._d_defined, // call
-    $._d_directory, // simple
-    $._d_exists, // call
-    $._d_file, // simple
-    $._d_force_inline, // simple
-    $._d_force_no_inline, // simple
-    $._d_hash, // call
-    $._d_line, // simple
-    $._d_load, // call
-    $._d_load_directory, // call
-    $._d_load_hash, // call
-    $._d_location, // call
-    $._d_max_field_align, // call
-    $._d_min_field_align, // call
-    $._d_must_tail, // simple
-    $._d_no_alias, // simple
-    $._d_no_bounds_check, // simple
-    $._d_no_broadcast, // simple
-    $._d_no_init, // simple
-    $._d_no_nil, // simple
-    $._d_no_type_assert, // simple
-    $._d_nop, // integer
-    $._d_optional_allocator_error, // simple
-    $._d_optional_ok, // simple
-    $._d_packed, // simple
-    $._d_panic, // call
-    $._d_partial, // simple
-    $._d_post, // asm memory operand
-    $._d_pre, // asm memory operand
-    $._d_preserve, // asm operand
-    $._d_procedure, // simple
-    $._d_pure, // simple
-    $._d_raw_union, // simple
-    $._d_reverse, // simple
-    $._d_row_major, // simple
-    $._d_shared_nil, // simple
-    $._d_simd, // simple? #simd[N]T
-    $._d_skip, // integer
-    $._d_simple, // simple
-    $._d_soa, // simple? #soa[N]T
-    $._d_soa_split, // simple
-    $._d_sparse, // simple? #sparse[Key]T
-    $._d_subtype, // simple
-    $._d_type, // simple
-    $._d_type_assert, // simple
-    $._d_unroll, // simple or call
-    $._d_volatile, // simple
+    $.d_align, // call or integer (only in asm)
+    $.d_align_stack, // simple
+    $.d_all_or_none, // simple
+    $.d_any_int, // simple
+    $.d_assert, // call
+    $.d_bounds_check, // simple
+    $.d_branch_location, // simple
+    $.d_by_ptr, // simple
+    $.d_byte, // integers
+    $.d_caller_expression, // simple or call
+    $.d_caller_location, // simple
+    $.d_clobber, // asm operand
+    $.d_column_major, // simple
+    $.d_config, // call
+    $.d_const, // simple
+    $.d_c_vararg, // simple
+    $.d_defined, // call
+    $.d_directory, // simple
+    $.d_exists, // call
+    $.d_file, // simple
+    $.d_force_inline, // simple
+    $.d_force_no_inline, // simple
+    $.d_hash, // call
+    $.d_line, // simple
+    $.d_load, // call
+    $.d_load_directory, // call
+    $.d_load_hash, // call
+    $.d_location, // call
+    $.d_max_field_align, // call
+    $.d_min_field_align, // call
+    $.d_must_tail, // simple
+    $.d_no_alias, // simple
+    $.d_no_bounds_check, // simple
+    $.d_no_broadcast, // simple
+    $.d_no_init, // simple
+    $.d_no_nil, // simple
+    $.d_no_type_assert, // simple
+    $.d_nop, // integer
+    $.d_optional_allocator_error, // simple
+    $.d_optional_ok, // simple
+    $.d_packed, // simple
+    $.d_panic, // call
+    $.d_partial, // simple
+    $.d_post, // asm memory operand
+    $.d_pre, // asm memory operand
+    $.d_preserve, // asm operand
+    $.d_procedure, // simple
+    $.d_pure, // simple
+    $.d_raw_union, // simple
+    $.d_reverse, // simple
+    $.d_row_major, // simple
+    $.d_shared_nil, // simple
+    $.d_simd, // simple? #simd[N]T
+    $.d_skip, // integer
+    $.d_simple, // simple
+    $.d_soa, // simple? #soa[N]T
+    $.d_soa_split, // simple
+    $.d_sparse, // simple? #sparse[Key]T
+    $.d_subtype, // simple
+    $.d_type, // simple
+    $.d_type_assert, // simple
+    $.d_unroll, // simple or call
+    $.d_volatile, // simple
     // other terminals that may add a semicolon
     $.integer,
     $.float,
@@ -378,7 +378,7 @@ module.exports = grammar({
     //
     // TODO(krnowak): not sure about this one, whether this should be
     // a conflict or some precedence stuff
-    [$.inline_directive_statement, $.atom_expression],
+    [$._inline_directive_statement, $.atom_expression],
     //    Unresolved conflict for symbol sequence:
     //
     //      package  must_tail_directive  •  _implicit_semicolon  …
@@ -390,7 +390,7 @@ module.exports = grammar({
     //
     // TODO(krnowak): not sure about this one, whether this should be
     // a conflict or some precedence stuff
-    [$.must_tail_directive_statement, $.atom_expression],
+    [$._must_tail_directive_statement, $.atom_expression],
     //    Unresolved conflict for symbol sequence:
     //
     //      package  _kw_for  procedure_type  •  _kw_do  …
@@ -759,23 +759,23 @@ module.exports = grammar({
     // krnowak: directive statement
 
     directive_statement : $ => choice(
-      $.statement_directive_statement, // ends with a closing brace, $.statement, $.do_statement or $._statement_separator
-      $.unroll_for_directive_statement, // ends with a closing brace or $.do_statement
-      $.partial_switch_directive_statement, // ends with a closing brace
-      $.reverse_for_directive_statement, // ends with a closing brace or $.do_statement
-      $.call_directive_statement, // ends with $._statement_separator
-      $.inline_directive_statement, // ends with $._statement_separator
-      $.must_tail_directive_statement, // ends with $._statement_separator
+      $._statement_directive_statement, // ends with a closing brace, $.statement, $.do_statement or $._statement_separator
+      $._unroll_for_directive_statement, // ends with a closing brace or $.do_statement
+      $._partial_switch_directive_statement, // ends with a closing brace
+      $._reverse_for_directive_statement, // ends with a closing brace or $.do_statement
+      $._call_directive_statement, // ends with $._statement_separator
+      $._inline_directive_statement, // ends with $._statement_separator
+      $._must_tail_directive_statement, // ends with $._statement_separator
     ),
 
-    statement_directive_statement : $ => seq(
+    _statement_directive_statement : $ => seq(
       alias($._statement_directive, $.directive),
       choice(
         $.block_statement,
         $.if_statement,
         $.when_statement,
         $.for_statement,
-        $.unroll_for_directive_statement,
+        $._unroll_for_directive_statement,
         $.switch_statement,
         $.return_statement,
         $.defer_statement,
@@ -787,34 +787,28 @@ module.exports = grammar({
 
     _statement_directive : $ => seq(
       $._t_hash,
-      alias($._statement_directive_name, $.directive_name),
+      $._statement_directive_name,
     ),
 
     _statement_directive_name : $ => choice(
-      $._d_bounds_check,
-      $._d_no_bounds_check,
-      $._d_no_type_assert,
-      $._d_type_assert,
+      $.d_bounds_check,
+      $.d_no_bounds_check,
+      $.d_no_type_assert,
+      $.d_type_assert,
     ),
 
-    unroll_for_directive_statement : $ => seq(
-      $._unroll_directive,
+    _unroll_for_directive_statement : $ => seq(
+      alias($._unroll_directive, $.directive),
       $.for_statement,
     ),
 
-    _unroll_directive : $ => choice(
-      alias($._basic_unroll_directive, $.directive),
-      alias($._unroll_directive_with_args, $.directive_call),
+    _unroll_directive : $ => seq(
+      $._t_hash,
+      $.d_unroll,
+      optional(alias($._unroll_directive_args, $.args)),
     ),
 
-    _basic_unroll_directive : $ => seq(
-      $._t_hash,
-      alias($._d_unroll, $.directive_name),
-    ),
-
-    _unroll_directive_with_args : $ => seq(
-      $._t_hash,
-      alias($._d_unroll, $.directive_name),
+    _unroll_directive_args : $ => seq(
       $._t_openparen,
       $._unroll_parameter_list,
       $._t_closeparen,
@@ -831,38 +825,38 @@ module.exports = grammar({
       alias($._value, $.value),
     ),
 
-    partial_switch_directive_statement : $ => seq(
+    _partial_switch_directive_statement : $ => seq(
       alias($._partial_directive, $.directive),
       choice(
-        $.labeled_switch_statement,
+        $._labeled_switch_statement,
         $.switch_statement,
       ),
     ),
 
     _partial_directive : $ => seq(
       $._t_hash,
-      alias($._d_partial, $.directive_name),
+      $.d_partial,
     ),
 
-    reverse_for_directive_statement : $ => seq(
+    _reverse_for_directive_statement : $ => seq(
       alias($._reverse_directive, $.directive),
       choice(
-        $.labeled_for_statement,
+        $._labeled_for_statement,
         $.for_statement,
       ),
     ),
 
     _reverse_directive : $ => seq(
       $._t_hash,
-      alias($._d_reverse, $.directive_name),
+      $.d_reverse,
     ),
 
-    call_directive_statement : $ => prec('call_statement', seq(
-      $.directive_call,
+    _call_directive_statement : $ => prec('call_statement', seq(
+      $._directive_call,
       $._statement_separator,
     )),
 
-    inline_directive_statement : $ => seq(
+    _inline_directive_statement : $ => seq(
       $.inline_directive,
       $._statement_separator,
     ),
@@ -874,12 +868,12 @@ module.exports = grammar({
 
     _inline_directive : $ => seq(
       $._t_hash,
-      alias($._inline_directive_name, $.directive_name),
+      $._inline_directive_name,
     ),
 
     _inline_directive_name : $ => choice(
-      $._d_force_inline,
-      $._d_force_no_inline,
+      $.d_force_inline,
+      $.d_force_no_inline,
     ),
 
     inline_directive_expression : $ => choice(
@@ -910,7 +904,7 @@ module.exports = grammar({
       $._t_closeparen,
     )),
 
-    must_tail_directive_statement : $ => seq(
+    _must_tail_directive_statement : $ => seq(
       $.must_tail_directive,
       $._statement_separator,
     ),
@@ -922,7 +916,7 @@ module.exports = grammar({
 
     _must_tail_directive : $ => seq(
       $._t_hash,
-      alias($._d_must_tail, $.directive_name),
+      $.d_must_tail,
     ),
 
     must_tail_directive_expression : $ => choice(
@@ -1113,12 +1107,12 @@ module.exports = grammar({
     // krnowak: label statement
 
     label_statement : $ => choice(
-      $.labeled_partial_switch_directive_statement,
-      $.labeled_reverse_for_directive_statement,
-      $.labeled_switch_statement,
-      $.labeled_for_statement,
-      $.labeled_block_statement,
-      $.labeled_if_statement,
+      $._labeled_partial_switch_directive_statement,
+      $._labeled_reverse_for_directive_statement,
+      $._labeled_switch_statement,
+      $._labeled_for_statement,
+      $._labeled_block_statement,
+      $._labeled_if_statement,
     ),
 
     label : $ => seq(
@@ -1126,32 +1120,32 @@ module.exports = grammar({
       $._t_colon,
     ),
 
-    labeled_partial_switch_directive_statement : $ => seq(
+    _labeled_partial_switch_directive_statement : $ => seq(
       $.label,
-      $.partial_switch_directive_statement,
+      $._partial_switch_directive_statement,
     ),
 
-    labeled_reverse_for_directive_statement : $ => seq(
+    _labeled_reverse_for_directive_statement : $ => seq(
       $.label,
-      $.reverse_for_directive_statement,
+      $._reverse_for_directive_statement,
     ),
 
-    labeled_switch_statement : $ => seq(
+    _labeled_switch_statement : $ => seq(
       $.label,
       $.switch_statement,
     ),
 
-    labeled_for_statement : $ => seq(
+    _labeled_for_statement : $ => seq(
       $.label,
       $.for_statement,
     ),
 
-    labeled_block_statement : $ => seq(
+    _labeled_block_statement : $ => seq(
       $.label,
       $.block_statement,
     ),
 
-    labeled_if_statement : $ => seq(
+    _labeled_if_statement : $ => seq(
       $.label,
       $.if_statement,
     ),
@@ -1223,7 +1217,7 @@ module.exports = grammar({
       $._kw_using,
       choice(
         $._lhs_expression_list,
-        $._var_declaration_nfs,
+        alias($._var_declaration_nfs, $.var_declaration),
       ),
       $._statement_separator,
     ),
@@ -1267,18 +1261,20 @@ module.exports = grammar({
       $._kw_when,
       // TODO: expr level -1
       // TODO: allow_in_expr = true
-      $.rhs_expression_cc,
+      alias($.rhs_expression_cc, $.when_cond),
       $._typical_block,
       //optional($._implicit_semicolon),
-      optional(seq(
-        $._kw_else,
-        choice(
-          $.when_statement,
-          $.block_statement,
-          $.do_statement,
-        ),
-      )),
+      optional(alias($._when_else_part, $.else)),
     )),
+
+    _when_else_part : $ => seq(
+      $._kw_else,
+      choice(
+        $.when_statement,
+        $.block_statement,
+        $.do_statement,
+      ),
+    ),
 
     // krnowak: expression statement
 
@@ -1771,7 +1767,7 @@ module.exports = grammar({
       $.parentheses_expression,
       $.distinct_type,
       $.just_directive,
-      $.directive_call,
+      $._directive_call,
       $.procedure_literal,
       $.procedure_group,
       // TODO: should this be just $.type? the problem is trying to
@@ -1811,56 +1807,56 @@ module.exports = grammar({
 
     _type_directive : $ => seq(
       $._t_hash,
-      alias($._type_directive_name, $.directive_name),
+      $._type_directive_name,
     ),
 
     _type_directive_name : $ => choice(
-      $._d_type,
-      $._d_column_major,
-      $._d_row_major,
-      $._d_simd,
-      $._d_soa,
-      $._d_sparse,
+      $.d_type,
+      $.d_column_major,
+      $.d_row_major,
+      $.d_simd,
+      $.d_soa,
+      $.d_sparse,
     ),
 
     just_directive : $ => alias($._just_directive, $.directive),
 
     _just_directive : $ => seq(
       $._t_hash,
-      alias($._no_arg_directive_name, $.directive_name),
+      $._no_arg_directive_name,
     ),
 
     _no_arg_directive_name : $ => choice(
-      $._d_file,
-      $._d_directory,
-      $._d_line,
-      $._d_procedure,
-      $._d_caller_location,
-      $._d_caller_expression,
-      $._d_branch_location,
+      $.d_file,
+      $.d_directory,
+      $.d_line,
+      $.d_procedure,
+      $.d_caller_location,
+      $.d_caller_expression,
+      $.d_branch_location,
     ),
 
-    directive_call : $ => seq(
+    _directive_call : $ => seq(
       alias($._call_directive, $.directive),
-      $._call_paren_part,
     ),
 
     _call_directive : $ => seq(
       $._t_hash,
-      alias($._call_directive_name, $.directive_name),
+      $._call_directive_name,
+      alias($._call_paren_part, $.args),
     ),
 
     _call_directive_name : $ => choice(
-      $._d_location,
-      $._d_config,
-      $._d_defined,
-      $._d_exists,
-      $._d_hash,
-      $._d_load,
-      $._d_load_directory,
-      $._d_load_hash,
-      $._d_panic,
-      $._d_assert,
+      $.d_location,
+      $.d_config,
+      $.d_defined,
+      $.d_exists,
+      $.d_hash,
+      $.d_load,
+      $.d_load_directory,
+      $.d_load_hash,
+      $.d_panic,
+      $.d_assert,
     ),
 
     procedure_literal : $ => seq(
@@ -1885,16 +1881,16 @@ module.exports = grammar({
     // TODO: move to operator helpers
     _procedure_trailing_directive : $ => seq(
       $._t_hash,
-      alias($._procedure_trailing_directive_name, $.directive_name),
+      $._procedure_trailing_directive_name,
     ),
 
     _procedure_trailing_directive_name : $ => choice(
-      $._d_optional_ok,
-      $._d_optional_allocator_error,
-      $._d_bounds_check,
-      $._d_no_bounds_check,
-      $._d_type_assert,
-      $._d_no_type_assert,
+      $.d_optional_ok,
+      $.d_optional_allocator_error,
+      $.d_bounds_check,
+      $.d_no_bounds_check,
+      $.d_type_assert,
+      $.d_no_type_assert,
     ),
 
     procedure_type : $ => seq(
@@ -2205,23 +2201,27 @@ module.exports = grammar({
       $._t_closebrace,
     ),
 
-    struct_directives : $ => repeat1($._struct_directive),
+    struct_directives : $ => repeat1(alias($._struct_directive, $.directive)),
 
     _struct_directive : $ => choice(
-      alias($._basic_struct_directive, $.directive),
-      alias($._struct_directive_call, $.directive_call),
+      $._basic_struct_directive,
+      $._struct_directive_call,
     ),
 
     // TODO: move to operator helpers
     _basic_struct_directive : $ => seq(
       $._t_hash,
-      alias($._no_arg_struct_directive_name, $.directive_name),
+      $._no_arg_struct_directive_name,
     ),
 
     // TODO: move to operator helpers
     _struct_directive_call : $ => seq(
       $._t_hash,
-      alias($._struct_directive_name, $.directive_name),
+      $._struct_directive_name,
+      alias($._struct_directive_call_args, $.args),
+    ),
+
+    _struct_directive_call_args : $ => seq(
       // TODO: expr_level -1
       $._t_openparen,
       $.rhs_expression_cc,
@@ -2229,16 +2229,16 @@ module.exports = grammar({
     ),
 
     _no_arg_struct_directive_name : $ => choice(
-      $._d_all_or_none,
-      $._d_packed,
-      $._d_raw_union,
-      $._d_simple,
+      $.d_all_or_none,
+      $.d_packed,
+      $.d_raw_union,
+      $.d_simple,
     ),
 
     _struct_directive_name : $ => choice(
-      $._d_align,
-      $._d_min_field_align,
-      $._d_max_field_align,
+      $.d_align,
+      $.d_min_field_align,
+      $.d_max_field_align,
     ),
 
     // TODO: move to operator helpers
@@ -2308,31 +2308,35 @@ module.exports = grammar({
       )),
     ),
 
-    union_directives : $ => repeat1($._union_directive),
+    union_directives : $ => repeat1(alias($._union_directive, $.directive)),
 
     _union_directive : $ => choice(
-      alias($._basic_union_directive, $.directive),
-      alias($._union_directive_call, $.directive_call),
+      $._basic_union_directive,
+      $._union_directive_call,
     ),
 
     // TODO: move to operator helpers
     _basic_union_directive : $ => seq(
       $._t_hash,
-      alias($._no_arg_union_directive_name, $.directive_name),
+      $._no_arg_union_directive_name,
     ),
 
     // TODO: move to operator helpers
     _union_directive_call : $ => seq(
       $._t_hash,
-      alias($._d_align, $.directive_name),
+      $.d_align,
+      alias($._union_directive_call_args, $.args),
+    ),
+
+    _union_directive_call_args : $ => seq(
       $._t_openparen,
       $.rhs_expression_cc,
       $._t_closeparen,
     ),
 
     _no_arg_union_directive_name : $ => choice(
-      $._d_no_nil,
-      $._d_shared_nil,
+      $.d_no_nil,
+      $.d_shared_nil,
     ),
 
     // TODO: move to operator helpers
@@ -2367,7 +2371,7 @@ module.exports = grammar({
 
     _spec_or_clobber : $ => choice(
       $.asm_spec,
-      $._asm_clobber,
+      alias($._asm_clobber, $.clobber),
     ),
 
     asm_spec : $ => seq(
@@ -2389,38 +2393,40 @@ module.exports = grammar({
 
     _asm_spec_directive : $ => seq(
       $._t_hash,
-      alias($._asm_spec_directive_name, $.directive_name),
+      $._asm_spec_directive_name,
     ),
 
     _asm_spec_directive_name : $ => choice(
-      $._d_no_init,
+      $.d_no_init,
     ),
 
     _asm_clobber : $ => choice(
-      alias($._simple_clobber, $.clobber),
-      alias($._clobber_with_operand, $.clobber_with_operand),
+      $._simple_clobber,
+      $._clobber_with_operand,
     ),
 
     _simple_clobber : $ => seq(
       $._t_hash,
-      alias($._simple_clobber_name, $.clobber_name),
+      $._simple_clobber_name,
     ),
 
     _simple_clobber_name : $ => choice(
-      $._d_align_stack,
-      $._d_pure,
-      $._d_volatile,
+      $.d_align_stack,
+      $.d_pure,
+      $.d_volatile,
     ),
 
+    // TODO: not sure whether the operand should be grouped together
+    // with the directive or should be next to it
     _clobber_with_operand : $ => seq(
       $._t_hash,
-      alias($._clobber_with_operand_name, $.clobber_name),
-      $.asm_operand,
+      $._clobber_with_operand_name,
+      alias($.asm_operand, $.args),
     ),
 
     _clobber_with_operand_name : $ => choice(
-      $._d_clobber,
-      $._d_preserve,
+      $.d_clobber,
+      $.d_preserve,
     ),
 
     asm_operand : $ => choice(
@@ -2478,12 +2484,12 @@ module.exports = grammar({
 
     _asm_memory_operand_directive : $ => seq(
       $._t_hash,
-      alias($._asm_memory_operand_directive_name, $.directive_name)
+      $._asm_memory_operand_directive_name,
     ),
 
     _asm_memory_operand_directive_name : $ => choice(
-      $._d_post,
-      $._d_pre,
+      $.d_post,
+      $.d_pre,
     ),
 
     asm_shift : $ => seq(
@@ -2558,14 +2564,14 @@ module.exports = grammar({
 
     _asm_directive : $ => seq(
       $._t_hash,
-      alias($._asm_directive_name, $.directive_name),
+      $._asm_directive_name,
     ),
 
     _asm_directive_name : $ => choice(
-      $._d_align,
-      $._d_byte,
-      $._d_nop,
-      $._d_skip,
+      $.d_align,
+      $.d_byte,
+      $.d_nop,
+      $.d_skip,
     ),
 
     asm_memory_operand : $ => seq(
@@ -2631,7 +2637,7 @@ module.exports = grammar({
       $.identifier,
       $.parentheses_expression,
       $.just_directive,
-      $.directive_call,
+      alias($._directive_call, $.directive),
       // atom expressions
       $.call_atom_expression,
       $.selector_atom_expression,
@@ -2955,18 +2961,18 @@ module.exports = grammar({
 
     _field_prefix_directive : $ => seq(
       $._t_hash,
-      alias($._field_prefix_directive_name, $.directive_name),
+      $._field_prefix_directive_name,
     ),
 
     _field_prefix_directive_name : $ => choice(
-      $._d_by_ptr,
-      $._d_any_int,
-      $._d_c_vararg,
-      $._d_const,
-      $._d_no_alias,
-      $._d_no_broadcast,
-      $._d_soa_split,
-      $._d_subtype,
+      $.d_by_ptr,
+      $.d_any_int,
+      $.d_c_vararg,
+      $.d_const,
+      $.d_no_alias,
+      $.d_no_broadcast,
+      $.d_soa_split,
+      $.d_subtype,
     ),
 
     //

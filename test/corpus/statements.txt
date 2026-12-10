@@ -299,6 +299,7 @@ for some_bool = true; some_bool {}
 for some_bool = true; some_bool; {}
 for some_bool = true; some_bool; some_bool = false {}
 for ; some_bool; some_bool = false {}
+#reverse for {}
 
 ---
 
@@ -372,7 +373,12 @@ for ; some_bool; some_bool = false {}
         (op)
         (rhs_expressions
           (identifier))))
-    (block_statement)))
+    (block_statement))
+  (directive_statement
+    (directive
+      (d_reverse))
+    (for_statement
+      (block_statement))))
 
 ====================
 Foreign block declarations
@@ -565,6 +571,7 @@ switch v in value {}
 switch a = 4; a {}
 switch a = 4; {}
 switch a {}
+#partial switch {}
 
 ---
 
@@ -619,24 +626,229 @@ switch a {}
   (switch_statement
     (control
       (identifier)))
-)
+  (directive_statement
+    (directive
+      (d_partial))
+    (switch_statement)))
 
 ====================
 Using statements
 ====================
 
+package foo
+
+using foo
+using bar, baz
+using a := some_struct
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (using_statement
+    (identifier))
+  (using_statement
+    (identifier)
+    (identifier))
+  (using_statement
+    (var_declaration
+      (names
+        (identifier))
+      (values
+        (identifier)))))
+
 ====================
 When statements
 ====================
+
+package foo
+
+when a {}
+when a {} else {}
+when a {} else when b {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (when_statement
+    (when_cond
+      (identifier))
+    (block_statement))
+  (when_statement
+    (when_cond
+      (identifier))
+    (block_statement)
+    (else
+      (block_statement)))
+  (when_statement
+    (when_cond
+      (identifier))
+    (block_statement)
+    (else
+      (when_statement
+        (when_cond
+          (identifier))
+        (block_statement)))))
 
 ====================
 Expression statements
 ====================
 
-====================
-Directive statements
-====================
+package foo
+
+a
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (expression_statement
+    (identifier)))
 
 ====================
 Label statements
 ====================
+
+package foo
+
+label: #partial switch {}
+label: #reverse for {}
+label: switch {}
+label: for {}
+label: {}
+label: if a {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (label_statement
+    (label
+      (identifier))
+    (directive
+      (d_partial))
+    (switch_statement))
+  (label_statement
+    (label
+      (identifier))
+    (directive
+      (d_reverse))
+    (for_statement
+      (block_statement)))
+  (label_statement
+    (label
+      (identifier))
+    (switch_statement))
+  (label_statement
+    (label
+      (identifier))
+    (for_statement
+      (block_statement)))
+  (label_statement
+    (label
+      (identifier))
+    (block_statement))
+  (label_statement
+    (label
+      (identifier))
+    (if_statement
+      (if_cond
+        (identifier))
+      (block_statement))))
+
+====================
+Directive statements
+====================
+
+package foo
+
+#bounds_check {}
+#no_bounds_check if a {}
+#type_assert when a {}
+#no_type_assert for {}
+#bounds_check #unroll for {}
+#bounds_check switch {}
+#bounds_check return
+#bounds_check defer {}
+#bounds_check a = 4
+#bounds_check b := 3
+#bounds_check label: for {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (directive_statement
+    (directive
+      (d_bounds_check))
+    (block_statement))
+  (directive_statement
+    (directive
+      (d_no_bounds_check))
+    (if_statement
+      (if_cond
+        (identifier))
+      (block_statement)))
+  (directive_statement
+    (directive
+      (d_type_assert))
+    (when_statement
+      (when_cond
+        (identifier))
+      (block_statement)))
+  (directive_statement
+    (directive
+      (d_no_type_assert))
+    (for_statement
+      (block_statement)))
+  (directive_statement
+    (directive
+      (d_bounds_check))
+    (directive
+      (d_unroll))
+    (for_statement
+      (block_statement)))
+  (directive_statement
+    (directive
+      (d_bounds_check))
+    (switch_statement))
+  (directive_statement
+    (directive
+      (d_bounds_check))
+    (return_statement))
+  (directive_statement
+    (directive
+      (d_bounds_check))
+    (defer_statement
+      (block_statement)))
+  (directive_statement
+    (directive
+      (d_bounds_check))
+    (assign_statement
+      (lhs_expressions
+        (identifier))
+      (op)
+      (rhs_expressions
+        (integer))))
+  (directive_statement
+    (directive
+      (d_bounds_check))
+    (var_declaration
+      (names
+        (identifier))
+      (values
+        (integer))))
+  (directive_statement
+    (directive
+      (d_bounds_check))
+    (label_statement
+      (label
+        (identifier))
+      (for_statement
+        (block_statement)))))

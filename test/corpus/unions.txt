@@ -90,10 +90,11 @@ u :: union #no_nil #align(8) { int, string, f32 }
       (union_type
         (union_directives
           (directive
-            (directive_name))
-          (directive_call
-            (directive_name)
-            (integer)))
+            (d_no_nil))
+          (directive
+            (d_align)
+            (args
+              (integer))))
         (variants
           (identifier)
           (identifier)

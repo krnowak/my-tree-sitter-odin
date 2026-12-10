@@ -119,9 +119,9 @@ s :: struct {
           (field
             (field_prefixes
               (directive
-                (directive_name))
+                (d_subtype))
               (directive
-                (directive_name)))
+                (d_any_int)))
             (names
               (identifier))
             (identifier)))))))
@@ -148,12 +148,13 @@ s :: struct #packed #all_or_none #align(8) {
       (struct_type
         (struct_directives
           (directive
-            (directive_name))
+            (d_packed))
           (directive
-            (directive_name))
-          (directive_call
-            (directive_name)
-            (integer)))
+            (d_all_or_none))
+          (directive
+            (d_align)
+            (args
+              (integer))))
         (fields
           (field
             (names

@@ -717,9 +717,9 @@ p :: proc(#by_ptr #any_int int, using foo, #c_vararg ..f32)
           (field
             (field_prefixes
               (directive
-                (directive_name))
+                (d_by_ptr))
               (directive
-                (directive_name)))
+                (d_any_int)))
             (identifier))
           (field
             (field_prefixes
@@ -728,7 +728,7 @@ p :: proc(#by_ptr #any_int int, using foo, #c_vararg ..f32)
           (field
             (field_prefixes
               (directive
-                (directive_name)))
+                (d_c_vararg)))
             (variadic_type
               (identifier))))))))
 
@@ -850,7 +850,7 @@ p :: proc(#any_int a, b : int, using #by_ptr c, d : f32)
           (field
             (field_prefixes
               (directive
-                (directive_name)))
+                (d_any_int)))
             (names
               (identifier)
               (identifier))
@@ -859,7 +859,7 @@ p :: proc(#any_int a, b : int, using #by_ptr c, d : f32)
             (field_prefixes
               (using)
               (directive
-                (directive_name)))
+                (d_by_ptr)))
             (names
               (identifier)
               (identifier))
@@ -887,12 +887,12 @@ p :: proc(#any_int a, #any_int b : int)
           (field
             (field_prefixes
               (directive
-                (directive_name)))
+                (d_any_int)))
             (names
               (identifier)
               (field_prefixes
                 (directive
-                  (directive_name)))
+                  (d_any_int)))
               (identifier))
             (identifier)))))))
 
@@ -946,7 +946,7 @@ p :: #type proc()
     (values
       (directive_with_type
         (directive
-          (directive_name))
+          (d_type))
         (procedure_type
           (parameters))))))
 
