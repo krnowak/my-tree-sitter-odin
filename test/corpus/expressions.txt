@@ -1,0 +1,65 @@
+// "foo = foo" checks the lhs and rhs expressions
+//
+// "if foo = foo; foo {}" checks the lhs and rhs "cc" expressions
+//
+// "for foo = foo; foo {}" checks the lhs and rhs "cc nie" expressions
+//
+// "cc" - from "control clause", no typed literals are allowed
+//
+// "nie" - no "in" expressions are allowed
+
+====================
+Cast expressions
+====================
+
+package foo
+
+cast(int)foo = cast(int)foo
+if cast(int)foo = cast(int)foo; foo {}
+for cast(int)foo = cast(int)foo; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+    (cast_expression
+      (identifier)
+      (identifier)))
+    (op)
+    (rhs_expressions
+    (cast_expression
+      (identifier)
+      (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+        (cast_expression
+          (identifier)
+          (identifier)))
+        (op)
+        (rhs_expressions
+        (cast_expression
+          (identifier)
+          (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+        (cast_expression
+          (identifier)
+          (identifier)))
+        (op)
+        (rhs_expressions
+        (cast_expression
+          (identifier)
+          (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))

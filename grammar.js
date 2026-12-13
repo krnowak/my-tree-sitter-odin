@@ -1600,27 +1600,27 @@ module.exports = grammar({
     // krnowak: unary cast expressions
 
     lhs_cast_expression : $ => seq(
-      $.cast_part,
+      $._cast_part,
       $.lhs_unary_expression,
     ),
 
     rhs_cast_expression : $ => seq(
-      $.cast_part,
+      $._cast_part,
       $.rhs_unary_expression,
     ),
 
     lhs_cast_expression_cc : $ => seq(
-      $.cast_part,
+      $._cast_part,
       $.lhs_unary_expression_cc,
     ),
 
     rhs_cast_expression_cc : $ => seq(
-      $.cast_part,
+      $._cast_part,
       $.rhs_unary_expression_cc,
     ),
 
     // TODO: move to unary expression helpers
-    cast_part : $ => seq(
+    _cast_part : $ => seq(
       $._kw_cast,
       $._t_openparen,
       $._type_maybe_in_parentheses,
