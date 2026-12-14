@@ -1630,27 +1630,27 @@ module.exports = grammar({
     // krnowak: unary transmute expressions
 
     lhs_transmute_expression : $ => seq(
-      $.transmute_part,
+      $._transmute_part,
       $.lhs_unary_expression,
     ),
 
     rhs_transmute_expression : $ => seq(
-      $.transmute_part,
+      $._transmute_part,
       $.rhs_unary_expression,
     ),
 
     lhs_transmute_expression_cc : $ => seq(
-      $.transmute_part,
+      $._transmute_part,
       $.lhs_unary_expression_cc,
     ),
 
     rhs_transmute_expression_cc : $ => seq(
-      $.transmute_part,
+      $._transmute_part,
       $.rhs_unary_expression_cc,
     ),
 
     // TODO: move to unary expression helpers
-    transmute_part : $ => seq(
+    _transmute_part : $ => seq(
       $._kw_transmute,
       $._t_openparen,
       $._type_maybe_in_parentheses,

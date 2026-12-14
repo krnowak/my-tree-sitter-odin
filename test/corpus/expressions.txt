@@ -63,3 +63,265 @@ for cast(int)foo = cast(int)foo; foo {}
     (for_cond
       (identifier))
     (block_statement)))
+
+====================
+Transmute expressions
+====================
+
+package foo
+
+transmute(int)foo = transmute(int)foo
+if transmute(int)foo = transmute(int)foo; foo {}
+for transmute(int)foo = transmute(int)foo; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+    (transmute_expression
+      (identifier)
+      (identifier)))
+    (op)
+    (rhs_expressions
+    (transmute_expression
+      (identifier)
+      (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+        (transmute_expression
+          (identifier)
+          (identifier)))
+        (op)
+        (rhs_expressions
+        (transmute_expression
+          (identifier)
+          (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+        (transmute_expression
+          (identifier)
+          (identifier)))
+        (op)
+        (rhs_expressions
+        (transmute_expression
+          (identifier)
+          (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Auto cast expressions
+====================
+
+package foo
+
+auto_cast foo = auto_cast foo
+if auto_cast foo = auto_cast foo; foo {}
+for auto_cast foo = auto_cast foo; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+    (auto_cast_expression
+      (identifier)))
+    (op)
+    (rhs_expressions
+    (auto_cast_expression
+      (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+        (auto_cast_expression
+          (identifier)))
+        (op)
+        (rhs_expressions
+        (auto_cast_expression
+          (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+        (auto_cast_expression
+          (identifier)))
+        (op)
+        (rhs_expressions
+        (auto_cast_expression
+          (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Prefix unary expressions
+====================
+
+package foo
+
+-foo = +foo
+if ~foo = &foo; foo {}
+for **foo = !foo; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+    (unary_expression
+      (op)
+      (identifier)))
+    (op)
+    (rhs_expressions
+    (unary_expression
+      (op)
+      (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+        (unary_expression
+          (op)
+          (identifier)))
+        (op)
+        (rhs_expressions
+        (unary_expression
+          (op)
+          (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+        (unary_expression
+          (op)
+          (identifier)))
+        (op)
+        (rhs_expressions
+        (unary_expression
+          (op)
+          (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Implicit selector expressions
+====================
+
+package foo
+
+.foo = .foo
+if .foo = .foo; foo {}
+for .foo = .foo; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+    (implicit_selector_expression
+      (identifier)))
+    (op)
+    (rhs_expressions
+    (implicit_selector_expression
+      (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+        (implicit_selector_expression
+          (identifier)))
+        (op)
+        (rhs_expressions
+        (implicit_selector_expression
+          (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+        (implicit_selector_expression
+          (identifier)))
+        (op)
+        (rhs_expressions
+        (implicit_selector_expression
+          (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Catt atom expressions
+====================
+
+package foo
+
+foo() = foo()
+if foo() = foo(); foo {}
+for foo() = foo(); foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+    (call_atom_expression
+      (identifier)))
+    (op)
+    (rhs_expressions
+    (call_atom_expression
+      (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+        (call_atom_expression
+          (identifier)))
+        (op)
+        (rhs_expressions
+        (call_atom_expression
+          (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+        (call_atom_expression
+          (identifier)))
+        (op)
+        (rhs_expressions
+        (call_atom_expression
+          (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
