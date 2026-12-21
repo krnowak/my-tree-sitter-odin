@@ -917,6 +917,7 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
       }
     }
   }
+
   {
     ODIN_SKIP_WHITESPACE_OR_RETF(lexer, ODIN_NO_SKIP_NEWLINES);
     if (odin_eof(lexer)) {
@@ -930,8 +931,7 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
       }
       return false;
     }
-    switch (lexer->lookahead) {
-    case '\n':
+    if (lexer->lookahead == '\n') {
       if (valid_symbols[ODIN_IMPLICIT_SEMICOLON] ||
           valid_symbols[ODIN_WIDE_IMPLICIT_SEMICOLON]) {
         if (scanner->prev_token_may_add_semicolon) {
@@ -1034,24 +1034,28 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
           } // end for(;;)
         } // else newline is whitespace to ignore
       }
-      break;
-    case '}':
-      // This is to allow the snippet below to be parsed as a return
-      // statement inside the block statement:
-      //
-      // {
-      //   return a, b,
-      // }
-      //
-      // The last comma does not set the prev_token_may_add_semicolon,
-      // so we don't check for it here.
-      if (valid_symbols[ODIN_IMPLICIT_SEMICOLON]) {
-        lexer->result_symbol = ODIN_IMPLICIT_SEMICOLON;
-        return true;
-      } else {
-        // just a closing brace
-      }
-      break;
+    } // end lookahead == \n
+
+    ODIN_SKIP_WHITESPACE_OR_RETF(lexer, ODIN_SKIP_NEWLINES);
+    ODIN_RETF_ON_EOF(lexer);
+
+    // Insert an empty implicit newline if we find a closing brace. I
+    // don't like empty tokens, but eh. This is to allow snippets
+    // below to be parsed as a return statements inside the block
+    // statement:
+    //
+    // {
+    //   return a, b,
+    // }
+    //
+    // { return a, b, }
+    //
+    // The last comma does not set the prev_token_may_add_semicolon,
+    // so we don't check for it here.
+    if ((lexer->lookahead == '}') &&
+        valid_symbols[ODIN_IMPLICIT_SEMICOLON]) {
+      lexer->result_symbol = ODIN_IMPLICIT_SEMICOLON;
+      return true;
     }
   }
 
