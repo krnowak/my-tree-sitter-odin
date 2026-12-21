@@ -1013,6 +1013,668 @@ for #type int = #type int; foo {}
     (block_statement)))
 
 ====================
+Procedure type operands
+====================
+
+package foo
+
+proc() = proc()
+if proc() = proc(); foo {}
+for proc() = proc(); foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (procedure_type
+        (parameters)))
+    (op)
+    (rhs_expressions
+      (procedure_type
+        (parameters))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (procedure_type
+            (parameters)))
+        (op)
+        (rhs_expressions
+          (procedure_type
+            (parameters)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (procedure_type
+            (parameters)))
+        (op)
+        (rhs_expressions
+          (procedure_type
+            (parameters)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Poly type operands
+====================
+
+package foo
+
+typeid = typeid
+if typeid = typeid; foo {}
+for typeid = typeid; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (poly_type
+        (typeid)))
+    (op)
+    (rhs_expressions
+      (poly_type
+        (typeid))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (poly_type
+            (typeid)))
+        (op)
+        (rhs_expressions
+          (poly_type
+            (typeid)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (poly_type
+            (typeid)))
+        (op)
+        (rhs_expressions
+          (poly_type
+            (typeid)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Pointer type operands
+====================
+
+package foo
+
+^int = ^int
+if ^int = ^int; foo {}
+for ^int = ^int; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (pointer_type
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (pointer_type
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (pointer_type
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (pointer_type
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (pointer_type
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (pointer_type
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Slice type operands
+====================
+
+package foo
+
+[]int = []int
+if []int = []int; foo {}
+for []int = []int; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (slice_type
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (slice_type
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (slice_type
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (slice_type
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (slice_type
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (slice_type
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Map type operands
+====================
+
+package foo
+
+map[int]int = map[int]int
+if map[int]int = map[int]int; foo {}
+for map[int]int = map[int]int; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (map_type
+        (identifier)
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (map_type
+        (identifier)
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (map_type
+            (identifier)
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (map_type
+            (identifier)
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (map_type
+            (identifier)
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (map_type
+            (identifier)
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Matrix type operands
+====================
+
+package foo
+
+matrix[2,2]int = matrix[2,2]int
+if matrix[2,2]int = matrix[2,2]int; foo {}
+for matrix[2,2]int = matrix[2,2]int; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (matrix_type
+        (integer)
+        (integer)
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (matrix_type
+        (integer)
+        (integer)
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (matrix_type
+            (integer)
+            (integer)
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (matrix_type
+            (integer)
+            (integer)
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (matrix_type
+            (integer)
+            (integer)
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (matrix_type
+            (integer)
+            (integer)
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Bit field type operands
+====================
+
+package foo
+
+bit_field u8{} = bit_field u8{}
+if bit_field u8{} = bit_field u8{}; foo {}
+for bit_field u8{} = bit_field u8{}; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (bit_field_type
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (bit_field_type
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (bit_field_type
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (bit_field_type
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (bit_field_type
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (bit_field_type
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Enum type operands
+====================
+
+package foo
+
+enum{} = enum{}
+if enum{} = enum{}; foo {}
+for enum{} = enum{}; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (enum_type))
+    (op)
+    (rhs_expressions
+      (enum_type)))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (enum_type))
+        (op)
+        (rhs_expressions
+          (enum_type))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (enum_type))
+        (op)
+        (rhs_expressions
+          (enum_type))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Bit set type operands
+====================
+
+package foo
+
+bit_set[E] = bit_set[E]
+if bit_set[E] = bit_set[E]; foo {}
+for bit_set[E] = bit_set[E]; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (bit_set_type
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (bit_set_type
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (bit_set_type
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (bit_set_type
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (bit_set_type
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (bit_set_type
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Struct type operands
+====================
+
+package foo
+
+struct{} = struct{}
+if struct{} = struct{}; foo {}
+for struct{} = struct{}; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (struct_type))
+    (op)
+    (rhs_expressions
+      (struct_type)))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (struct_type))
+        (op)
+        (rhs_expressions
+          (struct_type))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (struct_type))
+        (op)
+        (rhs_expressions
+          (struct_type))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Union type operands
+====================
+
+package foo
+
+union{} = union{}
+if union{} = union{}; foo {}
+for union{} = union{}; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (union_type))
+    (op)
+    (rhs_expressions
+      (union_type)))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (union_type))
+        (op)
+        (rhs_expressions
+          (union_type))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (union_type))
+        (op)
+        (rhs_expressions
+          (union_type))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Asm group operands
+====================
+
+package foo
+
+asm{foo} = asm{foo}
+if asm{foo} = asm{foo}; foo {}
+for asm{foo} = asm{foo}; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (asm_group
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (asm_group
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (asm_group
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (asm_group
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (asm_group
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (asm_group
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Asm template operands
+====================
+
+package foo
+
+asm(){} = asm(){}
+if asm(){} = asm(){}; foo {}
+for asm(){} = asm(){}; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (asm_template
+        (asm_signature
+          (parameters))
+        (asm_instructions)))
+    (op)
+    (rhs_expressions
+      (asm_template
+        (asm_signature
+          (parameters))
+        (asm_instructions))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (asm_template
+            (asm_signature
+              (parameters))
+            (asm_instructions)))
+        (op)
+        (rhs_expressions
+          (asm_template
+            (asm_signature
+              (parameters))
+            (asm_instructions)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (asm_template
+            (asm_signature
+              (parameters))
+            (asm_instructions)))
+        (op)
+        (rhs_expressions
+          (asm_template
+            (asm_signature
+              (parameters))
+            (asm_instructions)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
 Call atom expressions
 ====================
 
