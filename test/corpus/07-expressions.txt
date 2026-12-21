@@ -898,8 +898,119 @@ for proc(){} = proc(){}; foo {}
             (block_statement)))))
     (for_cond
       (identifier))
+    (block_statement)))
+
+====================
+Procedure group operands
+====================
+
+package foo
+
+proc{foo} = proc{foo}
+if proc{foo} = proc{foo}; foo {}
+for proc{foo} = proc{foo}; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (procedure_group
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (procedure_group
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (procedure_group
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (procedure_group
+            (identifier)))))
+    (if_cond
+      (identifier))
     (block_statement))
-)
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (procedure_group
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (procedure_group
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Type directive operands
+====================
+
+package foo
+
+#type int = #type int
+if #type int = #type int; foo {}
+for #type int = #type int; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (directive_with_type
+        (directive
+          (d_type))
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (directive_with_type
+        (directive
+          (d_type))
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (directive_with_type
+            (directive
+              (d_type))
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (directive_with_type
+            (directive
+              (d_type))
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (directive_with_type
+            (directive
+              (d_type))
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (directive_with_type
+            (directive
+              (d_type))
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
 
 ====================
 Call atom expressions
