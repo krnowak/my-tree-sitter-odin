@@ -7,3 +7,10 @@
   - "return a, b," probably only works if followed up by explicit semicolon or closing brace
   - all field prefixes
   - procedure literals vs procedure types followed by block statements
+  - x := 1 \
+    if c else 2
+
+- for range needs to be nicer - for &v, i in s {} returns unary
+  expressions and two identifiers directly under for_range
+
+  - the unary expression and the first identifier should be separated from the second identifier
