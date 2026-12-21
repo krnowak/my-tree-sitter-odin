@@ -393,16 +393,6 @@ module.exports = grammar({
     [$._must_tail_directive_statement, $.atom_expression],
     //    Unresolved conflict for symbol sequence:
     //
-    //      package  _kw_for  procedure_type  •  _kw_do  …
-    //
-    //    Possible interpretations:
-    //
-    //      1:  package  _kw_for  (operand  procedure_type)  •  _kw_do  …
-    //      2:  package  _kw_for  (procedure_literal  procedure_type  •  do_statement)
-    //
-    [$.operand, $.procedure_literal],
-    //    Unresolved conflict for symbol sequence:
-    //
     //      package  _kw_if  implicit_selector_expression  •  _kw_if  …
     //
     //    Possible interpretations:
@@ -573,8 +563,9 @@ module.exports = grammar({
     //      1:  package  (call_directive_statement  directive_call  •  _statement_separator)
     //      2:  package  (operand  directive_call)  •  _implicit_semicolon  …
     //
-    // Prefer the statement over the lone operand.
+    // Prefer the statement or procedure literal over the lone operand.
     [
+      'procedure_literal',
       'call_statement',
       'operand',
     ],
@@ -1859,9 +1850,9 @@ module.exports = grammar({
       $.d_assert,
     ),
 
-    procedure_literal : $ => seq(
+    procedure_literal : $ => prec('procedure_literal', seq(
       $.procedure_type,
-      optional($._implicit_semicolon),
+      //optional($._implicit_semicolon),
       optional($.where_clauses),
       repeat(alias($._procedure_trailing_directive, $.directive)),
       //optional($._implicit_semicolon),
@@ -1869,7 +1860,7 @@ module.exports = grammar({
         alias($._t_uninit, $.uninit),
         $.block_statement,
       ),
-    ),
+    )),
 
     // TODO: move to operator helpers
     where_clauses : $ => seq(
