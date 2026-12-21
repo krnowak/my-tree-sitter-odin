@@ -25,26 +25,26 @@ for cast(int)foo = cast(int)foo; foo {}
     (package_name))
   (assign_statement
     (lhs_expressions
-    (cast_expression
-      (identifier)
-      (identifier)))
+      (cast_expression
+        (identifier)
+        (identifier)))
     (op)
     (rhs_expressions
-    (cast_expression
-      (identifier)
-      (identifier))))
+      (cast_expression
+        (identifier)
+        (identifier))))
   (if_statement
     (if_init
       (assign_statement
         (lhs_expressions
-        (cast_expression
-          (identifier)
-          (identifier)))
+          (cast_expression
+            (identifier)
+            (identifier)))
         (op)
         (rhs_expressions
-        (cast_expression
-          (identifier)
-          (identifier)))))
+          (cast_expression
+            (identifier)
+            (identifier)))))
     (if_cond
       (identifier))
     (block_statement))
@@ -52,14 +52,14 @@ for cast(int)foo = cast(int)foo; foo {}
     (for_init
       (assign_statement
         (lhs_expressions
-        (cast_expression
-          (identifier)
-          (identifier)))
+          (cast_expression
+            (identifier)
+            (identifier)))
         (op)
         (rhs_expressions
-        (cast_expression
-          (identifier)
-          (identifier)))))
+          (cast_expression
+            (identifier)
+            (identifier)))))
     (for_cond
       (identifier))
     (block_statement)))
@@ -81,26 +81,26 @@ for transmute(int)foo = transmute(int)foo; foo {}
     (package_name))
   (assign_statement
     (lhs_expressions
-    (transmute_expression
-      (identifier)
-      (identifier)))
+      (transmute_expression
+        (identifier)
+        (identifier)))
     (op)
     (rhs_expressions
-    (transmute_expression
-      (identifier)
-      (identifier))))
+      (transmute_expression
+        (identifier)
+        (identifier))))
   (if_statement
     (if_init
       (assign_statement
         (lhs_expressions
-        (transmute_expression
-          (identifier)
-          (identifier)))
+          (transmute_expression
+            (identifier)
+            (identifier)))
         (op)
         (rhs_expressions
-        (transmute_expression
-          (identifier)
-          (identifier)))))
+          (transmute_expression
+            (identifier)
+            (identifier)))))
     (if_cond
       (identifier))
     (block_statement))
@@ -108,14 +108,14 @@ for transmute(int)foo = transmute(int)foo; foo {}
     (for_init
       (assign_statement
         (lhs_expressions
-        (transmute_expression
-          (identifier)
-          (identifier)))
+          (transmute_expression
+            (identifier)
+            (identifier)))
         (op)
         (rhs_expressions
-        (transmute_expression
-          (identifier)
-          (identifier)))))
+          (transmute_expression
+            (identifier)
+            (identifier)))))
     (for_cond
       (identifier))
     (block_statement)))
@@ -137,22 +137,22 @@ for auto_cast foo = auto_cast foo; foo {}
     (package_name))
   (assign_statement
     (lhs_expressions
-    (auto_cast_expression
-      (identifier)))
+      (auto_cast_expression
+        (identifier)))
     (op)
     (rhs_expressions
-    (auto_cast_expression
-      (identifier))))
+      (auto_cast_expression
+        (identifier))))
   (if_statement
     (if_init
       (assign_statement
         (lhs_expressions
-        (auto_cast_expression
-          (identifier)))
+          (auto_cast_expression
+            (identifier)))
         (op)
         (rhs_expressions
-        (auto_cast_expression
-          (identifier)))))
+          (auto_cast_expression
+            (identifier)))))
     (if_cond
       (identifier))
     (block_statement))
@@ -160,12 +160,12 @@ for auto_cast foo = auto_cast foo; foo {}
     (for_init
       (assign_statement
         (lhs_expressions
-        (auto_cast_expression
-          (identifier)))
+          (auto_cast_expression
+            (identifier)))
         (op)
         (rhs_expressions
-        (auto_cast_expression
-          (identifier)))))
+          (auto_cast_expression
+            (identifier)))))
     (for_cond
       (identifier))
     (block_statement)))
@@ -187,26 +187,26 @@ for **foo = !foo; foo {}
     (package_name))
   (assign_statement
     (lhs_expressions
-    (unary_expression
-      (op)
-      (identifier)))
+      (unary_expression
+        (op)
+        (identifier)))
     (op)
     (rhs_expressions
-    (unary_expression
-      (op)
-      (identifier))))
+      (unary_expression
+        (op)
+        (identifier))))
   (if_statement
     (if_init
       (assign_statement
         (lhs_expressions
-        (unary_expression
-          (op)
-          (identifier)))
+          (unary_expression
+            (op)
+            (identifier)))
         (op)
         (rhs_expressions
-        (unary_expression
-          (op)
-          (identifier)))))
+          (unary_expression
+            (op)
+            (identifier)))))
     (if_cond
       (identifier))
     (block_statement))
@@ -214,14 +214,14 @@ for **foo = !foo; foo {}
     (for_init
       (assign_statement
         (lhs_expressions
-        (unary_expression
-          (op)
-          (identifier)))
+          (unary_expression
+            (op)
+            (identifier)))
         (op)
         (rhs_expressions
-        (unary_expression
-          (op)
-          (identifier)))))
+          (unary_expression
+            (op)
+            (identifier)))))
     (for_cond
       (identifier))
     (block_statement)))
@@ -243,22 +243,22 @@ for .foo = .foo; foo {}
     (package_name))
   (assign_statement
     (lhs_expressions
-    (implicit_selector_expression
-      (identifier)))
+      (implicit_selector_expression
+        (identifier)))
     (op)
     (rhs_expressions
-    (implicit_selector_expression
-      (identifier))))
+      (implicit_selector_expression
+        (identifier))))
   (if_statement
     (if_init
       (assign_statement
         (lhs_expressions
-        (implicit_selector_expression
-          (identifier)))
+          (implicit_selector_expression
+            (identifier)))
         (op)
         (rhs_expressions
-        (implicit_selector_expression
-          (identifier)))))
+          (implicit_selector_expression
+            (identifier)))))
     (if_cond
       (identifier))
     (block_statement))
@@ -266,18 +266,643 @@ for .foo = .foo; foo {}
     (for_init
       (assign_statement
         (lhs_expressions
-        (implicit_selector_expression
-          (identifier)))
+          (implicit_selector_expression
+            (identifier)))
         (op)
         (rhs_expressions
-        (implicit_selector_expression
-          (identifier)))))
+          (implicit_selector_expression
+            (identifier)))))
     (for_cond
       (identifier))
     (block_statement)))
 
 ====================
-Catt atom expressions
+Identifier operands
+====================
+
+package foo
+
+foo = foo
+if foo = foo; foo {}
+for foo = foo; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (identifier))
+    (op)
+    (rhs_expressions
+      (identifier)))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (identifier))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (identifier))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Context operands
+====================
+
+package foo
+
+context = context
+if context = context; foo {}
+for context = context; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (context))
+    (op)
+    (rhs_expressions
+      (context)))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (context))
+        (op)
+        (rhs_expressions
+          (context))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (context))
+        (op)
+        (rhs_expressions
+          (context))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Uninit operands
+====================
+
+package foo
+
+--- = ---
+if --- = ---; foo {}
+for --- = ---; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (uninit))
+    (op)
+    (rhs_expressions
+      (uninit)))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (uninit))
+        (op)
+        (rhs_expressions
+          (uninit))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (uninit))
+        (op)
+        (rhs_expressions
+          (uninit))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Number operands
+====================
+
+package foo
+
+1 = 2
+if 1 = 2; foo {}
+for 1 = 2; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (integer))
+    (op)
+    (rhs_expressions
+      (integer)))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (integer))
+        (op)
+        (rhs_expressions
+          (integer))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (integer))
+        (op)
+        (rhs_expressions
+          (integer))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Rune operands
+====================
+
+package foo
+
+'1' = '2'
+if '1' = '2'; foo {}
+for '1' = '2'; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (rune
+        (open)
+        (string_content)
+        (close)))
+    (op)
+    (rhs_expressions
+      (rune
+        (open)
+        (string_content)
+        (close))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (rune
+            (open)
+            (string_content)
+            (close)))
+        (op)
+        (rhs_expressions
+          (rune
+            (open)
+            (string_content)
+            (close)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (rune
+            (open)
+            (string_content)
+            (close)))
+        (op)
+        (rhs_expressions
+          (rune
+            (open)
+            (string_content)
+            (close)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+String operands
+====================
+
+package foo
+
+"1" = "2"
+if "1" = "2"; foo {}
+for "1" = "2"; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (string
+        (open)
+        (string_content)
+        (close)))
+    (op)
+    (rhs_expressions
+      (string
+        (open)
+        (string_content)
+        (close))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (string
+            (open)
+            (string_content)
+            (close)))
+        (op)
+        (rhs_expressions
+          (string
+            (open)
+            (string_content)
+            (close)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (string
+            (open)
+            (string_content)
+            (close)))
+        (op)
+        (rhs_expressions
+          (string
+            (open)
+            (string_content)
+            (close)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Parentheses expression operands
+====================
+
+package foo
+
+(foo) = (foo)
+if (foo) = (foo); foo {}
+for (foo) = (foo); foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (parentheses_expression
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (parentheses_expression
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (parentheses_expression
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (parentheses_expression
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (parentheses_expression
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (parentheses_expression
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Distinct operands
+====================
+
+package foo
+
+distinct foo = distinct foo
+if distinct foo = distinct foo; foo {}
+for distinct foo = distinct foo; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (distinct_type
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (distinct_type
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (distinct_type
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (distinct_type
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (distinct_type
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (distinct_type
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Directive operands
+====================
+
+package foo
+
+#branch_location = #caller_expression
+if #caller_location = #directory; foo {}
+for #file = #line; foo {}
+
+#procedure = #procedure
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (directive
+        (d_branch_location)))
+    (op)
+    (rhs_expressions
+      (directive
+        (d_caller_expression))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (directive
+            (d_caller_location)))
+        (op)
+        (rhs_expressions
+          (directive
+            (d_directory)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (directive
+            (d_file)))
+        (op)
+        (rhs_expressions
+          (directive
+            (d_line)))))
+    (for_cond
+      (identifier))
+    (block_statement))
+  (assign_statement
+    (lhs_expressions
+      (directive
+        (d_procedure)))
+    (op)
+    (rhs_expressions
+      (directive
+        (d_procedure)))))
+
+====================
+Directive call operands
+====================
+
+package foo
+
+#caller_expression(foo) = #config(foo)
+if #defined(foo) = #exists(foo); foo {}
+for #hash(foo) = #location(foo); foo {}
+
+#load(foo) = #load_directory(foo)
+#load_hash(foo) = #panic(foo)
+#assert(foo) = #assert(foo)
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (directive
+        (d_caller_expression)
+        (args
+          (identifier))))
+    (op)
+    (rhs_expressions
+      (directive
+        (d_config)
+        (args
+          (identifier)))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (directive
+            (d_defined)
+            (args
+              (identifier))))
+        (op)
+        (rhs_expressions
+          (directive
+            (d_exists)
+            (args
+              (identifier))))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (directive
+            (d_hash)
+            (args
+              (identifier))))
+        (op)
+        (rhs_expressions
+          (directive
+            (d_location)
+            (args
+              (identifier))))))
+    (for_cond
+      (identifier))
+    (block_statement))
+  (assign_statement
+    (lhs_expressions
+      (directive
+        (d_load)
+        (args
+          (identifier))))
+    (op)
+    (rhs_expressions
+      (directive
+        (d_load_directory)
+        (args
+          (identifier)))))
+  (assign_statement
+    (lhs_expressions
+      (directive
+        (d_load_hash)
+        (args
+          (identifier))))
+    (op)
+    (rhs_expressions
+      (directive
+        (d_panic)
+        (args
+          (identifier)))))
+  (assign_statement
+    (lhs_expressions
+      (directive
+        (d_assert)
+        (args
+          (identifier))))
+    (op)
+    (rhs_expressions
+      (directive
+        (d_assert)
+        (args
+          (identifier))))))
+
+====================
+Procedure literal operands
+====================
+
+package foo
+
+proc(){} = proc(){}
+if proc(){} = proc(){}; foo {}
+for proc(){} = proc(){}; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (assign_statement
+    (lhs_expressions
+      (procedure_literal
+        (procedure_type
+          (parameters))
+        (block_statement)))
+    (op)
+    (rhs_expressions
+      (procedure_literal
+        (procedure_type
+          (parameters))
+        (block_statement))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (procedure_literal
+            (procedure_type
+              (parameters))
+            (block_statement)))
+        (op)
+        (rhs_expressions
+          (procedure_literal
+            (procedure_type
+              (parameters))
+            (block_statement)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (procedure_literal
+            (procedure_type
+              (parameters))
+            (block_statement)))
+        (op)
+        (rhs_expressions
+          (procedure_literal
+            (procedure_type
+              (parameters))
+            (block_statement)))))
+    (for_cond
+      (identifier))
+    (block_statement))
+)
+
+====================
+Call atom expressions
 ====================
 
 package foo
@@ -293,22 +918,22 @@ for foo() = foo(); foo {}
     (package_name))
   (assign_statement
     (lhs_expressions
-    (call_atom_expression
-      (identifier)))
+      (call_atom_expression
+        (identifier)))
     (op)
     (rhs_expressions
-    (call_atom_expression
-      (identifier))))
+      (call_atom_expression
+        (identifier))))
   (if_statement
     (if_init
       (assign_statement
         (lhs_expressions
-        (call_atom_expression
-          (identifier)))
+          (call_atom_expression
+            (identifier)))
         (op)
         (rhs_expressions
-        (call_atom_expression
-          (identifier)))))
+          (call_atom_expression
+            (identifier)))))
     (if_cond
       (identifier))
     (block_statement))
@@ -316,12 +941,12 @@ for foo() = foo(); foo {}
     (for_init
       (assign_statement
         (lhs_expressions
-        (call_atom_expression
-          (identifier)))
+          (call_atom_expression
+            (identifier)))
         (op)
         (rhs_expressions
-        (call_atom_expression
-          (identifier)))))
+          (call_atom_expression
+            (identifier)))))
     (for_cond
       (identifier))
     (block_statement)))
