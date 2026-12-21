@@ -1,0 +1,60 @@
+====================
+Asm groups
+====================
+
+package foo
+
+g :: asm{ ga, gb }
+g :: asm{ ga, gb, }
+g :: asm{ ga, gb, gc where foo }
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (asm_group
+        (identifier)
+        (identifier))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (asm_group
+        (identifier)
+        (identifier))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (asm_group
+        (identifier)
+        (identifier)
+        (conditional_expression
+          (identifier)
+          (identifier))))))
+====================
+Asm templates
+====================
+
+package foo
+
+a :: asm(){}
+
+---
+
+(source_file
+  (package
+    (package_name))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (asm_template
+        (asm_signature
+          (parameters))
+        (asm_instructions)))))
