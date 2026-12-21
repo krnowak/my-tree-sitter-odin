@@ -3051,17 +3051,17 @@ module.exports = grammar({
     literal_value : $ => seq(
       $._t_openbrace,
       // TODO: expr_level = 0
-      optional(choice(
-        $._value_list_trailing,
-        $._key_value_list_trailing,
-      )),
+      optional($._value_element_list),
       $._t_closebrace,
     ),
 
-    _value_list_trailing : $ => repeatComma1Trailing($, $._value),
+    _value_element_list : $ => repeatComma1Trailing($, $._value_element),
 
-    _key_value_list_trailing : $ => repeatComma1Trailing($, $.key_value)
-,
+    _value_element : $ => choice(
+      $._value,
+      $.key_value,
+    ),
+
     key_value : $ => seq(
       $._value,
       $._t_eq,
