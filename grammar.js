@@ -574,6 +574,11 @@ module.exports = grammar({
       'ternary_type',
       'obvious_type',
     ],
+    // For directives:
+    [
+      'call_directive',
+      'plain_directive',
+    ],
   ],
 
   rules : {
@@ -1757,7 +1762,7 @@ module.exports = grammar({
       $.string,
       $.parentheses_expression,
       $.distinct_type,
-      $.just_directive,
+      alias($._just_directive, $.directive),
       $._directive_call,
       $.procedure_literal,
       $.procedure_group,
@@ -1810,22 +1815,20 @@ module.exports = grammar({
       $.d_sparse,
     ),
 
-    just_directive : $ => alias($._just_directive, $.directive),
-
     _just_directive : $ => seq(
       $._t_hash,
       $._no_arg_directive_name,
     ),
 
-    _no_arg_directive_name : $ => choice(
-      $.d_file,
+    _no_arg_directive_name : $ => prec('plain_directive', choice(
+      $.d_branch_location,
+      $.d_caller_expression,
+      $.d_caller_location,
       $.d_directory,
+      $.d_file,
       $.d_line,
       $.d_procedure,
-      $.d_caller_location,
-      $.d_caller_expression,
-      $.d_branch_location,
-    ),
+    )),
 
     _directive_call : $ => seq(
       alias($._call_directive, $.directive),
@@ -1837,18 +1840,19 @@ module.exports = grammar({
       alias($._call_paren_part, $.args),
     ),
 
-    _call_directive_name : $ => choice(
-      $.d_location,
+    _call_directive_name : $ => prec('call_directive', choice(
+      $.d_caller_expression,
       $.d_config,
       $.d_defined,
       $.d_exists,
       $.d_hash,
+      $.d_location,
       $.d_load,
       $.d_load_directory,
       $.d_load_hash,
       $.d_panic,
       $.d_assert,
-    ),
+    )),
 
     procedure_literal : $ => prec('procedure_literal', seq(
       $.procedure_type,
@@ -2627,7 +2631,7 @@ module.exports = grammar({
       // operands
       $.identifier,
       $.parentheses_expression,
-      $.just_directive,
+      alias($._just_directive, $.directive),
       alias($._directive_call, $.directive),
       // atom expressions
       $.call_atom_expression,
@@ -2643,7 +2647,7 @@ module.exports = grammar({
       // operands
       $.identifier,
       $.parentheses_expression,
-      $.just_directive,
+      alias($._just_directive, $.directive),
       // atom expressions
       alias($.call_atom_expression_nlve, $.call_atom_expression),
       alias($.selector_atom_expression_nlve, $.selector_atom_expression),
