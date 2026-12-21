@@ -116,9 +116,25 @@ tsb:
 tsp:
 	tree-sitter parse --stat --debug=normal --debug-build $(TSPF)
 
+empty :=
+
+TSPF_tests := \
+	issues/test_issue_ellipsis_type_call/test_issue_ellipsis_type_call.odin \
+	issues/test_issue_imaginary_literal/test_issue_imaginary_literal.odin \
+	issues/test_issue_missing_operand_type/test_issue_missing_operand_type.odin \
+	issues/test_issue_or_branch_postfix/test_issue_or_branch_postfix.odin \
+	$(empty)
+
+TSPF_base := \
+	builtin/builtin.odin \
+	intrinsics/intrinsics.odin \
+	$(empty)
+
+TSPF_EXCLUDES := $(foreach entry,$(TSPF_$(notdir $(TSPF))),! -wholename '*/$(entry)')
+
 # tree-sitter parse nodebug
 tspnd:
-	tree-sitter parse --stat --quiet $$(find $(TSPF) -name '*.odin')
+	tree-sitter parse --stat --quiet $$(find $(TSPF) -name '*.odin' $(TSPF_EXCLUDES))
 
 tst:
 	tree-sitter test --debug --debug-build $(TSTO)
