@@ -1105,6 +1105,7 @@ module.exports = grammar({
     label_statement : $ => choice(
       $._labeled_partial_switch_directive_statement,
       $._labeled_reverse_for_directive_statement,
+      $._labeled_unroll_for_directive_statement,
       $._labeled_switch_statement,
       $._labeled_for_statement,
       $._labeled_block_statement,
@@ -1124,6 +1125,11 @@ module.exports = grammar({
     _labeled_reverse_for_directive_statement : $ => seq(
       $.label,
       $._reverse_for_directive_statement,
+    ),
+
+    _labeled_unroll_for_directive_statement : $ => seq(
+      $.label,
+      $._unroll_for_directive_statement,
     ),
 
     _labeled_switch_statement : $ => seq(
