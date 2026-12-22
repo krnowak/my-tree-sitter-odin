@@ -1,7 +1,5 @@
 - Write corpus tests and adjust grammar so it does not look horrible
 
-- check if anything needs to be done for unroll directive
-
 - tests:
 
   - "return a, b," probably only works if followed up by explicit semicolon or closing brace
@@ -10,8 +8,8 @@
   - x := 1 \
     if c else 2
 
-- for range needs to be nicer - for &v, i in s {} returns unary
-  expressions and two identifiers directly under for_range
+- for range needs to be nicer - for &v, i in s {} returns a unary
+  expression and two identifiers directly under for_range
 
   - the unary expression and the first identifier should be separated from the second identifier
 
@@ -24,3 +22,5 @@
   - #foo op -> (some_top_node (directive (d_foo)) (op))
 
     - asm directive instructions need fixing (align, byte, nop, skip)
+
+    - asm directive bindings too (clobber, preserve)
