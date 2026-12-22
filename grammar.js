@@ -254,8 +254,8 @@ module.exports = grammar({
     $.d_row_major, // simple
     $.d_shared_nil, // simple
     $.d_simd, // simple? #simd[N]T
-    $.d_skip, // integer
     $.d_simple, // simple
+    $.d_skip, // integer
     $.d_soa, // simple? #soa[N]T
     $.d_soa_split, // simple
     $.d_sparse, // simple? #sparse[Key]T
