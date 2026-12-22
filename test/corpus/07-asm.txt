@@ -264,12 +264,45 @@ a :: asm() [
   #clobber pkg.stuff,
   #clobber %r,
   #clobber %flags.z,
+  #clobber foo[1],
+  #clobber %r[1],
+  #clobber 42,
+  #clobber 1.2,
+  #clobber 'a',
+  #clobber +foo,
+  #clobber -foo,
+  #clobber ~foo,
+  #clobber (foo)
 ] {
   a .label
   a foo
   a pkg.stuff
   a %r
   a %flags.z
+  a foo[1]
+  a %r[1]
+  a 42
+  a 1.2
+  a 'a'
+  a +foo
+  a -foo
+  a ~foo
+  a (foo)
+  // _asm_operand_mo stuff
+  a foo * 1
+  a %r << 2
+  a foo >> 2
+  a [foo]
+  a [foo + 2]
+  a [foo + bar * 2]
+  a [foo - bar << 3], [foo - bar >> 3]
+  a [%r:foo >> 2]
+  a [foo + 2]:u8
+  a [base + index << scale + displacement]
+  a #pre [foo], #post [foo]
+  a { %r1 ..= %r4 }, { %r1 ..< %r4, }
+  a { %r1, %r2, %r4 }, { %r1, %r2, %r4, }
+  a { %r1 }:u8
 }
 
 ---
@@ -314,6 +347,57 @@ a :: asm() [
                 (identifier)
                 (flag
                   (identifier)))))
+          (directive
+            (d_clobber)
+            (args
+              (index
+                (identifier)
+                (integer))))
+          (directive
+            (d_clobber)
+            (args
+              (index
+                (register
+                  (identifier))
+                (integer))))
+          (directive
+            (d_clobber)
+            (args
+              (integer)))
+          (directive
+            (d_clobber)
+            (args
+              (float)))
+          (directive
+            (d_clobber)
+            (args
+              (rune
+                (open)
+                (string_content)
+                (close))))
+          (directive
+            (d_clobber)
+            (args
+              (unary_expression
+                (op)
+                (identifier))))
+          (directive
+            (d_clobber)
+            (args
+              (unary_expression
+                (op)
+                (identifier))))
+          (directive
+            (d_clobber)
+            (args
+              (unary_expression
+                (op)
+                (identifier))))
+          (directive
+            (d_clobber)
+            (args
+              (parentheses_expression
+                (identifier))))
 )
         (instructions
           (instruction
@@ -338,4 +422,193 @@ a :: asm() [
               (identifier)
               (flag
                 (identifier))))
-)))))
+          (instruction
+            (identifier)
+            (index
+              (identifier)
+              (integer)))
+          (instruction
+            (identifier)
+            (index
+              (register
+                (identifier))
+              (integer)))
+          (instruction
+            (identifier)
+            (integer))
+          (instruction
+            (identifier)
+            (float))
+          (instruction
+            (identifier)
+            (rune
+              (open)
+              (string_content)
+              (close)))
+          (instruction
+            (identifier)
+            (unary_expression
+              (op)
+              (identifier)))
+          (instruction
+            (identifier)
+            (unary_expression
+              (op)
+              (identifier)))
+          (instruction
+            (identifier)
+            (unary_expression
+              (op)
+              (identifier)))
+          (instruction
+            (identifier)
+            (parentheses_expression
+              (identifier)))
+          (comment)
+          (instruction
+            (identifier)
+            (shift
+              (identifier)
+              (op)
+              (integer)))
+          (instruction
+            (identifier)
+            (shift
+              (register
+                (identifier))
+              (op)
+              (integer)))
+          (instruction
+            (identifier)
+            (shift
+              (identifier)
+              (op)
+              (integer)))
+          (instruction
+            (identifier)
+            (memory_operand
+              (terms
+                (identifier))))
+          (instruction
+            (identifier)
+            (memory_operand
+              (terms
+                (identifier)
+                (op)
+                (integer))))
+          (instruction
+            (identifier)
+            (memory_operand
+              (terms
+                (identifier)
+                (op)
+                (scale
+                  (identifier)
+                  (op)
+                  (integer)))))
+          (instruction
+            (identifier)
+            (memory_operand
+              (terms
+                (identifier)
+                (op)
+                (scale
+                  (identifier)
+                  (op)
+                  (integer))))
+            (memory_operand
+              (terms
+                (identifier)
+                (op)
+                (scale
+                  (identifier)
+                  (op)
+                  (integer)))))
+          (instruction
+            (identifier)
+            (memory_operand
+              (segment_override
+                (register
+                  (identifier)))
+              (terms
+                (scale
+                  (identifier)
+                  (op)
+                  (integer)))))
+          (instruction
+            (identifier)
+            (memory_operand
+              (terms
+                (identifier)
+                (op)
+                (integer))
+              (access_width
+                (identifier))))
+          (instruction
+            (identifier)
+            (memory_operand
+              (terms
+                (identifier)
+                (op)
+                (scale
+                  (identifier)
+                  (op)
+                  (identifier))
+                (op)
+                (identifier))))
+          (instruction
+            (identifier)
+            (memory_operand_with_directive
+              (directive
+                (d_pre))
+              (memory_operand
+                (terms
+                  (identifier))))
+            (memory_operand_with_directive
+              (directive
+                (d_post))
+              (memory_operand
+                (terms
+                  (identifier)))))
+          (instruction
+            (identifier)
+            (register_group
+              (range
+                (register
+                  (identifier))
+                (op)
+                (register
+                  (identifier))))
+            (register_group
+              (range
+                (register
+                  (identifier))
+                (op)
+                (register
+                  (identifier)))))
+          (instruction
+            (identifier)
+            (register_group
+              (list
+                (register
+                  (identifier))
+                (register
+                  (identifier))
+                (register
+                  (identifier))))
+            (register_group
+              (list
+                (register
+                  (identifier))
+                (register
+                  (identifier))
+                (register
+                  (identifier)))))
+          (instruction
+            (identifier)
+            (register_group
+              (list
+                (register
+                  (identifier)))
+              (access_width
+                (identifier)))))))))

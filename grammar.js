@@ -2441,11 +2441,11 @@ module.exports = grammar({
       $.identifier,
       $._asm_selector,
       $._asm_register,
-      $.asm_index,
+      $._asm_index,
       $.integer,
       $.float,
       $.rune,
-      $.asm_unary_expression,
+      $._asm_unary_expression,
       $.parentheses_expression,
     ),
 
@@ -2457,7 +2457,9 @@ module.exports = grammar({
       $.identifier,
     ),
 
-    asm_index : $ => seq(
+    _asm_index : $ => alias($.__asm_index, $.index),
+
+    __asm_index : $ => seq(
       $._asm_register_or_ident,
       $._t_openbracket,
       $._asm_operand,
@@ -2474,21 +2476,21 @@ module.exports = grammar({
       $.identifier,
       $._asm_selector,
       $._asm_register,
-      $.asm_shift,
-      $.asm_index,
+      alias($._asm_shift, $.shift),
+      $._asm_index,
       $.integer,
       $.float,
       $.rune,
-      $.asm_unary_expression,
+      $._asm_unary_expression,
       $.parentheses_expression,
-      $.asm_directive_memory_operand,
-      $.asm_memory_operand,
-      $.asm_register_group,
+      alias($._asm_directive_memory_operand, $.memory_operand_with_directive),
+      $._asm_memory_operand,
+      alias($._asm_register_group, $.register_group),
     ),
 
-    asm_directive_memory_operand : $ => seq(
+    _asm_directive_memory_operand : $ => seq(
       alias($._asm_memory_operand_directive, $.directive),
-      $.asm_memory_operand,
+      $._asm_memory_operand,
     ),
 
     _asm_memory_operand_directive : $ => seq(
@@ -2501,7 +2503,7 @@ module.exports = grammar({
       $.d_pre,
     ),
 
-    asm_shift : $ => seq(
+    _asm_shift : $ => seq(
       $._asm_register_or_ident,
       alias($._asm_shift_op, $.op),
       $._asm_operand,
@@ -2513,7 +2515,9 @@ module.exports = grammar({
       $._t_shr,
     ),
 
-    asm_unary_expression : $ => seq(
+    _asm_unary_expression : $ => alias($.__asm_unary_expression, $.unary_expression),
+
+    __asm_unary_expression : $ => seq(
       alias($._asm_unary_op, $.op),
       $._asm_operand,
     ),
@@ -2591,61 +2595,77 @@ module.exports = grammar({
       $.d_skip,
     ),
 
-    asm_memory_operand : $ => seq(
+    _asm_memory_operand : $ => alias($.__asm_memory_operand, $.memory_operand),
+
+    __asm_memory_operand : $ => seq(
       $._t_openbracket,
-      // segment override
-      optional(seq($._asm_register, $._t_colon)),
-      $.asm_mo_terms,
+      optional(alias($._asm_mo_segment_override, $.segment_override)),
+      alias($._asm_mo_terms, $.terms),
       $._t_closebracket,
-      optional(seq(
-        $._t_colon,
-        $._type_maybe_in_parentheses,
-      )),
+      optional($._asm_mo_access_width),
     ),
 
-    asm_mo_terms : $ => repeatSep1($.asm_mo_term, choice($._t_add, $._t_sub)),
-
-    asm_mo_term : $ => choice(
-      $._asm_operand,
-      $.asm_mo_scale,
+    _asm_mo_segment_override : $ => seq(
+      $._asm_register,
+      $._t_colon,
     ),
 
-    asm_mo_scale : $ => seq(
+    _asm_mo_terms : $ => repeatSep1($._asm_mo_term, $._asm_mo_term_op),
+
+    _asm_mo_term_op : $ => alias($.__asm_mo_term_op, $.op),
+
+    __asm_mo_term_op : $ => choice(
+      $._t_add,
+      $._t_sub,
+    ),
+
+    _asm_mo_term : $ => choice(
       $._asm_operand,
-      choice(
-        $._t_mul,
-        $._t_shl,
-        $._t_shr,
-      ),
+      alias($._asm_mo_scale, $.scale),
+    ),
+
+    _asm_mo_scale : $ => seq(
+      $._asm_operand,
+      alias($._asm_mo_scale_op, $.op),
       $._asm_operand,
     ),
 
-    asm_register_group : $ => seq(
+    _asm_mo_scale_op : $ => choice(
+      $._t_mul,
+      $._t_shl,
+      $._t_shr,
+    ),
+
+    _asm_mo_access_width : $ => alias($.__asm_mo_access_width, $.access_width),
+
+    __asm_mo_access_width : $ => seq(
+      $._t_colon,
+      $._type_maybe_in_parentheses,
+    ),
+
+    _asm_register_group : $ => seq(
       $._t_openbrace,
       choice(
-        $._asm_register_range,
-        $._asm_register_list,
+        alias($._asm_register_range, $.range),
+        alias($._asm_register_list, $.list),
       ),
-      optional(seq(
-        $._t_colon,
-        $._type_maybe_in_parentheses,
-      )),
       $._t_closebrace,
+      optional($._asm_mo_access_width),
     ),
 
     _asm_register_range : $ => seq(
       $._asm_operand,
-      choice(
-        $._t_rangefull,
-        $._t_rangehalf,
-      ),
+      alias($._asm_register_range_op, $.op),
       $._asm_operand,
       optional($._t_comma),
     ),
 
-    _asm_register_list : $ => seq(
-      repeatComma1Trailing($, $._asm_operand),
+    _asm_register_range_op : $ => choice(
+      $._t_rangefull,
+      $._t_rangehalf,
     ),
+
+    _asm_register_list : $ => repeatComma1Trailing($, $._asm_operand),
 
     // atom sub expressions
 
