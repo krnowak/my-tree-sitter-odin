@@ -38,13 +38,19 @@ g :: asm{ ga, gb, gc where foo }
         (conditional_expression
           (identifier)
           (identifier))))))
+
 ====================
-Asm templates
+Simple asm templates
 ====================
 
 package foo
 
 a :: asm(){}
+/*
+not testing parameters and results thoroughly - procedures
+already do that
+*/
+a :: asm()[]{}
 
 ---
 
@@ -57,6 +63,185 @@ a :: asm(){}
       (identifier))
     (values
       (asm_template
-        (asm_signature
+        (signature
           (parameters))
-        (asm_instructions)))))
+        (instructions))))
+  (comment)
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (asm_template
+        (signature
+          (parameters))
+        (bindings)
+        (instructions)))))
+
+====================
+Clobbers and specs
+====================
+
+package foo
+
+a :: asm()[
+  i -> o,
+  n = r,
+  n = %r,
+  i -> o = r,
+  i -> o = %r,
+  n : u8,
+  n : u8 = r,
+  n : u8 = %r,
+  n = r #no_init,
+]{}
+a :: asm()[
+  #align_stack,
+  #pure,
+  #volatile,
+  #clobber memory,
+  #preserve %flags,
+]{}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (asm_template
+        (signature
+          (parameters))
+        (bindings
+          (spec
+            (identifier)
+            (tied_name
+              (identifier)))
+          (spec
+            (identifier)
+            (underlying
+              (identifier)))
+          (spec
+            (identifier)
+            (underlying
+              (register
+                (identifier))))
+          (spec
+            (identifier)
+            (tied_name
+              (identifier))
+            (underlying
+              (identifier)))
+          (spec
+            (identifier)
+            (tied_name
+              (identifier))
+            (underlying
+              (register
+                (identifier))))
+          (spec
+            (identifier)
+            (register_type
+              (identifier)))
+          (spec
+            (identifier)
+            (register_type
+              (identifier))
+            (underlying
+              (identifier)))
+          (spec
+            (identifier)
+            (register_type
+              (identifier))
+            (underlying
+              (register
+                (identifier))))
+          (spec
+            (identifier)
+            (underlying
+              (identifier))
+            (directive
+              (d_no_init))))
+        (instructions))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (asm_template
+        (signature
+          (parameters))
+        (bindings
+          (directive
+            (d_align_stack))
+          (directive
+            (d_pure))
+          (directive
+            (d_volatile))
+          (directive
+            (d_clobber)
+            (args
+              (identifier)))
+          (directive
+            (d_preserve)
+            (args
+              (register
+                (identifier)))))
+        (instructions)))))
+
+====================
+Instructions
+====================
+
+package foo
+
+a :: asm(){
+  foo
+  in foo
+  .label:
+  #align foo
+  #byte foo
+  #nop 4
+  #skip 3
+}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (asm_template
+        (signature
+          (parameters))
+        (instructions
+          (instruction
+            (identifier))
+          (instruction
+            (identifier)
+            (identifier))
+          (label_declaration
+            (identifier))
+          (directive
+            (d_align)
+            (args
+              (identifier)))
+          (directive
+            (d_byte)
+            (args
+              (identifier)))
+          (directive
+            (d_nop)
+            (args
+              (integer)))
+          (directive
+            (d_skip)
+            (args
+              (integer)))
+)))))

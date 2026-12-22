@@ -1661,29 +1661,29 @@ for asm(){} = asm(){}; foo {}
   (assign_statement
     (lhs_expressions
       (asm_template
-        (asm_signature
+        (signature
           (parameters))
-        (asm_instructions)))
+        (instructions)))
     (op)
     (rhs_expressions
       (asm_template
-        (asm_signature
+        (signature
           (parameters))
-        (asm_instructions))))
+        (instructions))))
   (if_statement
     (if_init
       (assign_statement
         (lhs_expressions
           (asm_template
-            (asm_signature
+            (signature
               (parameters))
-            (asm_instructions)))
+            (instructions)))
         (op)
         (rhs_expressions
           (asm_template
-            (asm_signature
+            (signature
               (parameters))
-            (asm_instructions)))))
+            (instructions)))))
     (if_cond
       (identifier))
     (block_statement))
@@ -1692,15 +1692,15 @@ for asm(){} = asm(){}; foo {}
       (assign_statement
         (lhs_expressions
           (asm_template
-            (asm_signature
+            (signature
               (parameters))
-            (asm_instructions)))
+            (instructions)))
         (op)
         (rhs_expressions
           (asm_template
-            (asm_signature
+            (signature
               (parameters))
-            (asm_instructions)))))
+            (instructions)))))
     (for_cond
       (identifier))
     (block_statement)))

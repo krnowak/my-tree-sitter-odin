@@ -2358,28 +2358,28 @@ module.exports = grammar({
 
     asm_template : $ => seq(
       $._kw_asm,
-      $.asm_signature,
-      optional($.specs_and_clobbers),
-      $.asm_instructions,
+      alias($._asm_signature, $.signature),
+      optional(alias($._asm_bindings, $.bindings)),
+      alias($._asm_instructions, $.instructions),
     ),
 
-    asm_signature : $ => seq(
+    _asm_signature : $ => seq(
       alias($._procedure_parameters, $.parameters),
-      optional($.procedure_results),
+      optional(alias($.procedure_results, $.results)),
     ),
 
-    specs_and_clobbers : $ => seq(
+    _asm_bindings : $ => seq(
       $._t_openbracket,
       repeatCommaTrailing($, $._spec_or_clobber),
       $._t_closebracket,
     ),
 
     _spec_or_clobber : $ => choice(
-      $.asm_spec,
-      alias($._asm_clobber, $.clobber),
+      alias($._asm_spec, $.spec),
+      alias($._asm_clobber, $.directive),
     ),
 
-    asm_spec : $ => seq(
+    _asm_spec : $ => seq(
       $.identifier,
       optional(seq(
         $._t_arrowright,
@@ -2387,11 +2387,11 @@ module.exports = grammar({
       )),
       optional(seq(
         $._t_colon,
-        $._type_maybe_in_parentheses,
+        alias($._type_maybe_in_parentheses, $.register_type),
       )),
       optional(seq(
         $._t_eq,
-        $._asm_register_or_ident,
+        alias($._asm_register_or_ident, $.underlying),
       )),
       repeat(alias($._asm_spec_directive, $.directive)),
     ),
@@ -2428,7 +2428,7 @@ module.exports = grammar({
     _clobber_with_operand : $ => seq(
       $._t_hash,
       $._clobber_with_operand_name,
-      alias($.asm_operand, $.args),
+      alias($._asm_operand, $.args),
     ),
 
     _clobber_with_operand_name : $ => choice(
@@ -2436,11 +2436,11 @@ module.exports = grammar({
       $.d_preserve,
     ),
 
-    asm_operand : $ => choice(
+    _asm_operand : $ => choice(
       $.asm_label,
       $.identifier,
       $.asm_selector,
-      $.asm_register,
+      $._asm_register,
       $.asm_index,
       $.integer,
       $.float,
@@ -2458,20 +2458,20 @@ module.exports = grammar({
     asm_index : $ => seq(
       $._asm_register_or_ident,
       $._t_openbracket,
-      $.asm_operand,
+      $._asm_operand,
       $._t_closebracket,
     ),
 
     _asm_register_or_ident : $ => choice(
       $.identifier,
-      $.asm_register,
+      $._asm_register,
     ),
 
-    asm_operand_mo : $ => choice(
+    _asm_operand_mo : $ => choice(
       $.asm_label,
       $.identifier,
       $.asm_selector,
-      $.asm_register,
+      $._asm_register,
       $.asm_shift,
       $.asm_index,
       $.integer,
@@ -2502,7 +2502,7 @@ module.exports = grammar({
     asm_shift : $ => seq(
       $._asm_register_or_ident,
       alias($._asm_shift_op, $.op),
-      $.asm_operand,
+      $._asm_operand,
     ),
 
     _asm_shift_op : $ => choice(
@@ -2513,7 +2513,7 @@ module.exports = grammar({
 
     asm_unary_expression : $ => seq(
       alias($._asm_unary_op, $.op),
-      $.asm_operand,
+      $._asm_operand,
     ),
 
     _asm_unary_op : $ => choice(
@@ -2527,7 +2527,9 @@ module.exports = grammar({
       $.identifier,
     ),
 
-    asm_register : $ => seq(
+    _asm_register : $ => alias($.__asm_register, $.register),
+
+    __asm_register : $ => seq(
       $._t_mod,
       $.identifier,
       optional(seq(
@@ -2538,43 +2540,45 @@ module.exports = grammar({
 
     _asm_register_flag : $ => $.identifier,
 
-    asm_instructions : $ => seq(
+    _asm_instructions : $ => seq(
       $._t_openbrace,
       repeat($._asm_line),
       $._t_closebrace,
     ),
 
     _asm_line : $ => choice(
-      $.asm_instruction,
-      $.asm_label_declaration,
-      $.asm_directive,
+      alias($._asm_instruction, $.instruction),
+      alias($._asm_label_declaration, $.label_declaration),
+      $._asm_directive_instruction,
     ),
 
-    asm_instruction : $ => seq(
+    _asm_instruction : $ => seq(
       choice(
         $.identifier,
         alias($._keyword_as_identifier, $.identifier),
       ),
-      repeatCommaTrailing($, $.asm_operand_mo),
+      repeatCommaTrailing($, $._asm_operand_mo),
       $._statement_separator,
     ),
 
-    asm_label_declaration : $ => seq(
+    _asm_label_declaration : $ => seq(
       $._t_period,
       $.identifier,
       $._t_colon,
     ),
 
-    asm_directive : $ => seq(
+    _asm_directive_instruction : $ => seq(
       alias($._asm_directive, $.directive),
-      repeatCommaTrailing($, $.asm_operand_mo),
       $._statement_separator,
     ),
 
     _asm_directive : $ => seq(
       $._t_hash,
       $._asm_directive_name,
+      optional(alias($._asm_directive_args, $.args)),
     ),
+
+    _asm_directive_args : $ => repeatComma1Trailing($, $._asm_operand_mo),
 
     _asm_directive_name : $ => choice(
       $.d_align,
@@ -2586,7 +2590,7 @@ module.exports = grammar({
     asm_memory_operand : $ => seq(
       $._t_openbracket,
       // segment override
-      optional(seq($.asm_register, $._t_colon)),
+      optional(seq($._asm_register, $._t_colon)),
       $.asm_mo_terms,
       $._t_closebracket,
       optional(seq(
@@ -2598,18 +2602,18 @@ module.exports = grammar({
     asm_mo_terms : $ => repeatSep1($.asm_mo_term, choice($._t_add, $._t_sub)),
 
     asm_mo_term : $ => choice(
-      $.asm_operand,
+      $._asm_operand,
       $.asm_mo_scale,
     ),
 
     asm_mo_scale : $ => seq(
-      $.asm_operand,
+      $._asm_operand,
       choice(
         $._t_mul,
         $._t_shl,
         $._t_shr,
       ),
-      $.asm_operand,
+      $._asm_operand,
     ),
 
     asm_register_group : $ => seq(
@@ -2626,17 +2630,17 @@ module.exports = grammar({
     ),
 
     _asm_register_range : $ => seq(
-      $.asm_operand,
+      $._asm_operand,
       choice(
         $._t_rangefull,
         $._t_rangehalf,
       ),
-      $.asm_operand,
+      $._asm_operand,
       optional($._t_comma),
     ),
 
     _asm_register_list : $ => seq(
-      repeatComma1Trailing($, $.asm_operand),
+      repeatComma1Trailing($, $._asm_operand),
     ),
 
     // atom sub expressions
