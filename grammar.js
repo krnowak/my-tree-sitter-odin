@@ -2437,9 +2437,9 @@ module.exports = grammar({
     ),
 
     _asm_operand : $ => choice(
-      $.asm_label,
+      $._asm_label,
       $.identifier,
-      $.asm_selector,
+      $._asm_selector,
       $._asm_register,
       $.asm_index,
       $.integer,
@@ -2449,7 +2449,9 @@ module.exports = grammar({
       $.parentheses_expression,
     ),
 
-    asm_selector : $ => seq(
+    _asm_selector : $ => alias($.__asm_selector, $.selector),
+
+    __asm_selector : $ => seq(
       $.identifier,
       $._t_period,
       $.identifier,
@@ -2468,9 +2470,9 @@ module.exports = grammar({
     ),
 
     _asm_operand_mo : $ => choice(
-      $.asm_label,
+      $._asm_label,
       $.identifier,
-      $.asm_selector,
+      $._asm_selector,
       $._asm_register,
       $.asm_shift,
       $.asm_index,
@@ -2522,7 +2524,9 @@ module.exports = grammar({
       $._t_xor,
     ),
 
-    asm_label : $ => seq(
+    _asm_label : $ => alias($.__asm_label, $.label),
+
+    __asm_label : $ => seq(
       $._t_period,
       $.identifier,
     ),

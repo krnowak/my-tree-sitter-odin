@@ -243,5 +243,99 @@ a :: asm(){
           (directive
             (d_skip)
             (args
-              (integer)))
+              (integer))))))))
+
+====================
+Operands
+====================
+
+/*
+Trying to cover the _asm_operand and _asm_operand_mo rules
+here. _asm_operand is used in #clobber and #preserve. _asm_operand_mo
+is used for instruction parameters. So the tests may look bogus,
+especially in #clobber parts.
+*/
+
+package foo
+
+a :: asm() [
+  #clobber .label,
+  #clobber foo,
+  #clobber pkg.stuff,
+  #clobber %r,
+  #clobber %flags.z,
+] {
+  a .label
+  a foo
+  a pkg.stuff
+  a %r
+  a %flags.z
+}
+
+---
+
+(source_file
+  (comment)
+  (package
+    (package_name
+      (identifier)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (asm_template
+        (signature
+          (parameters))
+        (bindings
+          (directive
+            (d_clobber)
+            (args
+              (label
+                (identifier))))
+          (directive
+            (d_clobber)
+            (args
+              (identifier)))
+          (directive
+            (d_clobber)
+            (args
+              (selector
+                (identifier)
+                (identifier))))
+          (directive
+            (d_clobber)
+            (args
+              (register
+                (identifier))))
+          (directive
+            (d_clobber)
+            (args
+              (register
+                (identifier)
+                (flag
+                  (identifier)))))
+)
+        (instructions
+          (instruction
+            (identifier)
+            (label
+              (identifier)))
+          (instruction
+            (identifier)
+            (identifier))
+          (instruction
+            (identifier)
+            (selector
+              (identifier)
+              (identifier)))
+          (instruction
+            (identifier)
+            (register
+              (identifier)))
+          (instruction
+            (identifier)
+            (register
+              (identifier)
+              (flag
+                (identifier))))
 )))))
