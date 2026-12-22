@@ -495,7 +495,7 @@ static const TSCharacterRange odin_hex_es[] = {
 };
 
 //
-// NOTE(krnowak): hash map for keywords, attributes, directives
+// NOTE(krnowak): hash map for keywords and directives
 //
 // Generated APIs: struct OdinKwd, odin_kwd_lookup,
 // ODIN_KWD_MAX_WORD_LENGTH.
@@ -1064,16 +1064,16 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
   ODIN_SKIP_WHITESPACE_OR_RETF(lexer, ODIN_SKIP_NEWLINES);
   ODIN_RETF_ON_EOF(lexer);
 
-  // Identifiers, keywords, directives and attributes.
+  // Identifiers, keywords and directives.
   if (valid_symbols[ODIN_IDENTIFIER]) {
-    LOG_LEXER(lexer, "trying an identifier or either a keyword, attribute or directive");
+    LOG_LEXER(lexer, "trying an identifier or either a keyword or directive");
     // Meh, convoluted case.
     ODIN_RETF_ON_EOF(lexer);
     // We assume that identifier's character set is a superset of
-    // keyword's/attribute's/directive's character set.
+    // keyword's/directive's character set.
     if (set_contains(odin_identifier_set_letters, ODIN_IDENTIFIER_SET_LETTERS_LEN, lexer->lookahead)) {
       if (!odin_is_kwd_char(lexer)) {
-        LOG_LEXER(lexer, "Non keyword/attribute/directive lookahead found, only identifier possible at this point");
+        LOG_LEXER(lexer, "Non keyword/directive lookahead found, only identifier possible at this point");
         odin_consume(lexer);
         while (!odin_eof(lexer) && set_contains(odin_identifier_set_letters_digits, ODIN_IDENTIFIER_SET_LETTERS_DIGITS_LEN, lexer->lookahead)) {
           odin_consume(lexer);
@@ -1107,7 +1107,7 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
             kwd[kwd_idx] = lexer->lookahead;
             kwd_idx++;
           } else {
-            LOG_LEXER(lexer, "Non keyword/attribute/directive lookahead found, only identifier possible at this point");
+            LOG_LEXER(lexer, "Non keyword/directive lookahead found, only identifier possible at this point");
             kwd_idx = ODIN_KWD_MAX_WORD_LENGTH + 1;
           }
         }
@@ -1116,7 +1116,7 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
 
       if (kwd_idx <= ODIN_KWD_MAX_WORD_LENGTH) {
         kwd[kwd_idx] = '\0';
-        LOG_LEXER(lexer, "checking if %s is a keyword/attribute/directive", kwd);
+        LOG_LEXER(lexer, "checking if %s is a keyword/directive", kwd);
         const OdinKwd *kwd_entry = odin_kwd_lookup(kwd, kwd_idx);
         if (kwd_entry != NULL) {
           if (!valid_symbols[kwd_entry->valid_symbols_idx]) {
@@ -1124,14 +1124,13 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
               LOG_LEXER(lexer, "%s is a keyword, but not valid in this context", kwd);
               return false;
             }
-            // attribute name or directive name can be an identifier
-            // too
-            LOG_LEXER(lexer, "%s is an attribute/directive, but no attributes or directives are valid in this context, so it is actually an identifier", kwd);
+            // directive name can be an identifier too
+            LOG_LEXER(lexer, "%s is a directive, but no directives are valid in this context, so it is actually an identifier", kwd);
             lexer->result_symbol = ODIN_IDENTIFIER;
             lexer->mark_end(lexer);
             return true;
           }
-          LOG_LEXER(lexer, "%s is a keyword/attribute/directive", kwd);
+          LOG_LEXER(lexer, "%s is a keyword/directive", kwd);
 
           lexer->result_symbol = kwd_entry->valid_symbols_idx;
           lexer->mark_end(lexer);
@@ -1139,14 +1138,14 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
         }
       }
 
-      LOG_LEXER(lexer, "%s is not a keyword/attribute/directive, making it an identifier", kwd);
+      LOG_LEXER(lexer, "%s is not a keyword/directive, making it an identifier", kwd);
       lexer->result_symbol = ODIN_IDENTIFIER;
       odin_mark_end(lexer);
       return true;
     }
   } else {
-    // Maybe only keyword/attribute/directive valid.
-    LOG_LEXER(lexer, "trying for keyword/attribute/directive only");
+    // Maybe only keyword/directive valid.
+    LOG_LEXER(lexer, "trying for keyword/directive only");
     if (odin_is_kwd_char(lexer)) {
       char kwd[ODIN_KWD_LENGTH_POW_2];
       uint32_t kwd_idx = 0;
@@ -1170,15 +1169,15 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
       kwd[kwd_idx] = '\0';
       const OdinKwd *kwd_entry = odin_kwd_lookup(kwd, kwd_idx);
       if (kwd_entry == NULL) {
-        LOG_LEXER(lexer, "%s is not a keyword/attribute/directive", kwd);
+        LOG_LEXER(lexer, "%s is not a keyword/directive", kwd);
         return false;
       }
       if (!valid_symbols[kwd_entry->valid_symbols_idx]) {
-        LOG_LEXER(lexer, "%s is a keyword/attribute/directive, but not valid in this context", kwd);
+        LOG_LEXER(lexer, "%s is a keyword/directive, but not valid in this context", kwd);
         return false;
       }
 
-      LOG_LEXER(lexer, "%s is a keyword/attribute/directive", kwd);
+      LOG_LEXER(lexer, "%s is a keyword/directive", kwd);
       lexer->result_symbol = kwd_entry->valid_symbols_idx;
       lexer->mark_end(lexer);
       return true;
@@ -1348,9 +1347,9 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
     ODIN_CASE_AMPERSAND,
     ODIN_CASE_HASH,
     ODIN_CASE_MUL,
-    ODIN_CASE_STANDALONE_TOKEN, // uses initial_lookahead, symbol
-    ODIN_CASE_OP_WITH_EQ_ONLY, // uses initial_lookahead, symbol
-    ODIN_CASE_OP_WITH_DUP_AND_EQ, // uses initial_lookahead, symbol
+    ODIN_CASE_STANDALONE_TOKEN, // uses symbol
+    ODIN_CASE_OP_WITH_EQ_ONLY, // uses symbol, eq_symbol
+    ODIN_CASE_OP_WITH_DUP_AND_EQ, // uses initial_lookahead, symbol, symbol2, eq_symbol, eq_symbol2
   } OdinCase;
 
   OdinCase odin_case = ODIN_CASE_INVALID;
