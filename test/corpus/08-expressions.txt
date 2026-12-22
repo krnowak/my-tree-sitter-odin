@@ -22,7 +22,8 @@ for cast(int)foo = cast(int)foo; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (cast_expression
@@ -78,7 +79,8 @@ for transmute(int)foo = transmute(int)foo; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (transmute_expression
@@ -134,7 +136,8 @@ for auto_cast foo = auto_cast foo; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (auto_cast_expression
@@ -184,7 +187,8 @@ for **foo = !foo; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (unary_expression
@@ -240,7 +244,8 @@ for .foo = .foo; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (implicit_selector_expression
@@ -290,7 +295,8 @@ for foo = foo; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (identifier))
@@ -334,7 +340,8 @@ for context = context; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (context))
@@ -378,7 +385,8 @@ for --- = ---; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (uninit))
@@ -422,7 +430,8 @@ for 1 = 2; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (integer))
@@ -466,7 +475,8 @@ for '1' = '2'; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (rune
@@ -528,7 +538,8 @@ for "1" = "2"; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (string
@@ -590,7 +601,8 @@ for (foo) = (foo); foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (parentheses_expression
@@ -640,7 +652,8 @@ for distinct foo = distinct foo; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (distinct_type
@@ -692,7 +705,8 @@ for #file = #line; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (directive
@@ -754,7 +768,8 @@ for #hash(foo) = #location(foo); foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (directive
@@ -852,7 +867,8 @@ for proc(){} = proc(){}; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (procedure_literal
@@ -914,7 +930,8 @@ for proc{foo} = proc{foo}; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (procedure_group
@@ -964,7 +981,8 @@ for #type int = #type int; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (directive_with_type
@@ -1026,7 +1044,8 @@ for proc() = proc(); foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (procedure_type
@@ -1076,7 +1095,8 @@ for typeid = typeid; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (poly_type
@@ -1126,7 +1146,8 @@ for ^int = ^int; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (pointer_type
@@ -1176,7 +1197,8 @@ for []int = []int; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (slice_type
@@ -1226,7 +1248,8 @@ for map[int]int = map[int]int; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (map_type
@@ -1282,7 +1305,8 @@ for matrix[2,2]int = matrix[2,2]int; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (matrix_type
@@ -1344,7 +1368,8 @@ for bit_field u8{} = bit_field u8{}; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (bit_field_type
@@ -1394,7 +1419,8 @@ for enum{} = enum{}; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (enum_type))
@@ -1438,7 +1464,8 @@ for bit_set[E] = bit_set[E]; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (bit_set_type
@@ -1488,7 +1515,8 @@ for struct{} = struct{}; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (struct_type))
@@ -1532,7 +1560,8 @@ for union{} = union{}; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (union_type))
@@ -1576,7 +1605,8 @@ for asm{foo} = asm{foo}; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (asm_group
@@ -1626,7 +1656,8 @@ for asm(){} = asm(){}; foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (asm_template
@@ -1688,7 +1719,8 @@ for foo() = foo(); foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (call_atom_expression

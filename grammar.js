@@ -591,9 +591,11 @@ module.exports = grammar({
 
     package : $ => seq(
       $._kw_package,
-      alias($.identifier, $.package_name),
+      $.package_name,
       $._statement_separator,
     ),
+
+    package_name : $ => $.identifier,
 
     //
     // krnowak: statements
@@ -814,12 +816,14 @@ module.exports = grammar({
 
     unroll_parameter : $ => choice(
       seq(
-        alias($.identifier, $.name),
+        alias($._unroll_parameter_name, $.name),
         $._t_eq,
         alias($._value, $.value),
       ),
       alias($._value, $.value),
     ),
+
+    _unroll_parameter_name : $ => $.identifier,
 
     _partial_switch_directive_statement : $ => seq(
       alias($._partial_directive, $.directive),
@@ -1095,7 +1099,7 @@ module.exports = grammar({
 
     import_declaration : $ => seq(
       $._kw_import,
-      optional(field('alias', alias($.identifier, $.package_name))),
+      optional($.package_name),
       $.string,
       $._statement_separator,
     ),
@@ -2379,7 +2383,7 @@ module.exports = grammar({
       $.identifier,
       optional(seq(
         $._t_arrowright,
-        alias($.identifier, $.tied_name),
+        alias($._asm_tied_name, $.tied_name),
       )),
       optional(seq(
         $._t_colon,
@@ -2391,6 +2395,8 @@ module.exports = grammar({
       )),
       repeat(alias($._asm_spec_directive, $.directive)),
     ),
+
+    _asm_tied_name : $ => $.identifier,
 
     _asm_spec_directive : $ => seq(
       $._t_hash,
@@ -2526,9 +2532,11 @@ module.exports = grammar({
       $.identifier,
       optional(seq(
         $._t_period,
-        alias($.identifier, $.flag),
+        alias($._asm_register_flag, $.flag),
       )),
     ),
+
+    _asm_register_flag : $ => $.identifier,
 
     asm_instructions : $ => seq(
       $._t_openbrace,

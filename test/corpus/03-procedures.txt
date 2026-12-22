@@ -10,7 +10,8 @@ p :: proc()
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -30,7 +31,8 @@ p :: proc() -> ()
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -51,7 +53,8 @@ p :: proc() -> !
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -73,7 +76,8 @@ p :: proc() -> proc () -> !
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -98,7 +102,8 @@ p :: proc() -> int
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -120,7 +125,8 @@ p :: proc() -> (int)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -143,7 +149,8 @@ p :: proc() -> (foo, bar)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -171,7 +178,8 @@ p :: proc() -> (
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -199,7 +207,8 @@ p :: proc() -> (
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -224,7 +233,8 @@ p :: proc() -> (a : foo)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -249,7 +259,8 @@ p :: proc() -> (a : foo, b : bar)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -281,7 +292,8 @@ p :: proc() -> (
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -313,7 +325,8 @@ p :: proc() -> (
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -342,7 +355,8 @@ p :: proc() -> (a1, a2 : foo, b1, b2, b3 : bar)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -374,7 +388,8 @@ p :: proc() -> (a1 : foo = bar)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -401,7 +416,8 @@ p :: proc() -> (a1 : foo = bar, a2 : baz = quux)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -437,7 +453,8 @@ p :: proc() -> (
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -473,7 +490,8 @@ p :: proc() -> (
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -506,7 +524,8 @@ p :: proc() -> (a1 := bar, a2 : = quux)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -540,7 +559,8 @@ p :: proc() -> (
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -574,7 +594,8 @@ p :: proc() -> (
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -605,7 +626,8 @@ p :: proc "odin" ()
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -629,7 +651,8 @@ p :: proc(int, int)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -656,7 +679,8 @@ p :: proc(
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -680,7 +704,8 @@ p :: proc(int, int, ..f32)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -707,7 +732,8 @@ p :: proc(#by_ptr #any_int int, using foo, #c_vararg ..f32)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -744,7 +770,8 @@ p :: proc(a, b : int, c, d : f32)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -777,7 +804,8 @@ p :: proc(
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -810,7 +838,8 @@ p :: proc(
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -840,7 +869,8 @@ p :: proc(#any_int a, b : int, using #by_ptr c, d : f32)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -877,7 +907,8 @@ p :: proc(#any_int a, #any_int b : int)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -908,7 +939,8 @@ p :: proc(a : int = 5, b := 6)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -939,7 +971,8 @@ p :: #type proc()
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -967,7 +1000,8 @@ p6 :: proc($foo : typeid)
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -1051,7 +1085,8 @@ pg :: proc {
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -1072,7 +1107,8 @@ p :: proc() {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))

@@ -24,7 +24,8 @@ a, b ~= 1, 2
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (assign_statement
     (lhs_expressions
       (identifier)
@@ -160,7 +161,8 @@ package foo
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (attribute_statement
     (attributes
       (attribute
@@ -175,7 +177,8 @@ package foo
       (attribute
         (identifier)))
     (import_declaration
-      (package_name)
+      (package_name
+        (identifier))
       (string
         (open)
         (string_content)
@@ -208,7 +211,8 @@ package foo
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (block_statement
     (assign_statement
       (lhs_expressions
@@ -230,7 +234,8 @@ break foo
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (break_statement)
   (break_statement
     (identifier)))
@@ -248,7 +253,8 @@ continue foo
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (continue_statement)
   (continue_statement
     (identifier)))
@@ -265,7 +271,8 @@ defer {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (defer_statement
     (block_statement)))
 
@@ -281,7 +288,8 @@ fallthrough
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (fallthrough_statement))
 
 ====================
@@ -305,7 +313,8 @@ for ; some_bool; some_bool = false {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (for_statement
     (block_statement))
   (for_statement
@@ -393,7 +402,8 @@ foreign foo {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (foreign_block_declaration
     (block_statement))
   (foreign_block_declaration
@@ -415,7 +425,8 @@ foreign import baz { "foo", "bar" }
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (foreign_import_declaration
     (paths
       (string
@@ -467,7 +478,8 @@ if some_bool {} else if some_other_bool {} else {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (if_statement
     (if_cond
       (identifier))
@@ -518,14 +530,16 @@ import bar "foo"
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (import_declaration
     (string
       (open)
       (string_content)
       (close)))
   (import_declaration
-    (package_name)
+    (package_name
+      (identifier))
     (string
       (open)
       (string_content)
@@ -545,7 +559,8 @@ return a, b
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (return_statement)
   (return_statement
     (identifier))
@@ -577,7 +592,8 @@ switch a {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (switch_statement)
   (switch_statement
     (clauses
@@ -645,7 +661,8 @@ using a := some_struct
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (using_statement
     (identifier))
   (using_statement
@@ -672,7 +689,8 @@ when a {} else when b {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (when_statement
     (when_cond
       (identifier))
@@ -705,7 +723,8 @@ a
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (expression_statement
     (identifier)))
 
@@ -726,7 +745,8 @@ label: if a {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (label_statement
     (label
       (identifier))
@@ -783,7 +803,8 @@ package foo
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (directive_statement
     (directive
       (d_bounds_check))
@@ -876,7 +897,8 @@ when a do ; else do ;
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (comment)
   (for_statement
     (do_statement))

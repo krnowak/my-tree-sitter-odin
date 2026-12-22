@@ -10,7 +10,8 @@ s :: struct {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -32,7 +33,8 @@ s :: struct {
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -64,7 +66,8 @@ s :: struct{
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -103,7 +106,8 @@ s :: struct {
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -140,7 +144,8 @@ s :: struct #packed #all_or_none #align(8) {
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -174,7 +179,8 @@ s :: struct ($T1, $T2 : typeid, $I1, $I2 : uint) {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -209,7 +215,8 @@ s :: struct where true {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -232,7 +239,8 @@ s :: struct {
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -259,7 +267,8 @@ s :: struct {
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))

@@ -10,7 +10,8 @@ u :: union {}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -29,7 +30,8 @@ u :: union { int, string, f32 }
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -52,7 +54,8 @@ u :: union($T : typeid) { int, string, f32 }
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -82,7 +85,8 @@ u :: union #no_nil #align(8) { int, string, f32 }
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -112,7 +116,8 @@ u :: union where true { int }
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))

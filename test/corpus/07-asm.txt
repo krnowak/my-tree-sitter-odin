@@ -12,7 +12,8 @@ g :: asm{ ga, gb, gc where foo }
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -49,7 +50,8 @@ a :: asm(){}
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))

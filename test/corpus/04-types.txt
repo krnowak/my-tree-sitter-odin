@@ -13,7 +13,8 @@ ipt : some_package.other_type(it) : ---
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -68,7 +69,8 @@ m2 : matrix[4,4]f32 : ---
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -171,7 +173,8 @@ sss : #sparse[PP_E]int : ---
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -251,7 +254,8 @@ bf : bit_field u8 { foo : u8 | 5 `some-tag` } : ---
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -285,7 +289,8 @@ e4 : enum u8 { x = 42, y = 13 } : ---
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -359,7 +364,8 @@ b4 : bit_set[0..<7; u32] : ---
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -411,7 +417,8 @@ un : uint when (a == b) else
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))

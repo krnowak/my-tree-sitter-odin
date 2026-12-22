@@ -10,7 +10,8 @@ package foo
 (source_file
   (comment)
   (package
-    (package_name)))
+    (package_name
+      (identifier))))
 
 ====================
 Multi-line comment
@@ -24,7 +25,8 @@ package foo
 (source_file
   (comment)
   (package
-    (package_name)))
+    (package_name
+      (identifier))))
 
 ====================
 Shebang
@@ -41,4 +43,5 @@ package foo
   (shebang)
   (comment)
   (package
-    (package_name)))
+    (package_name
+      (identifier))))

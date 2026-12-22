@@ -8,7 +8,8 @@ package foo
 
 (source_file
   (package
-    (package_name)))
+    (package_name
+      (identifier))))
 
 ====================
 Minimal valid source file with build tags
@@ -25,7 +26,8 @@ package foo
   (file_tag)
   (file_tag)
   (package
-    (package_name)))
+    (package_name
+      (identifier))))
 
 ====================
 Minimal valid source file with build tags and imports
@@ -45,14 +47,16 @@ import sl "core/slice"
   (file_tag)
   (file_tag)
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (import_declaration
     (string
       (open)
       (string_content)
       (close)))
   (import_declaration
-    (package_name)
+    (package_name
+      (identifier))
     (string
       (open)
       (string_content)
@@ -68,14 +72,16 @@ package foo; import "core/fmt"; import sl "core/slice"
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (import_declaration
     (string
       (open)
       (string_content)
       (close)))
   (import_declaration
-    (package_name)
+    (package_name
+      (identifier))
     (string
       (open)
       (string_content)
@@ -96,7 +102,8 @@ g : = h
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -142,7 +149,8 @@ h :: 's'
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -228,7 +236,8 @@ i :: '\a'
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -350,7 +359,8 @@ h :: 0x0000
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -422,7 +432,8 @@ hi :: 1.0E-9j
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier))
@@ -513,7 +524,8 @@ g, h, i := j, k, l
 
 (source_file
   (package
-    (package_name))
+    (package_name
+      (identifier)))
   (const_declaration
     (names
       (identifier)
