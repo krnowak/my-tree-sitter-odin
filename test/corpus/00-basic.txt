@@ -512,6 +512,81 @@ hi :: 1.0E-9j
       (imag))))
 
 ====================
+Literal values
+====================
+
+package foo
+
+a = {}
+a = { 1, 2, 3 }
+a = {
+  1,
+  2,
+}
+a = { b = 1, c = 2, d = 3 }
+a = {
+  b = 1,
+  c = 2,
+}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (identifier))
+    (op)
+    (rhs_expressions
+      (literal_value)))
+  (assign_statement
+    (lhs_expressions
+      (identifier))
+    (op)
+    (rhs_expressions
+      (literal_value
+        (integer)
+        (integer)
+        (integer))))
+  (assign_statement
+    (lhs_expressions
+      (identifier))
+    (op)
+    (rhs_expressions
+      (literal_value
+        (integer)
+        (integer))))
+  (assign_statement
+    (lhs_expressions
+      (identifier))
+    (op)
+    (rhs_expressions
+      (literal_value
+        (key_value
+          (identifier)
+          (integer))
+        (key_value
+          (identifier)
+          (integer))
+        (key_value
+          (identifier)
+          (integer)))))
+  (assign_statement
+    (lhs_expressions
+      (identifier))
+    (op)
+    (rhs_expressions
+      (literal_value
+        (key_value
+          (identifier)
+          (integer))
+        (key_value
+          (identifier)
+          (integer))))))
+
+====================
 Multiple const declaration and var declaration
 ====================
 

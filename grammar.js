@@ -384,24 +384,24 @@ module.exports = grammar({
     [$.operand, $._identifier_list],
     //    Unresolved conflict for symbol sequence:
     //
-    //      package  inline_directive  •  _implicit_semicolon  …
+    //      package  inline_directive_expression  •  _implicit_semicolon  …
     //
     //    Possible interpretations:
     //
-    //      1:  package  (atom_expression  inline_directive)  •  _implicit_semicolon  …
-    //      2:  package  (inline_directive_statement  inline_directive  •  _statement_separator)
+    //      1:  package  (atom_expression  inline_directive_expression)  •  _implicit_semicolon  …
+    //      2:  package  (inline_directive_statement  inline_directive_expression  •  _statement_separator)
     //
     // TODO(krnowak): not sure about this one, whether this should be
     // a conflict or some precedence stuff
     [$._inline_directive_statement, $.atom_expression],
     //    Unresolved conflict for symbol sequence:
     //
-    //      package  must_tail_directive  •  _implicit_semicolon  …
+    //      package  must_tail_directive_expression  •  _implicit_semicolon  …
     //
     //    Possible interpretations:
     //
-    //      1:  package  (atom_expression  must_tail_directive)  •  _implicit_semicolon  …
-    //      2:  package  (must_tail_directive_statement  must_tail_directive  •  _statement_separator)
+    //      1:  package  (atom_expression  must_tail_directive_expression)  •  _implicit_semicolon  …
+    //      2:  package  (must_tail_directive_statement  must_tail_directive_expression  •  _statement_separator)
     //
     // TODO(krnowak): not sure about this one, whether this should be
     // a conflict or some precedence stuff
@@ -463,23 +463,23 @@ module.exports = grammar({
     //    Possible interpretations:
     //
     //      1:  package  _kw_return  _t_hash  _d_partial  _t_openparen  (atom_expression  literal_value_atom_expression)  •  _t_closeparen  …      (precedence: 'atom_expression')
-    //      2:  package  _kw_return  _t_hash  _d_partial  _t_openparen  (paren_literal_value  literal_value_atom_expression)  •  _t_closeparen  …
+    //      2:  package  _kw_return  _t_hash  _d_partial  _t_openparen  (_paren_literal_value  literal_value_atom_expression)  •  _t_closeparen  …
     //
     // I don't have a clear idea yet where does the first
     // interpretation come from. Possibly from
     // selector_atom_expression?
-    [$.paren_literal_value, $.atom_expression],
+    [$._paren_literal_value, $.atom_expression],
     //    Unresolved conflict for symbol sequence:
     //
     //      package  _kw_return  _t_hash  _d_partial  _t_openparen  literal_value  •  _t_closeparen  …
     //
     //    Possible interpretations:
     //
-    //      1:  package  _kw_return  _t_hash  _d_partial  _t_openparen  (paren_literal_value  literal_value)  •  _t_closeparen  …
+    //      1:  package  _kw_return  _t_hash  _d_partial  _t_openparen  (_paren_literal_value  literal_value)  •  _t_closeparen  …
     //      2:  package  _kw_return  _t_hash  _d_partial  _t_openparen  (rhs_unary_expression  literal_value)  •  _t_closeparen  …  (precedence: 'unary', associativity: Right)
     //
     // Same shit as above, God I hate it.
-    [$.rhs_unary_expression, $.paren_literal_value],
+    [$.rhs_unary_expression, $._paren_literal_value],
     //    Unresolved conflict for symbol sequence:
     //
     //      package  _kw_proc  _t_openparen  field_prefixes_repeat1  •  _t_hash  …
@@ -533,8 +533,8 @@ module.exports = grammar({
     //      2:  package  _t_hash  _d_force_inline  _t_openparen  (atom_expression  call_atom_expression)  •  _t_closeparen  …
     //
     // krnowak: Yeah, all intepretations in the first conflict start
-    // with inline_directive (consumes _t_hash and _d_force_inline)
-    // followed by inline_directive_expression, and then they
+    // with inline_directive_expression (consumes _t_hash and _d_force_inline)
+    // followed by _inline_directive_subexpression, and then they
     // diverge. Intepretation one goes like:
     //
     // call_atom_expression -> _common_atom_subexpressions ->
@@ -555,7 +555,7 @@ module.exports = grammar({
     // TODO(krnowak): Possibly treat or_branch expressions (or_return,
     // or_break and or_continue) in a separate way instead of atom
     // expressions. Maybe a part of unary expressions? Then the
-    // inline_directive could be something like:
+    // inline_directive_expression could be something like:
     //
     // seq(
     //   hash,
@@ -872,13 +872,13 @@ module.exports = grammar({
     )),
 
     _inline_directive_statement : $ => seq(
-      $.inline_directive,
+      $.inline_directive_expression,
       $._statement_separator,
     ),
 
-    inline_directive : $ => seq(
+    inline_directive_expression : $ => seq(
       alias($._inline_directive, $.directive),
-      $.inline_directive_expression,
+      $._inline_directive_subexpression,
     ),
 
     _inline_directive : $ => seq(
@@ -891,7 +891,7 @@ module.exports = grammar({
       $.d_force_no_inline,
     ),
 
-    inline_directive_expression : $ => choice(
+    _inline_directive_subexpression : $ => choice(
       $.inline_directive_or_branch_expression,
       $.inline_directive_paren_expression,
       $.procedure_literal,
@@ -920,13 +920,13 @@ module.exports = grammar({
     )),
 
     _must_tail_directive_statement : $ => seq(
-      $.must_tail_directive,
+      $.must_tail_directive_expression,
       $._statement_separator,
     ),
 
-    must_tail_directive : $ => seq(
+    must_tail_directive_expression : $ => seq(
       alias($._must_tail_directive, $.directive),
-      $.must_tail_directive_expression,
+      $._must_tail_directive_subexpression,
     ),
 
     _must_tail_directive : $ => seq(
@@ -934,28 +934,28 @@ module.exports = grammar({
       $.d_must_tail,
     ),
 
-    must_tail_directive_expression : $ => choice(
+    _must_tail_directive_subexpression : $ => choice(
       $.inline_directive_or_branch_expression,
       $.inline_directive_paren_expression,
       $.call_atom_expression,
     ),
 
-    inline_directive_nlve : $ => seq(
+    inline_directive_expression_nlve : $ => seq(
       alias($._inline_directive, $.directive),
-      $.inline_directive_expression_nlve,
+      $._inline_directive_subexpression_nlve,
     ),
 
-    inline_directive_expression_nlve : $ => choice(
+    _inline_directive_subexpression_nlve : $ => choice(
       $.inline_directive_or_branch_expression_nlve,
       $.inline_directive_paren_expression,
       $.procedure_literal,
-      $.call_atom_expression_nlve,
+      $._call_atom_expression_nlve,
     ),
 
     inline_directive_or_branch_expression_nlve : $ => /*prec('inline_or_branch', */seq(
       choice(
         $.inline_directive_paren_expression,
-        $.call_atom_expression_nlve,
+        $._call_atom_expression_nlve,
       ),
       choice(
         $._kw_or_return,
@@ -964,15 +964,15 @@ module.exports = grammar({
       ),
     )/*)*/,
 
-    must_tail_directive_nlve : $ => seq(
+    must_tail_directive_expression_nlve : $ => seq(
       alias($._must_tail_directive, $.directive),
-      $.must_tail_directive_expression_nlve,
+      $._must_tail_directive_subexpression_nlve,
     ),
 
-    must_tail_directive_expression_nlve : $ => choice(
+    _must_tail_directive_subexpression_nlve : $ => choice(
       $.inline_directive_or_branch_expression_nlve,
       $.inline_directive_paren_expression,
-      $.call_atom_expression_nlve,
+      $._call_atom_expression_nlve,
     ),
 
     // krnowak: fallthrough statement
@@ -1582,26 +1582,26 @@ module.exports = grammar({
       $.implicit_selector_expression,
       $.atom_expression_nlve,
       $.literal_value,
-      $.partial_directive_literal_value_nlve,
+      alias($.partial_directive_literal_value_nlve, $.partial_directive_literal_value),
     )),
 
     // TODO: move to unary expression helpers
     partial_directive_literal_value : $ => seq(
       alias($._partial_directive, $.directive),
-      $.paren_literal_value,
+      $._paren_literal_value,
     ),
 
     // TODO: move to unary expression helpers
     partial_directive_literal_value_nlve : $ => seq(
       alias($._partial_directive, $.directive),
-      $.paren_literal_value_nlve,
+      $._paren_literal_value_nlve,
     ),
 
     // TODO: move to unary expression helpers
-    paren_literal_value : $ => choice(
+    _paren_literal_value : $ => choice(
       seq(
         $._t_openparen,
-        $.paren_literal_value,
+        $._paren_literal_value,
         $._t_closeparen,
       ),
       $.literal_value,
@@ -1609,10 +1609,10 @@ module.exports = grammar({
     ),
 
     // TODO: move to unary expression helpers
-    paren_literal_value_nlve : $ => choice(
+    _paren_literal_value_nlve : $ => choice(
       seq(
         $._t_openparen,
-        $.paren_literal_value,
+        $._paren_literal_value,
         $._t_closeparen,
       ),
       $.literal_value,
@@ -1754,14 +1754,14 @@ module.exports = grammar({
       $.or_return_atom_expression,
       $.or_continue_atom_expression,
       $.or_break_atom_expression,
-      $.inline_directive,
-      $.must_tail_directive,
+      $.inline_directive_expression,
+      $.must_tail_directive_expression,
       $.literal_value_atom_expression,
     )),
 
     atom_expression_nlve : $ => choice(
       $.operand,
-      alias($.call_atom_expression_nlve, $.call_atom_expression),
+      $._call_atom_expression_nlve,
       alias($.selector_atom_expression_nlve, $.selector_atom_expression),
       alias($.type_assertion_atom_expression_nlve, $.type_assertion_atom_expression),
       alias($.type_inference_atom_expression_nlve, $.type_inference_atom_expression),
@@ -1772,8 +1772,8 @@ module.exports = grammar({
       alias($.or_return_atom_expression_nlve, $.or_return_atom_expression),
       alias($.or_continue_atom_expression_nlve, $.or_continue_atom_expression),
       alias($.or_break_atom_expression_nlve, $.or_break_atom_expression),
-      alias($.inline_directive_nlve, $.inline_directive),
-      alias($.must_tail_directive_nlve, $.must_tail_directive),
+      alias($.inline_directive_expression_nlve, $.inline_directive_expression),
+      alias($.must_tail_directive_expression_nlve, $.must_tail_directive_expression),
     ),
 
     // operands
@@ -2701,7 +2701,7 @@ module.exports = grammar({
       $.parentheses_expression,
       alias($._just_directive, $.directive),
       // atom expressions
-      alias($.call_atom_expression_nlve, $.call_atom_expression),
+      $._call_atom_expression_nlve,
       alias($.selector_atom_expression_nlve, $.selector_atom_expression),
       alias($.type_assertion_atom_expression_nlve, $.type_assertion_atom_expression),
       alias($.type_inference_atom_expression_nlve, $.type_inference_atom_expression),
@@ -2722,7 +2722,9 @@ module.exports = grammar({
       $._call_paren_part,
     ),
 
-    call_atom_expression_nlve : $ => seq(
+    _call_atom_expression_nlve : $ => alias($.__call_atom_expression_nlve, $.call_atom_expression),
+
+    __call_atom_expression_nlve : $ => seq(
       choice(
         $._common_atom_subexpressions_nlve,
         // operands
@@ -2778,16 +2780,16 @@ module.exports = grammar({
         // atom expressions
         $.literal_value_atom_expression,
       ),
-      $.type_assertion_part,
+      $._type_assertion_part,
     ),
 
     type_assertion_atom_expression_nlve : $ => seq(
       $._common_atom_subexpressions_nlve,
-      $.type_assertion_part,
+      $._type_assertion_part,
     ),
 
     // TODO: move to atom expression helpers
-    type_assertion_part : $ => seq(
+    _type_assertion_part : $ => seq(
       $._t_period,
       $._t_openparen,
       $._type_maybe_in_parentheses,
@@ -2842,16 +2844,16 @@ module.exports = grammar({
         // atom expressions
         $.literal_value_atom_expression,
       ),
-      $.matrix_index_part,
+      $._matrix_index_part,
     ),
 
     matrix_index_atom_expression_nlve : $ => seq(
       $._common_atom_subexpressions_nlve,
-      $.matrix_index_part,
+      $._matrix_index_part,
     ),
 
     // TODO: move to atom expression helpers
-    matrix_index_part : $ => seq(
+    _matrix_index_part : $ => seq(
       $._t_openbracket,
       // TODO: allow_range = false
       $.rhs_expression,

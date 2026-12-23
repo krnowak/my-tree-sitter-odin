@@ -1755,3 +1755,952 @@ for foo() = foo(); foo {}
     (for_cond
       (identifier))
     (block_statement)))
+
+====================
+Selector atom expressions
+====================
+
+package foo
+
+foo.bar = foo.bar
+if foo.bar = foo.bar; foo {}
+for foo.bar = foo.bar; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (selector_atom_expression
+        (identifier)
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (selector_atom_expression
+        (identifier)
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (selector_atom_expression
+            (identifier)
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (selector_atom_expression
+            (identifier)
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (selector_atom_expression
+            (identifier)
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (selector_atom_expression
+            (identifier)
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Type assertion atom expressions
+====================
+
+package foo
+
+foo.(u8) = foo.(u8)
+if foo.(u8) = foo.(u8); foo {}
+for foo.(u8) = foo.(u8); foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (type_assertion_atom_expression
+        (identifier)
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (type_assertion_atom_expression
+        (identifier)
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (type_assertion_atom_expression
+            (identifier)
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (type_assertion_atom_expression
+            (identifier)
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (type_assertion_atom_expression
+            (identifier)
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (type_assertion_atom_expression
+            (identifier)
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Type inference atom expressions
+====================
+
+package foo
+
+foo.? = foo.?
+if foo.? = foo.?; foo {}
+for foo.? = foo.?; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (type_inference_atom_expression
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (type_inference_atom_expression
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (type_inference_atom_expression
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (type_inference_atom_expression
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (type_inference_atom_expression
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (type_inference_atom_expression
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Slice index atom expressions
+====================
+
+package foo
+
+foo[0] = foo[0]
+if foo[0] = foo[0]; foo {}
+for foo[0] = foo[0]; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (slice_index_atom_expression
+        (identifier)
+        (integer)))
+    (op)
+    (rhs_expressions
+      (slice_index_atom_expression
+        (identifier)
+        (integer))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (slice_index_atom_expression
+            (identifier)
+            (integer)))
+        (op)
+        (rhs_expressions
+          (slice_index_atom_expression
+            (identifier)
+            (integer)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (slice_index_atom_expression
+            (identifier)
+            (integer)))
+        (op)
+        (rhs_expressions
+          (slice_index_atom_expression
+            (identifier)
+            (integer)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Matrix index atom expressions
+====================
+
+package foo
+
+foo[0, 1] = foo[0, 1]
+if foo[0, 1] = foo[0, 1]; foo {}
+for foo[0, 1] = foo[0, 1]; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (matrix_index_atom_expression
+        (identifier)
+        (integer)
+        (integer)))
+    (op)
+    (rhs_expressions
+      (matrix_index_atom_expression
+        (identifier)
+        (integer)
+        (integer))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (matrix_index_atom_expression
+            (identifier)
+            (integer)
+            (integer)))
+        (op)
+        (rhs_expressions
+          (matrix_index_atom_expression
+            (identifier)
+            (integer)
+            (integer)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (matrix_index_atom_expression
+            (identifier)
+            (integer)
+            (integer)))
+        (op)
+        (rhs_expressions
+          (matrix_index_atom_expression
+            (identifier)
+            (integer)
+            (integer)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Slice atom expressions
+====================
+
+package foo
+
+foo[:], foo[0:1] = foo[0:], foo[:1]
+if foo[:], foo[0:1] = foo[0:], foo[:1]; foo {}
+for foo[:], foo[0:1] = foo[0:], foo[:1]; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (slice_atom_expression
+        (identifier))
+      (slice_atom_expression
+        (identifier)
+        (low_bound
+          (integer))
+        (high_bound
+          (integer))))
+    (op)
+    (rhs_expressions
+      (slice_atom_expression
+        (identifier)
+        (low_bound
+          (integer)))
+      (slice_atom_expression
+        (identifier)
+        (high_bound
+          (integer)))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (slice_atom_expression
+            (identifier))
+          (slice_atom_expression
+            (identifier)
+            (low_bound
+              (integer))
+            (high_bound
+              (integer))))
+        (op)
+        (rhs_expressions
+          (slice_atom_expression
+            (identifier)
+            (low_bound
+              (integer)))
+          (slice_atom_expression
+            (identifier)
+            (high_bound
+              (integer))))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (slice_atom_expression
+            (identifier))
+          (slice_atom_expression
+            (identifier)
+            (low_bound
+              (integer))
+            (high_bound
+              (integer))))
+        (op)
+        (rhs_expressions
+          (slice_atom_expression
+            (identifier)
+            (low_bound
+              (integer)))
+          (slice_atom_expression
+            (identifier)
+            (high_bound
+              (integer))))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Dereference atom expressions
+====================
+
+package foo
+
+foo^ = foo^
+if foo^ = foo^; foo {}
+for foo^ = foo^; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (dereference_atom_expression
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (dereference_atom_expression
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (dereference_atom_expression
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (dereference_atom_expression
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (dereference_atom_expression
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (dereference_atom_expression
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+"or_return" atom expressions
+====================
+
+package foo
+
+foo or_return = foo or_return
+if foo or_return = foo or_return; foo {}
+for foo or_return = foo or_return; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (or_return_atom_expression
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (or_return_atom_expression
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (or_return_atom_expression
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (or_return_atom_expression
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (or_return_atom_expression
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (or_return_atom_expression
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+"or_continue" atom expressions
+====================
+
+package foo
+
+foo or_continue = foo or_continue
+if foo or_continue = foo or_continue; foo {}
+for foo or_continue = foo or_continue; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (or_continue_atom_expression
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (or_continue_atom_expression
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (or_continue_atom_expression
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (or_continue_atom_expression
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (or_continue_atom_expression
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (or_continue_atom_expression
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+"or_break" atom expressions
+====================
+
+package foo
+
+foo or_break = foo or_break
+if foo or_break = foo or_break; foo {}
+for foo or_break = foo or_break; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (or_break_atom_expression
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (or_break_atom_expression
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (or_break_atom_expression
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (or_break_atom_expression
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (or_break_atom_expression
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (or_break_atom_expression
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Inline directive expressions
+====================
+
+package foo
+
+#force_inline foo() = #force_no_inline foo()
+if #force_inline foo() = #force_no_inline foo(); foo {}
+for #force_inline foo() = #force_no_inline foo(); foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (inline_directive_expression
+        (directive
+          (d_force_inline))
+        (call_atom_expression
+          (identifier))))
+    (op)
+    (rhs_expressions
+      (inline_directive_expression
+        (directive
+          (d_force_no_inline))
+        (call_atom_expression
+          (identifier)))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (inline_directive_expression
+            (directive
+              (d_force_inline))
+            (call_atom_expression
+              (identifier))))
+        (op)
+        (rhs_expressions
+          (inline_directive_expression
+            (directive
+              (d_force_no_inline))
+            (call_atom_expression
+              (identifier))))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (inline_directive_expression
+            (directive
+              (d_force_inline))
+            (call_atom_expression
+              (identifier))))
+        (op)
+        (rhs_expressions
+          (inline_directive_expression
+            (directive
+              (d_force_no_inline))
+            (call_atom_expression
+              (identifier))))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Must-tail directive expressions
+====================
+
+package foo
+
+#must_tail foo() = #must_tail foo()
+if #must_tail foo() = #must_tail foo(); foo {}
+for #must_tail foo() = #must_tail foo(); foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (must_tail_directive_expression
+        (directive
+          (d_must_tail))
+        (call_atom_expression
+          (identifier))))
+    (op)
+    (rhs_expressions
+      (must_tail_directive_expression
+        (directive
+          (d_must_tail))
+        (call_atom_expression
+          (identifier)))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (must_tail_directive_expression
+            (directive
+              (d_must_tail))
+            (call_atom_expression
+              (identifier))))
+        (op)
+        (rhs_expressions
+          (must_tail_directive_expression
+            (directive
+              (d_must_tail))
+            (call_atom_expression
+              (identifier))))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (must_tail_directive_expression
+            (directive
+              (d_must_tail))
+            (call_atom_expression
+              (identifier))))
+        (op)
+        (rhs_expressions
+          (must_tail_directive_expression
+            (directive
+              (d_must_tail))
+            (call_atom_expression
+              (identifier))))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Literal value atom expressions
+====================
+
+package foo
+
+foo{} = foo{}
+// literal values are not allowed in control blocks
+/*
+if #must_tail foo() = #must_tail foo(); foo {}
+for #must_tail foo() = #must_tail foo(); foo {}
+*/
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (literal_value_atom_expression
+        (identifier)
+        (literal_value)))
+    (op)
+    (rhs_expressions
+      (literal_value_atom_expression
+        (identifier)
+        (literal_value))))
+  (comment)
+  (comment))
+
+====================
+Literal value on right-hand side
+====================
+
+package foo
+
+a = {}
+if a = {}; foo {}
+for a = {}; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (identifier))
+    (op)
+    (rhs_expressions
+      (literal_value)))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (literal_value))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (literal_value))))
+    (for_cond
+      (identifier))
+    (block_statement)))
+
+====================
+Partial literal value on right-hand side
+====================
+
+package foo
+
+a = #partial {}
+a = #partial foo{}
+a = #partial ({})
+a = #partial (foo{})
+
+/*
+named literal values not allowed in control blocks unless they are
+inside parentheses
+*/
+if a = #partial {}; foo {}
+if a = #partial ({}); foo {}
+if a = #partial (foo{}); foo {}
+for a = #partial {}; foo {}
+for a = #partial ({}); foo {}
+for a = #partial (foo{}); foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (identifier))
+    (op)
+    (rhs_expressions
+      (partial_directive_literal_value
+        (directive
+          (d_partial))
+        (literal_value))))
+  (assign_statement
+    (lhs_expressions
+      (identifier))
+    (op)
+    (rhs_expressions
+      (partial_directive_literal_value
+        (directive
+          (d_partial))
+        (literal_value_atom_expression
+          (identifier)
+          (literal_value)))))
+  (assign_statement
+    (lhs_expressions
+      (identifier))
+    (op)
+    (rhs_expressions
+      (partial_directive_literal_value
+        (directive
+          (d_partial))
+        (literal_value))))
+  (assign_statement
+    (lhs_expressions
+      (identifier))
+    (op)
+    (rhs_expressions
+      (partial_directive_literal_value
+        (directive
+          (d_partial))
+        (literal_value_atom_expression
+          (identifier)
+          (literal_value)))))
+  (comment)
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (partial_directive_literal_value
+            (directive
+              (d_partial))
+            (literal_value)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (partial_directive_literal_value
+            (directive
+              (d_partial))
+            (literal_value)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (partial_directive_literal_value
+            (directive
+              (d_partial))
+            (literal_value_atom_expression
+              (identifier)
+              (literal_value))))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (partial_directive_literal_value
+            (directive
+              (d_partial))
+            (literal_value)))))
+    (for_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (partial_directive_literal_value
+            (directive
+              (d_partial))
+            (literal_value)))))
+    (for_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (identifier))
+        (op)
+        (rhs_expressions
+          (partial_directive_literal_value
+            (directive
+              (d_partial))
+            (literal_value_atom_expression
+              (identifier)
+              (literal_value))))))
+    (for_cond
+      (identifier))
+    (block_statement)))
