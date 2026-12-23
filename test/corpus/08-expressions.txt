@@ -2333,7 +2333,7 @@ for foo or_break = foo or_break; foo {}
     (block_statement)))
 
 ====================
-Inline directive expressions
+Inline atom expressions
 ====================
 
 package foo
@@ -2350,14 +2350,14 @@ for #force_inline foo() = #force_no_inline foo(); foo {}
       (identifier)))
   (assign_statement
     (lhs_expressions
-      (inline_directive_expression
+      (inline_atom_expression
         (directive
           (d_force_inline))
         (call_atom_expression
           (identifier))))
     (op)
     (rhs_expressions
-      (inline_directive_expression
+      (inline_atom_expression
         (directive
           (d_force_no_inline))
         (call_atom_expression
@@ -2366,14 +2366,14 @@ for #force_inline foo() = #force_no_inline foo(); foo {}
     (if_init
       (assign_statement
         (lhs_expressions
-          (inline_directive_expression
+          (inline_atom_expression
             (directive
               (d_force_inline))
             (call_atom_expression
               (identifier))))
         (op)
         (rhs_expressions
-          (inline_directive_expression
+          (inline_atom_expression
             (directive
               (d_force_no_inline))
             (call_atom_expression
@@ -2385,14 +2385,14 @@ for #force_inline foo() = #force_no_inline foo(); foo {}
     (for_init
       (assign_statement
         (lhs_expressions
-          (inline_directive_expression
+          (inline_atom_expression
             (directive
               (d_force_inline))
             (call_atom_expression
               (identifier))))
         (op)
         (rhs_expressions
-          (inline_directive_expression
+          (inline_atom_expression
             (directive
               (d_force_no_inline))
             (call_atom_expression
@@ -2402,7 +2402,7 @@ for #force_inline foo() = #force_no_inline foo(); foo {}
     (block_statement)))
 
 ====================
-Must-tail directive expressions
+Must-tail atom expressions
 ====================
 
 package foo
@@ -2419,14 +2419,14 @@ for #must_tail foo() = #must_tail foo(); foo {}
       (identifier)))
   (assign_statement
     (lhs_expressions
-      (must_tail_directive_expression
+      (must_tail_atom_expression
         (directive
           (d_must_tail))
         (call_atom_expression
           (identifier))))
     (op)
     (rhs_expressions
-      (must_tail_directive_expression
+      (must_tail_atom_expression
         (directive
           (d_must_tail))
         (call_atom_expression
@@ -2435,14 +2435,14 @@ for #must_tail foo() = #must_tail foo(); foo {}
     (if_init
       (assign_statement
         (lhs_expressions
-          (must_tail_directive_expression
+          (must_tail_atom_expression
             (directive
               (d_must_tail))
             (call_atom_expression
               (identifier))))
         (op)
         (rhs_expressions
-          (must_tail_directive_expression
+          (must_tail_atom_expression
             (directive
               (d_must_tail))
             (call_atom_expression
@@ -2454,14 +2454,14 @@ for #must_tail foo() = #must_tail foo(); foo {}
     (for_init
       (assign_statement
         (lhs_expressions
-          (must_tail_directive_expression
+          (must_tail_atom_expression
             (directive
               (d_must_tail))
             (call_atom_expression
               (identifier))))
         (op)
         (rhs_expressions
-          (must_tail_directive_expression
+          (must_tail_atom_expression
             (directive
               (d_must_tail))
             (call_atom_expression

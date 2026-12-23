@@ -7,9 +7,5 @@
   - procedure literals vs procedure types followed by block statements
   - x := 1 \
     if c else 2
-  - missing some directive statements
-    - #unroll for
-    - call directive (#location, #assert, #panic, etc)
-    - inline and must tail directives
   - expression chains (call atom expression is a followup of a set of other atom expressions)
   - cover more cases of inline and must_tail expressions

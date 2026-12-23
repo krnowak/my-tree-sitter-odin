@@ -384,24 +384,24 @@ module.exports = grammar({
     [$.operand, $._identifier_list],
     //    Unresolved conflict for symbol sequence:
     //
-    //      package  inline_directive_expression  •  _implicit_semicolon  …
+    //      package  _inline_directive_expression  •  _implicit_semicolon  …
     //
     //    Possible interpretations:
     //
-    //      1:  package  (atom_expression  inline_directive_expression)  •  _implicit_semicolon  …
-    //      2:  package  (inline_directive_statement  inline_directive_expression  •  _statement_separator)
+    //      1:  package  (atom_expression  _inline_directive_expression)  •  _implicit_semicolon  …
+    //      2:  package  (inline_directive_statement  _inline_directive_expression  •  _statement_separator)
     //
     // TODO(krnowak): not sure about this one, whether this should be
     // a conflict or some precedence stuff
     [$._inline_directive_statement, $.atom_expression],
     //    Unresolved conflict for symbol sequence:
     //
-    //      package  must_tail_directive_expression  •  _implicit_semicolon  …
+    //      package  _must_tail_directive_expression  •  _implicit_semicolon  …
     //
     //    Possible interpretations:
     //
-    //      1:  package  (atom_expression  must_tail_directive_expression)  •  _implicit_semicolon  …
-    //      2:  package  (must_tail_directive_statement  must_tail_directive_expression  •  _statement_separator)
+    //      1:  package  (atom_expression  _must_tail_directive_expression)  •  _implicit_semicolon  …
+    //      2:  package  (must_tail_directive_statement  _must_tail_directive_expression  •  _statement_separator)
     //
     // TODO(krnowak): not sure about this one, whether this should be
     // a conflict or some precedence stuff
@@ -533,7 +533,7 @@ module.exports = grammar({
     //      2:  package  _t_hash  _d_force_inline  _t_openparen  (atom_expression  call_atom_expression)  •  _t_closeparen  …
     //
     // krnowak: Yeah, all intepretations in the first conflict start
-    // with inline_directive_expression (consumes _t_hash and _d_force_inline)
+    // with _inline_directive_expression (consumes _t_hash and _d_force_inline)
     // followed by _inline_directive_subexpression, and then they
     // diverge. Intepretation one goes like:
     //
@@ -555,7 +555,7 @@ module.exports = grammar({
     // TODO(krnowak): Possibly treat or_branch expressions (or_return,
     // or_break and or_continue) in a separate way instead of atom
     // expressions. Maybe a part of unary expressions? Then the
-    // inline_directive_expression could be something like:
+    // _inline_directive_expression could be something like:
     //
     // seq(
     //   hash,
@@ -823,22 +823,9 @@ module.exports = grammar({
 
     _unroll_directive_args : $ => seq(
       $._t_openparen,
-      $._unroll_parameter_list,
+      $._value_element_list,
       $._t_closeparen,
     ),
-
-    _unroll_parameter_list : $ => repeatComma1Trailing($, $.unroll_parameter),
-
-    unroll_parameter : $ => choice(
-      seq(
-        alias($._unroll_parameter_name, $.name),
-        $._t_eq,
-        alias($._value, $.value),
-      ),
-      alias($._value, $.value),
-    ),
-
-    _unroll_parameter_name : $ => $.identifier,
 
     _partial_switch_directive_statement : $ => seq(
       alias($._partial_directive, $.directive),
@@ -872,11 +859,11 @@ module.exports = grammar({
     )),
 
     _inline_directive_statement : $ => seq(
-      $.inline_directive_expression,
+      $._inline_directive_expression,
       $._statement_separator,
     ),
 
-    inline_directive_expression : $ => seq(
+    _inline_directive_expression : $ => seq(
       alias($._inline_directive, $.directive),
       $._inline_directive_subexpression,
     ),
@@ -920,11 +907,11 @@ module.exports = grammar({
     )),
 
     _must_tail_directive_statement : $ => seq(
-      $.must_tail_directive_expression,
+      $._must_tail_directive_expression,
       $._statement_separator,
     ),
 
-    must_tail_directive_expression : $ => seq(
+    _must_tail_directive_expression : $ => seq(
       alias($._must_tail_directive, $.directive),
       $._must_tail_directive_subexpression,
     ),
@@ -940,7 +927,7 @@ module.exports = grammar({
       $.call_atom_expression,
     ),
 
-    inline_directive_expression_nlve : $ => seq(
+    _inline_directive_expression_nlve : $ => seq(
       alias($._inline_directive, $.directive),
       $._inline_directive_subexpression_nlve,
     ),
@@ -964,7 +951,7 @@ module.exports = grammar({
       ),
     )/*)*/,
 
-    must_tail_directive_expression_nlve : $ => seq(
+    _must_tail_directive_expression_nlve : $ => seq(
       alias($._must_tail_directive, $.directive),
       $._must_tail_directive_subexpression_nlve,
     ),
@@ -1754,8 +1741,8 @@ module.exports = grammar({
       $.or_return_atom_expression,
       $.or_continue_atom_expression,
       $.or_break_atom_expression,
-      $.inline_directive_expression,
-      $.must_tail_directive_expression,
+      alias($._inline_directive_expression, $.inline_atom_expression),
+      alias($._must_tail_directive_expression, $.must_tail_atom_expression),
       $.literal_value_atom_expression,
     )),
 
@@ -1772,8 +1759,8 @@ module.exports = grammar({
       alias($.or_return_atom_expression_nlve, $.or_return_atom_expression),
       alias($.or_continue_atom_expression_nlve, $.or_continue_atom_expression),
       alias($.or_break_atom_expression_nlve, $.or_break_atom_expression),
-      alias($.inline_directive_expression_nlve, $.inline_directive_expression),
-      alias($.must_tail_directive_expression_nlve, $.must_tail_directive_expression),
+      alias($._inline_directive_expression_nlve, $.inline_atom_expression),
+      alias($._must_tail_directive_expression_nlve, $.must_tail_atom_expression),
     ),
 
     // operands
@@ -1866,17 +1853,17 @@ module.exports = grammar({
     ),
 
     _call_directive_name : $ => prec('call_directive', choice(
+      $.d_assert,
       $.d_caller_expression,
       $.d_config,
       $.d_defined,
       $.d_exists,
       $.d_hash,
-      $.d_location,
       $.d_load,
       $.d_load_directory,
       $.d_load_hash,
+      $.d_location,
       $.d_panic,
-      $.d_assert,
     )),
 
     procedure_literal : $ => prec('procedure_literal', seq(

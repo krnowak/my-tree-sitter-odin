@@ -308,6 +308,9 @@ for some_bool = true; some_bool; {}
 for some_bool = true; some_bool; some_bool = false {}
 for ; some_bool; some_bool = false {}
 #reverse for {}
+#unroll for {}
+#unroll(2) for {}
+#unroll(2, tail=.None) for {}
 
 ---
 
@@ -387,6 +390,29 @@ for ; some_bool; some_bool = false {}
   (directive_statement
     (directive
       (d_reverse))
+    (for_statement
+      (block_statement)))
+  (directive_statement
+    (directive
+      (d_unroll))
+    (for_statement
+      (block_statement)))
+  (directive_statement
+    (directive
+      (d_unroll)
+      (args
+        (integer)))
+    (for_statement
+      (block_statement)))
+  (directive_statement
+    (directive
+      (d_unroll)
+      (args
+        (integer)
+        (key_value
+          (identifier)
+          (implicit_selector_expression
+            (identifier)))))
     (for_statement
       (block_statement))))
 
@@ -800,6 +826,20 @@ package foo
 #bounds_check a = 4
 #bounds_check b := 3
 #bounds_check label: for {}
+#assert()
+#caller_expression()
+#config()
+#defined()
+#exists()
+#hash()
+#load()
+#load_directory()
+#load_hash()
+#location()
+#panic()
+#force_inline foo()
+#force_no_inline foo()
+#must_tail foo()
 
 ---
 
@@ -874,7 +914,66 @@ package foo
       (label
         (identifier))
       (for_statement
-        (block_statement)))))
+        (block_statement))))
+  (directive_statement
+    (directive
+      (d_assert)
+      (args)))
+  (directive_statement
+    (directive
+      (d_caller_expression)
+      (args)))
+  (directive_statement
+    (directive
+      (d_config)
+      (args)))
+  (directive_statement
+    (directive
+      (d_defined)
+      (args)))
+  (directive_statement
+    (directive
+      (d_exists)
+      (args)))
+  (directive_statement
+    (directive
+      (d_hash)
+      (args)))
+  (directive_statement
+    (directive
+      (d_load)
+      (args)))
+  (directive_statement
+    (directive
+      (d_load_directory)
+      (args)))
+  (directive_statement
+    (directive
+      (d_load_hash)
+      (args)))
+  (directive_statement
+    (directive
+      (d_location)
+      (args)))
+  (directive_statement
+    (directive
+      (d_panic)
+      (args)))
+  (directive_statement
+    (directive
+      (d_force_inline))
+    (call_atom_expression
+      (identifier)))
+  (directive_statement
+    (directive
+      (d_force_no_inline))
+    (call_atom_expression
+      (identifier)))
+  (directive_statement
+    (directive
+      (d_must_tail))
+    (call_atom_expression
+      (identifier))))
 
 ====================
 Do and empty statements
