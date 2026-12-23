@@ -7,8 +7,3 @@
   - procedure literals vs procedure types followed by block statements
   - x := 1 \
     if c else 2
-
-- for range needs to be nicer - for &v, i in s {} returns a unary
-  expression and two identifiers directly under for_range
-
-  - the unary expression and the first identifier should be separated from the second identifier

@@ -1307,7 +1307,7 @@ module.exports = grammar({
     // krnowak: statement helpers
 
     in_statement_nfs_cc_nie : $ => seq(
-      $._lhs_expression_cc_nie_list,
+      alias($._lhs_expression_cc_nie_list, $.elements),
       $._kw_in,
       // TODO: allow_range = true
       $.rhs_expression_cc_nie,
