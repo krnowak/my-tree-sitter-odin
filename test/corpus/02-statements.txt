@@ -875,15 +875,16 @@ package foo
         (block_statement)))))
 
 ====================
-Do statements
+Do and empty statements
 ====================
 
 package foo
 
 /*
 
-not really a legal odin, because do expects a non-empty statement, but
-we only test the do statement, not the statement it contains
+Not really a legal odin code, because "do" expects a non-empty
+statement, but we make no such distinction. It is also an opportunity
+to test empty statements.
 
 */
 

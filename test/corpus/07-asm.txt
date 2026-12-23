@@ -208,6 +208,8 @@ a :: asm(){
   #byte foo
   #nop 4
   #skip 3
+  // empty instruction, does not show up in ast
+  ;
 }
 
 ---
@@ -246,7 +248,8 @@ a :: asm(){
           (instruction
             (directive
               (d_skip))
-            (integer)))))))
+            (integer))
+          (comment))))))
 
 ====================
 Operands

@@ -2574,6 +2574,7 @@ module.exports = grammar({
     _asm_line : $ => choice(
       alias($._asm_instruction, $.instruction),
       alias($._asm_label_declaration, $.label_declaration),
+      $._t_semicolon, // empty instruction, basically
     ),
 
     _asm_instruction : $ => seq(
