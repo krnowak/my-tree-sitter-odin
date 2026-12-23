@@ -8,4 +8,19 @@
   - x := 1 \
     if c else 2
   - expression chains (call atom expression is a followup of a set of other atom expressions)
-  - cover more cases of inline and must_tail expressions
+
+- types
+
+  - either drop the obvious type stuff in favor of operands or
+
+  - use right associativity for instantiated type, instantiated package type and package type instead of precedences
+
+    - my understanding is that right associativity causes the parser to pick the longest match, so instantiated package type would be preferred over package type followed by call atom expression and stuff like that
+
+- named literal values:
+
+  - is odin not allowing bit fields an omission or on purpose?
+
+  - filter through directive with type, probably not every type there is treated as a literal one
+
+  - parentheses expression is too wide for a literal type
