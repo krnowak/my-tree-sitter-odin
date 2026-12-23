@@ -12,15 +12,3 @@
   expression and two identifiers directly under for_range
 
   - the unary expression and the first identifier should be separated from the second identifier
-
-- establish some conventions around directives that are followed up by either a parenthesised list of args or by some arg:
-
-  - #foo -> (directive (d_foo))
-
-  - #foo(bar) -> (directive (d_foo) (args (bar)))
-
-  - #foo op -> (some_top_node (directive (d_foo)) (op))
-
-    - asm directive instructions need fixing (align, byte, nop, skip)
-
-    - asm directive bindings too (clobber, preserve)

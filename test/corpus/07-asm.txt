@@ -174,21 +174,24 @@ a :: asm()[
         (signature
           (parameters))
         (bindings
-          (directive
-            (d_align_stack))
-          (directive
-            (d_pure))
-          (directive
-            (d_volatile))
-          (directive
-            (d_clobber)
-            (args
-              (identifier)))
-          (directive
-            (d_preserve)
-            (args
-              (register
-                (identifier)))))
+          (clobber
+            (directive
+              (d_align_stack)))
+          (clobber
+            (directive
+              (d_pure)))
+          (clobber
+            (directive
+              (d_volatile)))
+          (clobber
+            (directive
+              (d_clobber))
+            (identifier))
+          (clobber
+            (directive
+              (d_preserve))
+            (register
+              (identifier))))
         (instructions)))))
 
 ====================
@@ -228,22 +231,22 @@ a :: asm(){
             (identifier))
           (label_declaration
             (identifier))
-          (directive
-            (d_align)
-            (args
-              (identifier)))
-          (directive
-            (d_byte)
-            (args
-              (identifier)))
-          (directive
-            (d_nop)
-            (args
-              (integer)))
-          (directive
-            (d_skip)
-            (args
-              (integer))))))))
+          (instruction
+            (directive
+              (d_align))
+            (identifier))
+          (instruction
+            (directive
+              (d_byte))
+            (identifier))
+          (instruction
+            (directive
+              (d_nop))
+            (integer))
+          (instruction
+            (directive
+              (d_skip))
+            (integer)))))))
 
 ====================
 Operands
@@ -320,85 +323,84 @@ a :: asm() [
         (signature
           (parameters))
         (bindings
-          (directive
-            (d_clobber)
-            (args
-              (label
-                (identifier))))
-          (directive
-            (d_clobber)
-            (args
+          (clobber
+            (directive
+              (d_clobber))
+            (label
               (identifier)))
-          (directive
-            (d_clobber)
-            (args
-              (selector
-                (identifier)
+          (clobber
+            (directive
+              (d_clobber))
+            (identifier))
+          (clobber
+            (directive
+              (d_clobber))
+            (selector
+              (identifier)
+              (identifier)))
+          (clobber
+            (directive
+              (d_clobber))
+            (register
+              (identifier)))
+          (clobber
+            (directive
+              (d_clobber))
+            (register
+              (identifier)
+              (flag
                 (identifier))))
-          (directive
-            (d_clobber)
-            (args
-              (register
-                (identifier))))
-          (directive
-            (d_clobber)
-            (args
-              (register
-                (identifier)
-                (flag
-                  (identifier)))))
-          (directive
-            (d_clobber)
-            (args
-              (index
-                (identifier)
-                (integer))))
-          (directive
-            (d_clobber)
-            (args
-              (index
-                (register
-                  (identifier))
-                (integer))))
-          (directive
-            (d_clobber)
-            (args
+          (clobber
+            (directive
+              (d_clobber))
+            (index
+              (identifier)
               (integer)))
-          (directive
-            (d_clobber)
-            (args
-              (float)))
-          (directive
-            (d_clobber)
-            (args
-              (rune
-                (open)
-                (string_content)
-                (close))))
-          (directive
-            (d_clobber)
-            (args
-              (unary_expression
-                (op)
-                (identifier))))
-          (directive
-            (d_clobber)
-            (args
-              (unary_expression
-                (op)
-                (identifier))))
-          (directive
-            (d_clobber)
-            (args
-              (unary_expression
-                (op)
-                (identifier))))
-          (directive
-            (d_clobber)
-            (args
-              (parentheses_expression
-                (identifier))))
-)
+          (clobber
+            (directive
+              (d_clobber))
+            (index
+              (register
+                (identifier))
+              (integer)))
+          (clobber
+            (directive
+              (d_clobber))
+            (integer))
+          (clobber
+            (directive
+              (d_clobber))
+            (float))
+          (clobber
+            (directive
+              (d_clobber))
+            (rune
+              (open)
+              (string_content)
+              (close)))
+          (clobber
+            (directive
+              (d_clobber))
+            (unary_expression
+              (op)
+              (identifier)))
+          (clobber
+            (directive
+              (d_clobber))
+            (unary_expression
+              (op)
+              (identifier)))
+          (clobber
+            (directive
+              (d_clobber))
+            (unary_expression
+              (op)
+              (identifier)))
+          (clobber
+            (directive
+              (d_clobber))
+            (parentheses_expression
+              (identifier))))
         (instructions
           (instruction
             (identifier)

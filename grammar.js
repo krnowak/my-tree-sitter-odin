@@ -115,6 +115,21 @@
 // Currently StmtAllowFlag_In is set for "range for" statements and
 // for "type switch" statements.
 
+// Conventions for directives:
+//
+// - Plain, standalone directive, not followed up by any operands or
+//   args:
+//
+//        #foo -> (directive (d_foo))
+//
+// - "Directive calls":
+//
+//        #foo(bar) -> (directive (d_foo) (args (bar)))
+//
+//  - Directive followed up by operands:
+//
+//        #foo op -> (some_top_node (directive (d_foo)) (op))
+
 const ALL_OPERATORS = 0;
 const NO_IN_OPERATORS = 1;
 
@@ -2376,7 +2391,7 @@ module.exports = grammar({
 
     _spec_or_clobber : $ => choice(
       alias($._asm_spec, $.spec),
-      alias($._asm_clobber, $.directive),
+      alias($._asm_clobber, $.clobber),
     ),
 
     _asm_spec : $ => seq(
@@ -2408,7 +2423,7 @@ module.exports = grammar({
     ),
 
     _asm_clobber : $ => choice(
-      $._simple_clobber,
+      alias($._simple_clobber, $.directive),
       $._clobber_with_operand,
     ),
 
@@ -2423,12 +2438,14 @@ module.exports = grammar({
       $.d_volatile,
     ),
 
-    // TODO: not sure whether the operand should be grouped together
-    // with the directive or should be next to it
     _clobber_with_operand : $ => seq(
+      alias($._clobber_with_operand_directive, $.directive),
+      $._asm_operand,
+    ),
+
+    _clobber_with_operand_directive : $ => seq(
       $._t_hash,
       $._clobber_with_operand_name,
-      alias($._asm_operand, $.args),
     ),
 
     _clobber_with_operand_name : $ => choice(
@@ -2557,13 +2574,13 @@ module.exports = grammar({
     _asm_line : $ => choice(
       alias($._asm_instruction, $.instruction),
       alias($._asm_label_declaration, $.label_declaration),
-      $._asm_directive_instruction,
     ),
 
     _asm_instruction : $ => seq(
       choice(
         $.identifier,
         alias($._keyword_as_identifier, $.identifier),
+        alias($._asm_directive, $.directive),
       ),
       repeatCommaTrailing($, $._asm_operand_mo),
       $._statement_separator,
@@ -2575,18 +2592,10 @@ module.exports = grammar({
       $._t_colon,
     ),
 
-    _asm_directive_instruction : $ => seq(
-      alias($._asm_directive, $.directive),
-      $._statement_separator,
-    ),
-
     _asm_directive : $ => seq(
       $._t_hash,
       $._asm_directive_name,
-      optional(alias($._asm_directive_args, $.args)),
     ),
-
-    _asm_directive_args : $ => repeatComma1Trailing($, $._asm_operand_mo),
 
     _asm_directive_name : $ => choice(
       $.d_align,
