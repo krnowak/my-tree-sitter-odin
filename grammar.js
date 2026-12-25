@@ -2904,10 +2904,10 @@ module.exports = grammar({
     //
 
     // parse_type_or_ident, a subset of atom expression
-    type : $ => choice(
+    type : $ => prec.right(choice(
       prec('obvious_type', $._obvious_type),
-      prec('ternary_type', $.ternary_type),
-    ),
+      prec('ternary_type', alias($._ternary_type, $.ternary_type)),
+    )),
 
     _obvious_type : $ => prec('obvious_type', choice(
       $.identifier,
@@ -2950,14 +2950,25 @@ module.exports = grammar({
       $._t_closeparen,
     )),
 
-    ternary_type : $ => prec('ternary_type', seq(
+    _ternary_type : $ => prec('ternary_type', choice(
+      $._paren_ternary_type,
+      $.__ternary_type,
+    )),
+
+    _paren_ternary_type : $ => seq(
+      $._t_openparen,
+      $._ternary_type,
+      $._t_closeparen,
+    ),
+
+    __ternary_type : $ => seq(
       $._obvious_type,
       $._kw_when,
       // expr_level > 0
       $.rhs_expression,
       $._kw_else,
       $.type,
-    )),
+    ),
 
     // parse_type
     _type_maybe_in_parentheses : $ => choice(

@@ -409,9 +409,9 @@ Ternary types
 
 package foo
 
-un : uint when (a == b) else
+un : (uint when (a == b) else
      u32  when a == 4 else
-     u64 : ---
+     u64) : ---
 
 ---
 
