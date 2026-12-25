@@ -516,13 +516,28 @@ module.exports = grammar({
     [$.rhs_unary_expression, $._paren_literal_value],
     //    Unresolved conflict for symbol sequence:
     //
-    //      package  _kw_proc  _t_openparen  field_prefixes_repeat1  •  _t_hash  …
+    //      package  _t_openparen  call_atom_expression  •  _t_closeparen  …
     //
     //    Possible interpretations:
     //
-    //      1:  package  _kw_proc  _t_openparen  (field_prefixes  field_prefixes_repeat1)  •  _t_hash  …
-    //      2:  package  _kw_proc  _t_openparen  (field_prefixes_repeat1  field_prefixes_repeat1  •  field_prefixes_repeat1)
-    [$.field_prefixes],
+    //      1:  package  _t_openparen  (_literal_type  call_atom_expression)  •  _t_closeparen  …
+    //      2:  package  _t_openparen  (atom_expression  call_atom_expression)  •  _t_closeparen  …  (precedence: 'atom_expression')
+    //
+    [$.atom_expression, $._plain_literal_type],
+    //    Unresolved conflict for symbol sequence:
+    //
+    //      package  _t_hash  d_column_major  •  identifier  …
+    //
+    //    Possible interpretations:
+    //
+    //      1:  package  _t_hash  (_literal_type_directive_name  d_column_major)  •  identifier  …
+    //      2:  package  _t_hash  (_type_directive_name  d_column_major)  •  identifier  …
+    //
+    [$._literal_type_directive_name, $._type_directive_name],
+    // TODO
+    [$.operand, $._plain_literal_type],
+    // TODO
+    [$._literal_type, $.directive_with_literal_type],
   ],
 
   precedences : $ => [
@@ -1895,7 +1910,7 @@ module.exports = grammar({
       ),
     ),
 
-    field_prefixes : $ => repeat1($._field_prefix),
+    field_prefixes : $ => prec.right(repeat1($._field_prefix)),
 
     // TODO: move to operator helpers
     variadic_type : $ => seq(
@@ -2809,28 +2824,53 @@ module.exports = grammar({
     ),
 
     literal_value_atom_expression : $ => seq(
-      // TODO: this probably should just be
-      // $._type_maybe_in_parentheses, but probably without the procedure type and poly_type
-      //
       // not using atom_expression here, Odin parser limits it to literal types
-      choice(
-        // operands
-        $.identifier,
-        $.parentheses_expression,
-        $.directive_with_type,
-        $._slicelike_type,
-        $.map_type,
-        $.matrix_type,
-        $.bit_field_type,
-        $.struct_type,
-        $.union_type,
-        $.enum_type,
-        $.bit_set_type,
-        // atom expressions
-        $.selector_atom_expression, // type like "package.Some_Type"
-        $.call_atom_expression, // type like "Some_Poly_Type(int)"
-      ),
+      $._literal_type,
       $.literal_value,
+    ),
+
+    _literal_type : $ => choice(
+      $._paren_literal_type,
+      $._plain_literal_type,
+      $.directive_with_literal_type,
+    ),
+
+    _plain_literal_type : $ => choice(
+      $.identifier,
+      $.selector_atom_expression, // type like "package.Some_Type"
+      $._slicelike_type,
+      $.struct_type,
+      $.union_type,
+      $.enum_type,
+      $.map_type,
+      $.bit_set_type,
+      $.matrix_type,
+      $.call_atom_expression, // type like "Some_Poly_Type(int)"
+      $.bit_field_type,
+    ),
+
+    _paren_literal_type : $ => seq(
+      $._t_openparen,
+      $._literal_type,
+      $._t_closeparen,
+    ),
+
+    directive_with_literal_type : $ => seq(
+      alias($._literal_type_directive, $.directive),
+      $._plain_literal_type,
+    ),
+
+    _literal_type_directive : $ => seq(
+      $._t_hash,
+      $._literal_type_directive_name,
+    ),
+
+    _literal_type_directive_name : $ => choice(
+      $.d_column_major,
+      $.d_row_major,
+      $.d_simd,
+      $.d_soa,
+      $.d_sparse,
     ),
 
     // krnowak: helpers for operands
