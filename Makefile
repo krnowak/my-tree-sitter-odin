@@ -119,6 +119,7 @@ tsp:
 empty :=
 
 TSPF_tests := \
+	issues/test_issue_integer_literal_exponent/test_issue_integer_literal_exponent.odin \
 	issues/test_issue_ellipsis_type_call/test_issue_ellipsis_type_call.odin \
 	issues/test_issue_imaginary_literal/test_issue_imaginary_literal.odin \
 	issues/test_issue_missing_operand_type/test_issue_missing_operand_type.odin \
