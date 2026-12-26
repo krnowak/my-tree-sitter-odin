@@ -40,6 +40,7 @@
   ODIN_SYMBOL(SL_COMMENT), \
   ODIN_SYMBOL(IMPLICIT_SEMICOLON), \
   ODIN_SYMBOL(WIDE_IMPLICIT_SEMICOLON), \
+  ODIN_SYMBOL(NON_1TBS_NEWLINE), \
   ODIN_SYMBOL(KEYWORD_AS_IDENTIFIER), \
   ODIN_SYMBOL(IDENTIFIER), \
   ODIN_SYMBOL(SINGLE_DOUBLE_QUOTE), \
@@ -933,19 +934,22 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
     }
     if (lexer->lookahead == '\n') {
       if (valid_symbols[ODIN_IMPLICIT_SEMICOLON] ||
-          valid_symbols[ODIN_WIDE_IMPLICIT_SEMICOLON]) {
+          valid_symbols[ODIN_WIDE_IMPLICIT_SEMICOLON] ||
+          valid_symbols[ODIN_NON_1TBS_NEWLINE]) {
         if (scanner->prev_token_may_add_semicolon) {
           LOG_LEXER(lexer, "adding implicit semicolon at newline");
           odin_consume(lexer);
-          if (!valid_symbols[ODIN_WIDE_IMPLICIT_SEMICOLON]) {
+          if (!valid_symbols[ODIN_WIDE_IMPLICIT_SEMICOLON] &&
+              !valid_symbols[ODIN_NON_1TBS_NEWLINE]) {
             // valid_symbols[ODIN_IMPLICIT_SEMICOLON] must be true
             // here
             lexer->result_symbol = ODIN_IMPLICIT_SEMICOLON;
             return true;
           }
-          // valid_symbols[ODIN_WIDE_IMPLICIT_SEMICOLON] is true, the
-          // same for ODIN_IMPLICIT_SEMICOLON might not be the case
-          // here
+          // either valid_symbols[ODIN_NON_1TBS_NEWLINE] or
+          // valid_symbols[ODIN_WIDE_IMPLICIT_SEMICOLON] or both are
+          // true, the same for ODIN_IMPLICIT_SEMICOLON might not be
+          // the case here
 
 #define ODIN_RET_I_S_IF_VALID(lexer) \
   do { \
@@ -971,8 +975,40 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
 
             switch (lexer->lookahead) {
             case '\n':
-              lexer->result_symbol = ODIN_WIDE_IMPLICIT_SEMICOLON;
-              return true;
+              if (valid_symbols[ODIN_WIDE_IMPLICIT_SEMICOLON]) {
+                lexer->result_symbol = ODIN_WIDE_IMPLICIT_SEMICOLON;
+                return true;
+              }
+              ODIN_RET_I_S_IF_VALID(lexer);
+
+            case '{':
+              if (valid_symbols[ODIN_NON_1TBS_NEWLINE]) {
+                lexer->result_symbol = ODIN_NON_1TBS_NEWLINE;
+                return true;
+              }
+              ODIN_RET_I_S_IF_VALID(lexer);
+
+            case 'w':
+              if (valid_symbols[ODIN_NON_1TBS_NEWLINE]) {
+                // first char of the "where" keyword maybe?
+                const char *rest = "here";
+                int idx;
+                for (idx = 0; idx < 4; idx++) {
+                  odin_skip(lexer);
+                  ODIN_I_S_RET_ON_EOF(lexer);
+                  if (lexer->lookahead != rest[idx]) {
+                    ODIN_RET_I_S_IF_VALID(lexer);
+                  }
+                }
+                odin_skip(lexer);
+                // make sure it's not whereas or where3 or else
+                if (odin_eof(lexer) ||
+                    !set_contains(odin_identifier_set_letters_digits, ODIN_IDENTIFIER_SET_LETTERS_DIGITS_LEN, lexer->lookahead)) {
+                  lexer->result_symbol = ODIN_NON_1TBS_NEWLINE;
+                  return true;
+                }
+              }
+              ODIN_RET_I_S_IF_VALID(lexer);
 
             case '/':
               odin_skip(lexer);
@@ -981,16 +1017,19 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
               case '/':
                 // not looking further, there will be a newline (or an
                 // eof, does not matter), so it is a wide implicit
-                // semicolon
-                lexer->result_symbol = ODIN_WIDE_IMPLICIT_SEMICOLON;
-                return true;
+                // semicolon, non1tbs newline does not fit here
+                if (valid_symbols[ODIN_WIDE_IMPLICIT_SEMICOLON]) {
+                  lexer->result_symbol = ODIN_WIDE_IMPLICIT_SEMICOLON;
+                  return true;
+                }
+                ODIN_RET_I_S_IF_VALID(lexer);
 
               case '*':
                 {
                   // urgh, a possibly multiline comment, but could as well
                   // be a short comment like /* A */, as soon as we find a
                   // newline in the comment, we have a wide implicit
-                  // semicolon
+                  // semicolon (and not non1tbs newline)
                   odin_skip(lexer);
                   int level = 1;
                   while (level > 0) {
@@ -1010,8 +1049,11 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
                       // not looking further, it is a multiline comment
                       // indeed, so it is enough for the wide implicit
                       // semicolon
-                      lexer->result_symbol = ODIN_WIDE_IMPLICIT_SEMICOLON;
-                      return true;
+                      if (valid_symbols[ODIN_WIDE_IMPLICIT_SEMICOLON]) {
+                        lexer->result_symbol = ODIN_WIDE_IMPLICIT_SEMICOLON;
+                        return true;
+                      }
+                      ODIN_RET_I_S_IF_VALID(lexer);
                     default:
                       odin_skip(lexer);
                       break;
@@ -1021,14 +1063,16 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
                 break;
               default:
                 // not a single line comment nor multi line comment,
-                // looks like division or something, no wide implicit
-                // semicolon
+                // looks like division or something, neither wide implicit
+                // semicolon nor non1tbs newline
                 ODIN_RET_I_S_IF_VALID(lexer);
               } // end maybe comment switch
               break;
             default:
               // not a newline, not a comment, no wide implicit
-              // semicolon here
+              // semicolon here; also not an opening brace nor
+              // beginning of the where keyword, so no non1tbs newline
+              // here either
               ODIN_RET_I_S_IF_VALID(lexer);
             } // end next lookahead switch
           } // end for(;;)

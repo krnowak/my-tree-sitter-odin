@@ -1,8 +1,5 @@
 - tests:
 
-  - procedure literals vs procedure types followed by block statements
-  - x := 1 \
-    if c else 2
   - expression chains (call atom expression is a followup of a set of other atom expressions)
 
 - named literal values:

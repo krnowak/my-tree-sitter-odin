@@ -223,6 +223,9 @@ module.exports = grammar({
     $._implicit_semicolon,
     // Similar to implicit semicolon, but followed by an empty line.
     $._wide_implicit_semicolon,
+    // A newline that comes between procedure type and a block in code
+    // not following The One True Brace Style.
+    $._non_1tbs_newline,
     $._keyword_as_identifier,
     $.identifier,
     $._single_double_quote,
@@ -1897,7 +1900,7 @@ module.exports = grammar({
 
     procedure_literal : $ => prec('procedure_literal', seq(
       $.procedure_type,
-      //optional($._implicit_semicolon),
+      optional($._non_1tbs_newline),
       optional($.where_clauses),
       repeat(alias($._procedure_trailing_directive, $.directive)),
       //optional($._implicit_semicolon),
