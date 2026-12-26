@@ -236,6 +236,7 @@ module.exports = grammar({
     $.string_content,
     $.escape_sequence,
     // keywords that may add a semicolon
+    /*
     $.__kw_break,
     $.__kw_context,
     $.__kw_continue,
@@ -245,7 +246,18 @@ module.exports = grammar({
     $.__kw_or_return,
     $.__kw_return,
     $.__kw_typeid,
+    */
+    'break',
+    'context',
+    'continue',
+    'fallthrough',
+    'or_break',
+    'or_continue',
+    'or_return',
+    'return',
+    'typeid',
     // keywords that do not add a semicolon
+    /*
     $.__kw_asm,
     $.__kw_auto_cast,
     $.__kw_bit_field,
@@ -276,6 +288,37 @@ module.exports = grammar({
     $.__kw_using,
     $.__kw_when,
     $.__kw_where,
+    */
+    'asm',
+    'auto_cast',
+    'bit_field',
+    'bit_set',
+    'case',
+    'cast',
+    'defer',
+    'distinct',
+    'do',
+    'dynamic',
+    'else',
+    'enum',
+    'for',
+    'foreign',
+    'if',
+    'import',
+    'in',
+    'map',
+    'matrix',
+    'not_in',
+    'or_else',
+    'package',
+    'proc',
+    'struct',
+    'switch',
+    'transmute',
+    'union',
+    'using',
+    'when',
+    'where',
     // directives
     $.d_align, // call or integer (only in asm)
     $.d_align_stack, // simple
@@ -344,6 +387,7 @@ module.exports = grammar({
     $.integer,
     $.float,
     $.imag,
+    /*
     $.__t_question,
     $.__t_pointer,
     $.__t_closeparen,
@@ -404,6 +448,67 @@ module.exports = grammar({
     $.__t_subeq,
     $.__t_xor,
     $.__t_xoreq,
+    */
+    '?',
+    '^',
+    ')',
+    ']',
+    '}',
+    '!',
+    '---', // this differs from Odin parser
+    // other terminals that do not add a semicolon
+    '+',
+    '+=',
+    '&',
+    '&=',
+    '&~',
+    '&~=',
+    '->',
+    '@',
+    '&&',
+    '&&=',
+    '==',
+    '||',
+    '||=',
+    ':',
+    ',',
+    '$',
+    '..',
+    '=',
+    $.file_tag,
+    '>',
+    '>=',
+    '#',
+    '<',
+    '<=',
+    '%',
+    '%=',
+    '%%',
+    '%%=',
+    '*',
+    '*=',
+    '**',
+    '!=',
+    '{',
+    '[',
+    '(',
+    '|',
+    '|=',
+    '.',
+    '/',
+    '/=',
+    '..=',
+    '..<',
+    ';',
+    $.shebang,
+    '<<',
+    '<<=',
+    '>>',
+    '>>=',
+    '-',
+    '-=',
+    '~',
+    '~=',
   ],
 
   extras : $ => [
@@ -615,7 +720,7 @@ module.exports = grammar({
     ),
 
     package : $ => seq(
-      $._kw_package,
+      'package',
       $.package_name,
       $._statement_separator,
     ),
@@ -648,7 +753,7 @@ module.exports = grammar({
       $.var_declaration,
       $.when_statement,
       $.expression_statement,
-      $._t_semicolon, // empty statement, basically
+      ';', // empty statement, basically
     ),
 
     // krnowak: assign statement
@@ -677,27 +782,27 @@ module.exports = grammar({
     ),
 
     _assign_operator : $ => choice(
-      $._t_addeq,
-      $._t_andeq,
-      $._t_andnoteq,
-      $._t_cmpandeq,
-      $._t_cmporeq,
-      $._t_eq,
-      $._t_modeq,
-      $._t_modmodeq,
-      $._t_muleq,
-      $._t_oreq,
-      $._t_quoeq,
-      $._t_shleq,
-      $._t_shreq,
-      $._t_subeq,
-      $._t_xoreq,
+      '+=',
+      '&=',
+      '&~=',
+      '&&=',
+      '||=',
+      '=',
+      '%=',
+      '%%=',
+      '*=',
+      '|=',
+      '/=',
+      '<<=',
+      '>>=',
+      '-=',
+      '~=',
     ),
 
     // krnowak: attribute statement
 
     attribute_statement : $ => seq(
-      $._t_at,
+      '@',
       $.attributes,
       $.statement,
     ),
@@ -706,12 +811,12 @@ module.exports = grammar({
       choice(
         alias($._simple_attribute_wrapper, $.attribute),
         seq(
-          $._t_openparen,
+          '(',
           repeatCommaTrailing($, choice(
             alias($._simple_attribute_wrapper, $.attribute),
             alias($._attribute_with_value, $.attribute),
           )),
-          $._t_closeparen,
+          ')',
         ),
       ),
     ),
@@ -720,23 +825,23 @@ module.exports = grammar({
 
     _attribute_with_value : $ => seq(
       $.identifier,
-      $._t_eq,
+      '=',
       $._value,
     ),
 
     // krnowak: block statement
 
     block_statement : $ => seq(
-      $._t_openbrace,
+      '{',
       // TODO: expr_level = 0
       repeat($.statement),
-      $._t_closebrace,
+      '}',
     ),
 
     // krnowak: break statement
 
     break_statement : $ => seq(
-      $._kw_break,
+      'break',
       optional($.identifier),
       $._statement_separator,
     ),
@@ -750,24 +855,24 @@ module.exports = grammar({
 
     _const_declaration_nfs : $ => seq(
       alias($._identifier_list, $.names),
-      $._t_colon,
+      ':',
       optional($.type),
-      $._t_colon,
+      ':',
       alias($._rhs_expression_list, $.values)
     ),
 
     _const_declaration_nfs_cc : $ => seq(
       alias($._identifier_list, $.names),
-      $._t_colon,
+      ':',
       optional($.type),
-      $._t_colon,
+      ':',
       alias($._rhs_expression_cc_list, $.values)
     ),
 
     // krnowak: continue statement
 
     continue_statement : $ => seq(
-      $._kw_continue,
+      'continue',
       optional($.identifier),
       $._statement_separator,
     ),
@@ -775,7 +880,7 @@ module.exports = grammar({
     // krnowak: defer statement
 
     defer_statement : $ => seq(
-      $._kw_defer,
+      'defer',
       $.statement,
     ),
 
@@ -809,7 +914,7 @@ module.exports = grammar({
     ),
 
     _statement_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._statement_directive_name,
     ),
 
@@ -826,15 +931,15 @@ module.exports = grammar({
     ),
 
     _unroll_directive : $ => seq(
-      $._t_hash,
+      '#',
       $.d_unroll,
       optional(alias($._unroll_directive_args, $.args)),
     ),
 
     _unroll_directive_args : $ => seq(
-      $._t_openparen,
+      '(',
       $._value_element_list,
-      $._t_closeparen,
+      ')',
     ),
 
     _partial_switch_directive_statement : $ => seq(
@@ -846,7 +951,7 @@ module.exports = grammar({
     ),
 
     _partial_directive : $ => seq(
-      $._t_hash,
+      '#',
       $.d_partial,
     ),
 
@@ -859,7 +964,7 @@ module.exports = grammar({
     ),
 
     _reverse_directive : $ => seq(
-      $._t_hash,
+      '#',
       $.d_reverse,
     ),
 
@@ -879,7 +984,7 @@ module.exports = grammar({
     ),
 
     _inline_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._inline_directive_name,
     ),
 
@@ -899,7 +1004,7 @@ module.exports = grammar({
     ),
 
     _must_tail_directive : $ => seq(
-      $._t_hash,
+      '#',
       $.d_must_tail,
     ),
 
@@ -916,7 +1021,7 @@ module.exports = grammar({
     // krnowak: fallthrough statement
 
     fallthrough_statement : $ => seq(
-      $._kw_fallthrough,
+      'fallthrough',
       $._statement_separator,
     ),
 
@@ -933,7 +1038,7 @@ module.exports = grammar({
     // for init; cond; post {…}
     // for ; cond; post {…}
     for_statement : $ => seq(
-      $._kw_for,
+      'for',
       optional($._for_init),
       choice(
         seq(
@@ -955,7 +1060,7 @@ module.exports = grammar({
     _for_init : $ => prec('for_init', seq(
       // TODO: expr_level -1
       optional(alias($.simple_statement_nfs_cc_nie, $.for_init)),
-      $._t_semicolon,
+      ';',
     )),
 
     // TODO: the precedence and associativity is here only because the
@@ -963,32 +1068,32 @@ module.exports = grammar({
     // simple statements, whereas in Odin literal values are only
     // allowed in rhs expressions.
     _for_post : $ => prec('for_post', seq(
-      $._t_semicolon,
+      ';',
       optional(alias($.simple_statement_nfs_cc_nie, $.for_post)),
     )),
 
     // krnowak: foreign block declaration
 
     foreign_block_declaration : $ => seq(
-      $._kw_foreign,
+      'foreign',
       optional($.identifier),
       //optional($._implicit_semicolon),
       $.block_statement,
-      //$._t_openbrace,
+      //'{',
       //repeat(choice(
       //  $.const_declaration,
       //  $.var_declaration,
       //  $.when_statement,
       //)),
-      //$._t_closebrace,
+      //'}',
       $._statement_separator,
     ),
 
     // krnowak: foreign import declaration
 
     foreign_import_declaration : $ => seq(
-      $._kw_foreign,
-      $._kw_import,
+      'foreign',
+      'import',
       optional($.identifier),
       alias($._foreign_import_paths, $.paths),
       $._statement_separator,
@@ -996,9 +1101,9 @@ module.exports = grammar({
 
     _foreign_import_paths : $ => choice(
       seq(
-        $._t_openbrace,
+        '{',
         $._rhs_expression_list_trailing,
-        $._t_closebrace,
+        '}',
       ),
       $.string,
     ),
@@ -1020,7 +1125,7 @@ module.exports = grammar({
     //      4:  package  _kw_if  rhs_expression  _kw_do  (if_statement  _kw_if  rhs_expression  block_statement)  •  _kw_else  …
     //
     if_statement : $ => prec.right(seq(
-      $._kw_if,
+      'if',
       // TODO: expr_level -1
       // TODO: allow_in_expr = true
       optional($._if_init),
@@ -1036,11 +1141,11 @@ module.exports = grammar({
       optional(
         alias($.simple_statement_nfs_cc, $.if_init),
       ),
-      $._t_semicolon,
+      ';',
     ),
 
     _if_statement_else_part : $ => seq(
-      $._kw_else,
+      'else',
       choice(
         $.if_statement,
         $.block_statement,
@@ -1051,7 +1156,7 @@ module.exports = grammar({
     // krnowak: import declaration
 
     import_declaration : $ => seq(
-      $._kw_import,
+      'import',
       optional($.package_name),
       $.string,
       $._statement_separator,
@@ -1071,7 +1176,7 @@ module.exports = grammar({
 
     label : $ => seq(
       $.identifier,
-      $._t_colon,
+      ':',
     ),
 
     _labeled_partial_switch_directive_statement : $ => seq(
@@ -1112,7 +1217,7 @@ module.exports = grammar({
     // krnowak: return statement
 
     return_statement : $ => seq(
-      $._kw_return,
+      'return',
       optional($._rhs_expression_list_trailing),
       $._statement_separator,
     ),
@@ -1120,12 +1225,12 @@ module.exports = grammar({
     // krnowak: switch statement
 
     switch_statement : $ => seq(
-      $._kw_switch,
+      'switch',
       optional($._switch_control),
       //optional($._implicit_semicolon),
-      $._t_openbrace,
+      '{',
       optional(alias($._case_clauses, $.clauses)),
-      $._t_closebrace,
+      '}',
     ),
 
     _case_clauses : $ => repeat1(alias($._case_clause, $.clause)),
@@ -1148,7 +1253,7 @@ module.exports = grammar({
     // TODO: expr_level -1
     _init_tag_switch_control : $ => seq(
       alias($.simple_statement_nfs_cc_nie, $.init),
-      $._t_semicolon,
+      ';',
       alias($.simple_statement_nfs_cc_nie, $.control),
     ),
 
@@ -1156,15 +1261,15 @@ module.exports = grammar({
     // TODO: expr_level -1
     _init_only_switch_control : $ => seq(
       alias($.simple_statement_nfs_cc_nie, $.init),
-      $._t_semicolon,
+      ';',
     ),
 
     _case_clause : $ => seq(
-      $._kw_case,
+      'case',
       // TODO: allow_range = !is_type_switch, but we will allow it anyway
       // TODO: allow_in_expr = !is_type_switch, but we will allow it anyway
       optional(alias($._rhs_expression_list, $.clause_list)),
-      $._t_colon,
+      ':',
       optional(alias($._case_statements, $.statements)),
     ),
 
@@ -1173,7 +1278,7 @@ module.exports = grammar({
     // krnowak: using statement
 
     using_statement : $ => seq(
-      $._kw_using,
+      'using',
       choice(
         $._lhs_expression_list,
         alias($._var_declaration_nfs, $.var_declaration),
@@ -1190,12 +1295,12 @@ module.exports = grammar({
 
     _var_declaration_nfs : $ => seq(
       alias($._identifier_list, $.names),
-      $._t_colon,
+      ':',
       choice(
         $.type,
         seq(
           optional($.type),
-          $._t_eq,
+          '=',
           alias($._rhs_expression_list, $.values),
         ),
       ),
@@ -1203,12 +1308,12 @@ module.exports = grammar({
 
     _var_declaration_nfs_cc : $ => seq(
       alias($._identifier_list, $.names),
-      $._t_colon,
+      ':',
       choice(
         $.type,
         seq(
           optional($.type),
-          $._t_eq,
+          '=',
           alias($._rhs_expression_cc_list, $.values),
         ),
       ),
@@ -1217,7 +1322,7 @@ module.exports = grammar({
     // krnowak: when statement
 
     when_statement : $ => prec.right(seq(
-      $._kw_when,
+      'when',
       // TODO: expr level -1
       // TODO: allow_in_expr = true
       alias($.rhs_expression_cc, $.when_cond),
@@ -1227,7 +1332,7 @@ module.exports = grammar({
     )),
 
     _when_else_part : $ => seq(
-      $._kw_else,
+      'else',
       choice(
         $.when_statement,
         $.block_statement,
@@ -1246,13 +1351,13 @@ module.exports = grammar({
 
     in_statement_nfs_cc_nie : $ => seq(
       alias($._lhs_expression_cc_nie_list, $.elements),
-      $._kw_in,
+      'in',
       // TODO: allow_range = true
       $.rhs_expression_cc_nie,
     ),
 
     do_statement : $ => seq(
-      $._kw_do,
+      'do',
       // TODO: expr_level = 0
       $.statement,
     ),
@@ -1325,25 +1430,25 @@ module.exports = grammar({
 
     _lhs_ternary_if_expression : $ => prec.right(seq(
       alias($.lhs_expression, $.on_true),
-      $._kw_if,
+      'if',
       alias($.lhs_expression, $.cond),
-      $._kw_else,
+      'else',
       alias($.lhs_expression, $.on_false),
     )),
 
     _lhs_ternary_c_expression : $ => prec.right(seq(
       alias($.lhs_expression, $.cond),
-      $._t_question,
+      '?',
       alias($.lhs_expression, $.on_true),
-      $._t_colon,
+      ':',
       alias($.lhs_expression, $.on_false),
     )),
 
     _lhs_ternary_when_expression : $ => prec.right(seq(
       alias($.lhs_expression, $.on_true),
-      $._kw_when,
+      'when',
       alias($.lhs_expression, $.cond),
-      $._kw_else,
+      'else',
       alias($.lhs_expression, $.on_false),
     )),
 
@@ -1355,25 +1460,25 @@ module.exports = grammar({
 
     _rhs_ternary_if_expression : $ => prec.right(seq(
       alias($.rhs_expression, $.on_true),
-      $._kw_if,
+      'if',
       alias($.rhs_expression, $.cond),
-      $._kw_else,
+      'else',
       alias($.rhs_expression, $.on_false),
     )),
 
     _rhs_ternary_c_expression : $ => prec.right(seq(
       alias($.rhs_expression, $.cond),
-      $._t_question,
+      '?',
       alias($.rhs_expression, $.on_true),
-      $._t_colon,
+      ':',
       alias($.rhs_expression, $.on_false),
     )),
 
     _rhs_ternary_when_expression : $ => prec.right(seq(
       alias($.rhs_expression, $.on_true),
-      $._kw_when,
+      'when',
       alias($.rhs_expression, $.cond),
-      $._kw_else,
+      'else',
       alias($.rhs_expression, $.on_false),
     )),
 
@@ -1385,25 +1490,25 @@ module.exports = grammar({
 
     _lhs_ternary_if_expression_cc : $ => prec.right(seq(
       alias($.lhs_expression_cc, $.on_true),
-      $._kw_if,
+      'if',
       alias($.lhs_expression_cc, $.cond),
-      $._kw_else,
+      'else',
       alias($.lhs_expression_cc, $.on_false),
     )),
 
     _lhs_ternary_c_expression_cc : $ => prec.right(seq(
       alias($.lhs_expression_cc, $.cond),
-      $._t_question,
+      '?',
       alias($.lhs_expression_cc, $.on_true),
-      $._t_colon,
+      ':',
       alias($.lhs_expression_cc, $.on_false),
     )),
 
     _lhs_ternary_when_expression_cc : $ => prec.right(seq(
       alias($.lhs_expression_cc, $.on_true),
-      $._kw_when,
+      'when',
       alias($.lhs_expression_cc, $.cond),
-      $._kw_else,
+      'else',
       alias($.lhs_expression_cc, $.on_false),
     )),
 
@@ -1415,25 +1520,25 @@ module.exports = grammar({
 
     _rhs_ternary_if_expression_cc : $ => prec.right(seq(
       alias($.rhs_expression_cc, $.on_true),
-      $._kw_if,
+      'if',
       alias($.rhs_expression_cc, $.cond),
-      $._kw_else,
+      'else',
       alias($.rhs_expression_cc, $.on_false),
     )),
 
     _rhs_ternary_c_expression_cc : $ => prec.right(seq(
       alias($.rhs_expression_cc, $.cond),
-      $._t_question,
+      '?',
       alias($.rhs_expression_cc, $.on_true),
-      $._t_colon,
+      ':',
       alias($.rhs_expression_cc, $.on_false),
     )),
 
     _rhs_ternary_when_expression_cc : $ => prec.right(seq(
       alias($.rhs_expression_cc, $.on_true),
-      $._kw_when,
+      'when',
       alias($.rhs_expression_cc, $.cond),
-      $._kw_else,
+      'else',
       alias($.rhs_expression_cc, $.on_false),
     )),
 
@@ -1445,25 +1550,25 @@ module.exports = grammar({
 
     _lhs_ternary_if_expression_cc_nie : $ => prec.right(seq(
       alias($.lhs_expression_cc_nie, $.on_true),
-      $._kw_if,
+      'if',
       alias($.lhs_expression_cc_nie, $.cond),
-      $._kw_else,
+      'else',
       alias($.lhs_expression_cc_nie, $.on_false),
     )),
 
     _lhs_ternary_c_expression_cc_nie : $ => prec.right(seq(
       alias($.lhs_expression_cc_nie, $.cond),
-      $._t_question,
+      '?',
       alias($.lhs_expression_cc_nie, $.on_true),
-      $._t_colon,
+      ':',
       alias($.lhs_expression_cc_nie, $.on_false),
     )),
 
     _lhs_ternary_when_expression_cc_nie : $ => prec.right(seq(
       alias($.lhs_expression_cc_nie, $.on_true),
-      $._kw_when,
+      'when',
       alias($.lhs_expression_cc_nie, $.cond),
-      $._kw_else,
+      'else',
       alias($.lhs_expression_cc_nie, $.on_false),
     )),
 
@@ -1475,25 +1580,25 @@ module.exports = grammar({
 
     _rhs_ternary_if_expression_cc_nie : $ => prec.right(seq(
       alias($.rhs_expression_cc_nie, $.on_true),
-      $._kw_if,
+      'if',
       alias($.rhs_expression_cc_nie, $.cond),
-      $._kw_else,
+      'else',
       alias($.rhs_expression_cc_nie, $.on_false),
     )),
 
     _rhs_ternary_c_expression_cc_nie : $ => prec.right(seq(
       alias($.rhs_expression_cc_nie, $.cond),
-      $._t_question,
+      '?',
       alias($.rhs_expression_cc_nie, $.on_true),
-      $._t_colon,
+      ':',
       alias($.rhs_expression_cc_nie, $.on_false),
     )),
 
     _rhs_ternary_when_expression_cc_nie : $ => prec.right(seq(
       alias($.rhs_expression_cc_nie, $.on_true),
-      $._kw_when,
+      'when',
       alias($.rhs_expression_cc_nie, $.cond),
-      $._kw_else,
+      'else',
       alias($.rhs_expression_cc_nie, $.on_false),
     )),
 
@@ -1630,9 +1735,9 @@ module.exports = grammar({
     ),
 
     _paren_in_paren_literal_value : $ => seq(
-      $._t_openparen,
+      '(',
       $._paren_literal_value,
-      $._t_closeparen,
+      ')',
     ),
 
     // krnowak: unary cast expressions
@@ -1659,10 +1764,10 @@ module.exports = grammar({
 
     // TODO: move to unary expression helpers
     _cast_part : $ => seq(
-      $._kw_cast,
-      $._t_openparen,
+      'cast',
+      '(',
       $._type_maybe_in_parentheses,
-      $._t_closeparen,
+      ')',
     ),
 
     // krnowak: unary transmute expressions
@@ -1689,31 +1794,31 @@ module.exports = grammar({
 
     // TODO: move to unary expression helpers
     _transmute_part : $ => seq(
-      $._kw_transmute,
-      $._t_openparen,
+      'transmute',
+      '(',
       $._type_maybe_in_parentheses,
-      $._t_closeparen,
+      ')',
     ),
 
     // krnowak: unary auto_cast expressions
 
     lhs_auto_cast_expression : $ => seq(
-      $._kw_auto_cast,
+      'auto_cast',
       $.lhs_unary_expression,
     ),
 
     rhs_auto_cast_expression : $ => seq(
-      $._kw_auto_cast,
+      'auto_cast',
       $.rhs_unary_expression,
     ),
 
     lhs_auto_cast_expression_cc : $ => seq(
-      $._kw_auto_cast,
+      'auto_cast',
       $.lhs_unary_expression_cc,
     ),
 
     rhs_auto_cast_expression_cc : $ => seq(
-      $._kw_auto_cast,
+      'auto_cast',
       $.rhs_unary_expression_cc,
     ),
 
@@ -1741,18 +1846,18 @@ module.exports = grammar({
 
     // TODO: move to unary expression helpers
     _unary_prefix_operator : $ => choice(
-      $._t_add,
-      $._t_sub,
-      $._t_xor,
-      $._t_and,
-      $._t_mulmul,
-      seq($._t_not, optional($._implicit_semicolon)),
+      '+',
+      '-',
+      '~',
+      '&',
+      '**',
+      seq('!', optional($._implicit_semicolon)),
     ),
 
     // krnowak: unary implicit selector expressions
 
     implicit_selector_expression : $ => seq(
-      $._t_period,
+      '.',
       $.identifier,
     ),
 
@@ -1799,8 +1904,8 @@ module.exports = grammar({
 
     operand : $ => prec('operand', choice(
       $.identifier,
-      alias($._kw_context, $.context),
-      alias($._t_uninit, $.uninit),
+      $.context,
+      $.uninit,
       $._number,
       $.rune,
       $.string,
@@ -1828,15 +1933,18 @@ module.exports = grammar({
       $.asm_template,
     )),
 
+    uninit : _ => '---',
+    context : _ => 'context',
+
     parentheses_expression : $ => seq(
-      $._t_openparen,
+      '(',
       // expr_level > 0
       $.rhs_expression,
-      $._t_closeparen,
+      ')',
     ),
 
     distinct_type : $ => seq(
-      $._kw_distinct,
+      'distinct',
       $._type_maybe_in_parentheses,
     ),
 
@@ -1846,7 +1954,7 @@ module.exports = grammar({
     ),
 
     _type_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._type_directive_name,
     ),
 
@@ -1860,7 +1968,7 @@ module.exports = grammar({
     ),
 
     _just_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._no_arg_directive_name,
     ),
 
@@ -1879,7 +1987,7 @@ module.exports = grammar({
     ),
 
     _call_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._call_directive_name,
       alias($._call_paren_part, $.args),
     ),
@@ -1905,21 +2013,21 @@ module.exports = grammar({
       repeat(alias($._procedure_trailing_directive, $.directive)),
       //optional($._implicit_semicolon),
       choice(
-        alias($._t_uninit, $.uninit),
+        alias('---', $.uninit),
         $.block_statement,
       ),
     )),
 
     // TODO: move to operator helpers
     where_clauses : $ => seq(
-      $._kw_where,
+      'where',
       // TODO: expr_level -1
       $._rhs_expression_cc_list,
     ),
 
     // TODO: move to operator helpers
     _procedure_trailing_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._procedure_trailing_directive_name,
     ),
 
@@ -1936,7 +2044,7 @@ module.exports = grammar({
     // instead of stopping at -> token, so the token and followup part
     // becomes call select atom expression.
     procedure_type : $ => prec.right(seq(
-      $._kw_proc,
+      'proc',
       optional(alias($.string, $.calling_convention)),
       alias($._procedure_parameters, $.parameters),
       optional($.procedure_results),
@@ -1944,9 +2052,9 @@ module.exports = grammar({
     )),
 
     _procedure_parameters : $ => seq(
-      $._t_openparen,
+      '(',
       optional($._procedure_field_list),
-      $._t_closeparen,
+      ')',
     ),
 
     // TODO: move to operator helpers
@@ -1975,7 +2083,7 @@ module.exports = grammar({
     _procedure_parameter_pack : $ => seq(
       optional($.field_prefixes),
       alias($._field_identifier_or_poly_type_list, $.names),
-      $._t_colon,
+      ':',
       // Variadic type is normally only acceptable for the last
       // parameter, but accepting it for any parameter makes it
       // a slightly simpler grammar.
@@ -1984,7 +2092,7 @@ module.exports = grammar({
         $._type_maybe_in_parentheses,
         seq(
           optional($._type_maybe_in_parentheses),
-          $._t_eq,
+          '=',
           alias($.rhs_expression, $.default_value),
         ),
       ),
@@ -1994,24 +2102,24 @@ module.exports = grammar({
 
     // TODO: move to operator helpers
     variadic_type : $ => seq(
-      $._t_ellipsis,
+      '..',
       $._type_maybe_in_parentheses,
     ),
 
     // TODO: move to operator helpers
     procedure_results : $ => seq(
-      $._t_arrowright,
+      '->',
       choice(
-        alias($._t_not, $.diverging),
+        alias('!', $.diverging),
         $.type,
         $._procedure_results_in_parens,
       ),
     ),
 
     _procedure_results_in_parens : $ => seq(
-      $._t_openparen,
+      '(',
       optional($._result_field_list),
-      $._t_closeparen,
+      ')',
     ),
 
     // this is what is inside the parentheses of a result, this can
@@ -2055,22 +2163,22 @@ module.exports = grammar({
     _result_single_pack : $ => seq(
       optional($.field_prefixes),
       alias($._field_identifier_list, $.names),
-      $._t_colon,
+      ':',
       choice(
         $._type_maybe_in_parentheses,
         seq(
           optional($._type_maybe_in_parentheses),
-          $._t_eq,
+          '=',
           alias($.rhs_expression, $.default_value),
         ),
       ),
     ),
 
     procedure_group : $ => seq(
-      $._kw_proc,
-      $._t_openbrace,
+      'proc',
+      '{',
       $._group_expression_list_trailing,
-      $._t_closebrace,
+      '}',
     ),
 
     _group_expression_list_trailing : $ => repeatComma1Trailing($, $._group_expression),
@@ -2082,28 +2190,30 @@ module.exports = grammar({
 
     conditional_expression : $ => seq(
       $.rhs_expression,
-      $._kw_where,
+      'where',
       $.rhs_expression,
     ),
 
     poly_type : $ => prec.right(seq(
       choice(
         seq(
-          $._t_dollar,
+          '$',
           $.identifier,
         ),
-        alias($._kw_typeid, $.typeid),
+        $.typeid,
       ),
       optional($.specialization),
     )),
 
+    typeid : _ => 'typeid',
+
     specialization : $ => seq(
-      $._t_quo,
+      '/',
       $._type_maybe_in_parentheses,
     ),
 
     pointer_type : $ => seq(
-      $._t_pointer,
+      '^',
       $._type_maybe_in_parentheses,
     ),
 
@@ -2117,94 +2227,94 @@ module.exports = grammar({
     ),
 
     slice_type : $ => seq(
-      $._t_openbracket,
-      $._t_closebracket,
+      '[',
+      ']',
       $._type_maybe_in_parentheses,
     ),
 
     fixed_array_type : $ => seq(
-      $._t_openbracket,
+      '[',
       $.rhs_expression,
-      $._t_closebracket,
+      ']',
       $._type_maybe_in_parentheses,
     ),
 
     inferred_size_fixed_array_type : $ => seq(
-      $._t_openbracket,
-      $._t_question,
-      $._t_closebracket,
+      '[',
+      '?',
+      ']',
       $._type_maybe_in_parentheses,
     ),
 
     dynamic_array_type : $ => seq(
-      $._t_openbracket,
-      $._kw_dynamic,
-      $._t_closebracket,
+      '[',
+      'dynamic',
+      ']',
       $._type_maybe_in_parentheses,
     ),
 
     fixed_capacity_dynamic_array_type : $ => seq(
-      $._t_openbracket,
-      $._kw_dynamic,
-      $._t_semicolon,
+      '[',
+      'dynamic',
+      ';',
       $.rhs_expression,
-      $._t_closebracket,
+      ']',
       $._type_maybe_in_parentheses,
     ),
 
     multi_pointer_type : $ => seq(
-      $._t_openbracket,
-      $._t_pointer,
-      $._t_closebracket,
+      '[',
+      '^',
+      ']',
       $._type_maybe_in_parentheses,
     ),
 
     map_type : $ => seq(
-      $._kw_map,
-      $._t_openbracket,
+      'map',
+      '[',
       $.lhs_expression,
-      $._t_closebracket,
+      ']',
       $._type_maybe_in_parentheses,
     ),
 
     matrix_type : $ => seq(
-      $._kw_matrix,
-      $._t_openbracket,
+      'matrix',
+      '[',
       $.lhs_expression,
-      $._t_comma,
+      ',',
       $.lhs_expression,
-      $._t_closebracket,
+      ']',
       $._type_maybe_in_parentheses,
     ),
 
     bit_field_type : $ => seq(
-      $._kw_bit_field,
+      'bit_field',
       $.type,
       //optional($._implicit_semicolon),
-      $._t_openbrace,
+      '{',
       optional(alias($._bit_field_fields, $.fields)),
-      $._t_closebrace,
+      '}',
     ),
 
     _bit_field_fields : $ => repeatComma1Trailing($, alias($._bit_field_field, $.field)),
 
     _bit_field_field : $ => seq(
       $.identifier,
-      $._t_colon,
+      ':',
       $._type_maybe_in_parentheses,
-      $._t_or,
+      '|',
       // TODO: expr_level -1
       $.lhs_expression_cc,
       optional(alias($.string, $.tag)),
     ),
 
     enum_type : $ => seq(
-      $._kw_enum,
+      'enum',
       optional($._type_maybe_in_parentheses),
       //optional($._implicit_semicolon),
-      $._t_openbrace,
+      '{',
       optional(alias($._enum_fields, $.fields)),
-      $._t_closebrace,
+      '}',
     ),
 
     // TODO: move to operator helpers
@@ -2214,33 +2324,33 @@ module.exports = grammar({
     _enum_field : $ => seq(
       $.identifier,
       optional(seq(
-        $._t_eq,
+        '=',
         $._value,
       )),
     ),
 
     bit_set_type : $ => seq(
-      $._kw_bit_set,
-      $._t_openbracket,
+      'bit_set',
+      '[',
       // TODO: allow_range = true
       $.lhs_expression,
       optional(seq(
-        $._t_semicolon,
+        ';',
         $._type_maybe_in_parentheses,
       )),
-      $._t_closebracket,
+      ']',
     ),
 
     struct_type : $ => seq(
-      $._kw_struct,
+      'struct',
       optional(alias($.struct_union_polyparams, $.poly_params)),
       optional($.struct_directives),
       //optional($._implicit_semicolon),
       optional($.where_clauses),
       //optional($._implicit_semicolon),
-      $._t_openbrace,
+      '{',
       optional(alias($._struct_field_list, $.fields)),
-      $._t_closebrace,
+      '}',
     ),
 
     struct_directives : $ => repeat1(alias($._struct_directive, $.directive)),
@@ -2252,22 +2362,22 @@ module.exports = grammar({
 
     // TODO: move to operator helpers
     _basic_struct_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._no_arg_struct_directive_name,
     ),
 
     // TODO: move to operator helpers
     _struct_directive_call : $ => seq(
-      $._t_hash,
+      '#',
       $._struct_directive_name,
       alias($._struct_directive_call_args, $.args),
     ),
 
     _struct_directive_call_args : $ => seq(
       // TODO: expr_level -1
-      $._t_openparen,
+      '(',
       $.rhs_expression_cc,
-      $._t_closeparen,
+      ')',
     ),
 
     _no_arg_struct_directive_name : $ => choice(
@@ -2306,28 +2416,28 @@ module.exports = grammar({
     _named_struct_field : $ => seq(
       optional($.field_prefixes),
       alias($._field_identifier_list, $.names),
-      $._t_colon,
+      ':',
       $._type_maybe_in_parentheses,
       optional(alias($.string, $.tag)),
     ),
 
     union_type : $ => seq(
-      $._kw_union,
+      'union',
       optional(alias($.struct_union_polyparams, $.poly_params)),
       optional($.union_directives),
       //optional($._implicit_semicolon),
       optional($.where_clauses),
       //optional($._implicit_semicolon),
-      $._t_openbrace,
+      '{',
       optional(alias($._union_field_list, $.variants)),
-      $._t_closebrace,
+      '}',
     ),
 
     // TODO: move to operator helpers
     struct_union_polyparams : $ => seq(
-      $._t_openparen,
+      '(',
       $._struct_union_polyparam_field_list,
-      $._t_closeparen,
+      ')',
     ),
 
     // only "ident, ident : type" list
@@ -2342,10 +2452,10 @@ module.exports = grammar({
     _struct_union_polyparam_field : $ => seq(
       optional($.field_prefixes),
       alias($._field_identifier_or_poly_type_list, $.names),
-      $._t_colon,
+      ':',
       optional($._type_maybe_in_parentheses),
       optional(seq(
-        $._t_eq,
+        '=',
         alias($.rhs_expression, $.default_value),
       )),
     ),
@@ -2359,21 +2469,21 @@ module.exports = grammar({
 
     // TODO: move to operator helpers
     _basic_union_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._no_arg_union_directive_name,
     ),
 
     // TODO: move to operator helpers
     _union_directive_call : $ => seq(
-      $._t_hash,
+      '#',
       $.d_align,
       alias($._union_directive_call_args, $.args),
     ),
 
     _union_directive_call_args : $ => seq(
-      $._t_openparen,
+      '(',
       $.rhs_expression_cc,
-      $._t_closeparen,
+      ')',
     ),
 
     _no_arg_union_directive_name : $ => choice(
@@ -2387,14 +2497,14 @@ module.exports = grammar({
     ),
 
     asm_group : $ => seq(
-      $._kw_asm,
-      $._t_openbrace,
+      'asm',
+      '{',
       $._group_expression_list_trailing,
-      $._t_closebrace,
+      '}',
     ),
 
     asm_template : $ => seq(
-      $._kw_asm,
+      'asm',
       alias($._asm_signature, $.signature),
       optional(alias($._asm_bindings, $.bindings)),
       alias($._asm_instructions, $.instructions),
@@ -2406,9 +2516,9 @@ module.exports = grammar({
     ),
 
     _asm_bindings : $ => seq(
-      $._t_openbracket,
+      '[',
       repeatCommaTrailing($, $._spec_or_clobber),
-      $._t_closebracket,
+      ']',
     ),
 
     _spec_or_clobber : $ => choice(
@@ -2419,15 +2529,15 @@ module.exports = grammar({
     _asm_spec : $ => seq(
       $.identifier,
       optional(seq(
-        $._t_arrowright,
+        '->',
         alias($._asm_tied_name, $.tied_name),
       )),
       optional(seq(
-        $._t_colon,
+        ':',
         alias($._type_maybe_in_parentheses, $.register_type),
       )),
       optional(seq(
-        $._t_eq,
+        '=',
         alias($._asm_register_or_ident, $.underlying),
       )),
       repeat(alias($._asm_spec_directive, $.directive)),
@@ -2436,7 +2546,7 @@ module.exports = grammar({
     _asm_tied_name : $ => $.identifier,
 
     _asm_spec_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._asm_spec_directive_name,
     ),
 
@@ -2450,7 +2560,7 @@ module.exports = grammar({
     ),
 
     _simple_clobber : $ => seq(
-      $._t_hash,
+      '#',
       $._simple_clobber_name,
     ),
 
@@ -2466,7 +2576,7 @@ module.exports = grammar({
     ),
 
     _clobber_with_operand_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._clobber_with_operand_name,
     ),
 
@@ -2492,7 +2602,7 @@ module.exports = grammar({
 
     __asm_selector : $ => seq(
       $.identifier,
-      $._t_period,
+      '.',
       $.identifier,
     ),
 
@@ -2500,9 +2610,9 @@ module.exports = grammar({
 
     __asm_index : $ => seq(
       $._asm_register_or_ident,
-      $._t_openbracket,
+      '[',
       $._asm_operand,
-      $._t_closebracket,
+      ']',
     ),
 
     _asm_register_or_ident : $ => choice(
@@ -2533,7 +2643,7 @@ module.exports = grammar({
     ),
 
     _asm_memory_operand_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._asm_memory_operand_directive_name,
     ),
 
@@ -2549,9 +2659,9 @@ module.exports = grammar({
     ),
 
     _asm_shift_op : $ => choice(
-      $._t_mul,
-      $._t_shl,
-      $._t_shr,
+      '*',
+      '<<',
+      '>>',
     ),
 
     _asm_unary_expression : $ => alias($.__asm_unary_expression, $.unary_expression),
@@ -2562,25 +2672,25 @@ module.exports = grammar({
     ),
 
     _asm_unary_op : $ => choice(
-      $._t_add,
-      $._t_sub,
-      $._t_xor,
+      '+',
+      '-',
+      '~',
     ),
 
     _asm_label : $ => alias($.__asm_label, $.label),
 
     __asm_label : $ => seq(
-      $._t_period,
+      '.',
       $.identifier,
     ),
 
     _asm_register : $ => alias($.__asm_register, $.register),
 
     __asm_register : $ => seq(
-      $._t_mod,
+      '%',
       $.identifier,
       optional(seq(
-        $._t_period,
+        '.',
         alias($._asm_register_flag, $.flag),
       )),
     ),
@@ -2588,15 +2698,15 @@ module.exports = grammar({
     _asm_register_flag : $ => $.identifier,
 
     _asm_instructions : $ => seq(
-      $._t_openbrace,
+      '{',
       repeat($._asm_line),
-      $._t_closebrace,
+      '}',
     ),
 
     _asm_line : $ => choice(
       alias($._asm_instruction, $.instruction),
       alias($._asm_label_declaration, $.label_declaration),
-      $._t_semicolon, // empty instruction, basically
+      ';', // empty instruction, basically
     ),
 
     _asm_instruction : $ => seq(
@@ -2610,13 +2720,13 @@ module.exports = grammar({
     ),
 
     _asm_label_declaration : $ => seq(
-      $._t_period,
+      '.',
       $.identifier,
-      $._t_colon,
+      ':',
     ),
 
     _asm_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._asm_directive_name,
     ),
 
@@ -2630,16 +2740,16 @@ module.exports = grammar({
     _asm_memory_operand : $ => alias($.__asm_memory_operand, $.memory_operand),
 
     __asm_memory_operand : $ => seq(
-      $._t_openbracket,
+      '[',
       optional(alias($._asm_mo_segment_override, $.segment_override)),
       alias($._asm_mo_terms, $.terms),
-      $._t_closebracket,
+      ']',
       optional($._asm_mo_access_width),
     ),
 
     _asm_mo_segment_override : $ => seq(
       $._asm_register,
-      $._t_colon,
+      ':',
     ),
 
     _asm_mo_terms : $ => repeatSep1($._asm_mo_term, $._asm_mo_term_op),
@@ -2647,8 +2757,8 @@ module.exports = grammar({
     _asm_mo_term_op : $ => alias($.__asm_mo_term_op, $.op),
 
     __asm_mo_term_op : $ => choice(
-      $._t_add,
-      $._t_sub,
+      '+',
+      '-',
     ),
 
     _asm_mo_term : $ => choice(
@@ -2663,25 +2773,25 @@ module.exports = grammar({
     ),
 
     _asm_mo_scale_op : $ => choice(
-      $._t_mul,
-      $._t_shl,
-      $._t_shr,
+      '*',
+      '<<',
+      '>>',
     ),
 
     _asm_mo_access_width : $ => alias($.__asm_mo_access_width, $.access_width),
 
     __asm_mo_access_width : $ => seq(
-      $._t_colon,
+      ':',
       $._type_maybe_in_parentheses,
     ),
 
     _asm_register_group : $ => seq(
-      $._t_openbrace,
+      '{',
       choice(
         alias($._asm_register_range, $.range),
         alias($._asm_register_list, $.list),
       ),
-      $._t_closebrace,
+      '}',
       optional($._asm_mo_access_width),
     ),
 
@@ -2689,12 +2799,12 @@ module.exports = grammar({
       $._asm_operand,
       alias($._asm_register_range_op, $.op),
       $._asm_operand,
-      optional($._t_comma),
+      optional(','),
     ),
 
     _asm_register_range_op : $ => choice(
-      $._t_rangefull,
-      $._t_rangehalf,
+      '..=',
+      '..<',
     ),
 
     _asm_register_list : $ => repeatComma1Trailing($, $._asm_operand),
@@ -2715,7 +2825,7 @@ module.exports = grammar({
 
     call_selector_atom_expression : $ => seq(
       $.atom_expression,
-      $._t_arrowright,
+      '->',
       $.identifier,
     ),
 
@@ -2723,13 +2833,13 @@ module.exports = grammar({
 
     __call_selector_atom_expression_nlve : $ => seq(
       $.atom_expression_nlve,
-      $._t_arrowright,
+      '->',
       $.identifier,
     ),
 
     selector_atom_expression : $ => seq(
       $.atom_expression,
-      $._t_period,
+      '.',
       $.identifier,
     ),
 
@@ -2737,7 +2847,7 @@ module.exports = grammar({
 
     __selector_atom_expression_nlve : $ => seq(
       $.atom_expression_nlve,
-      $._t_period,
+      '.',
       $.identifier,
     ),
 
@@ -2755,42 +2865,42 @@ module.exports = grammar({
 
     // TODO: move to atom expression helpers
     _type_assertion_part : $ => seq(
-      $._t_period,
-      $._t_openparen,
+      '.',
+      '(',
       $._type_maybe_in_parentheses,
-      $._t_closeparen,
+      ')',
     ),
 
     type_inference_atom_expression : $ => seq(
       $.atom_expression,
-      $._t_period,
-      $._t_question,
+      '.',
+      '?',
     ),
 
     _type_inference_atom_expression_nlve : $ => alias($.__type_inference_atom_expression_nlve, $.type_inference_atom_expression),
 
     __type_inference_atom_expression_nlve : $ => seq(
       $.atom_expression_nlve,
-      $._t_period,
-      $._t_question,
+      '.',
+      '?',
     ),
 
     slice_index_atom_expression : $ => seq(
       $.atom_expression,
-      $._t_openbracket,
+      '[',
       // TODO: allow_range = false
       $.rhs_expression,
-      $._t_closebracket,
+      ']',
     ),
 
     _slice_index_atom_expression_nlve : $ => alias($.__slice_index_atom_expression_nlve, $.slice_index_atom_expression),
 
     __slice_index_atom_expression_nlve : $ => seq(
       $.atom_expression_nlve,
-      $._t_openbracket,
+      '[',
       // TODO: allow_range = false
       $.rhs_expression,
-      $._t_closebracket,
+      ']',
     ),
 
     matrix_index_atom_expression : $ => seq(
@@ -2807,13 +2917,13 @@ module.exports = grammar({
 
     // TODO: move to atom expression helpers
     _matrix_index_part : $ => seq(
-      $._t_openbracket,
+      '[',
       // TODO: allow_range = false
       $.rhs_expression,
-      $._t_comma,
+      ',',
       // TODO: allow_range = false
       $.rhs_expression,
-      $._t_closebracket,
+      ']',
     ),
 
     slice_atom_expression : $ => seq(
@@ -2830,25 +2940,25 @@ module.exports = grammar({
 
     // TODO: move to atom expression helpers
     _slice_part : $ => seq(
-      $._t_openbracket,
+      '[',
       // TODO: allow_range = false
       optional(alias($.rhs_expression, $.low_bound)),
-      $._t_colon,
+      ':',
       // TODO: allow_range = false
       optional(alias($.rhs_expression, $.high_bound)),
-      $._t_closebracket,
+      ']',
     ),
 
     dereference_atom_expression : $ => seq(
       $.atom_expression,
-      $._t_pointer
+      '^'
     ),
 
     _dereference_atom_expression_nlve : $ => alias($.__dereference_atom_expression_nlve, $.dereference_atom_expression),
 
     __dereference_atom_expression_nlve : $ => seq(
       $.atom_expression_nlve,
-      $._t_pointer
+      '^'
     ),
 
     _or_jump_atom_expression : $ => choice(
@@ -2865,19 +2975,19 @@ module.exports = grammar({
 
     or_return_atom_expression : $ => seq(
       $.atom_expression,
-      $._kw_or_return,
+      'or_return',
     ),
 
     _or_return_atom_expression_nlve : $ => alias($.__or_return_atom_expression_nlve, $.or_return_atom_expression),
 
     __or_return_atom_expression_nlve : $ => seq(
       $.atom_expression_nlve,
-      $._kw_or_return,
+      'or_return',
     ),
 
     or_continue_atom_expression : $ => seq(
       $.atom_expression,
-      $._kw_or_continue,
+      'or_continue',
       optional($.identifier),
     ),
 
@@ -2885,13 +2995,13 @@ module.exports = grammar({
 
     __or_continue_atom_expression_nlve : $ => seq(
       $.atom_expression_nlve,
-      $._kw_or_continue,
+      'or_continue',
       optional($.identifier),
     ),
 
     or_break_atom_expression : $ => seq(
       $.atom_expression,
-      $._kw_or_break,
+      'or_break',
       optional($.identifier),
     ),
 
@@ -2899,7 +3009,7 @@ module.exports = grammar({
 
     __or_break_atom_expression_nlve : $ => seq(
       $.atom_expression_nlve,
-      $._kw_or_break,
+      'or_break',
       optional($.identifier),
     ),
 
@@ -2930,9 +3040,9 @@ module.exports = grammar({
     ),
 
     _paren_literal_type : $ => seq(
-      $._t_openparen,
+      '(',
       $._literal_type,
-      $._t_closeparen,
+      ')',
     ),
 
     directive_with_literal_type : $ => seq(
@@ -2941,7 +3051,7 @@ module.exports = grammar({
     ),
 
     _literal_type_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._literal_type_directive_name,
     ),
 
@@ -2959,12 +3069,12 @@ module.exports = grammar({
     // operands
 
     _field_prefix : $ => choice(
-      alias($._kw_using, $.using),
+      alias('using', $.using),
       alias($._field_prefix_directive, $.directive),
     ),
 
     _field_prefix_directive : $ => seq(
-      $._t_hash,
+      '#',
       $._field_prefix_directive_name,
     ),
 
@@ -3010,24 +3120,24 @@ module.exports = grammar({
 
     package_type : $ => prec('package_type', seq(
       $.identifier,
-      $._t_period,
+      '.',
       $.identifier,
     )),
 
     instantiated_type : $ => prec('instantiated_type', seq(
       $.identifier,
-      $._t_openparen,
+      '(',
       $._rhs_expression_list_trailing,
-      $._t_closeparen,
+      ')',
     )),
 
     instantiated_package_type : $ => prec('instantiated_package_type', seq(
       $.identifier,
-      $._t_period,
+      '.',
       $.identifier,
-      $._t_openparen,
+      '(',
       $._rhs_expression_list_trailing,
-      $._t_closeparen,
+      ')',
     )),
 
     _ternary_type : $ => choice(
@@ -3036,26 +3146,26 @@ module.exports = grammar({
     ),
 
     _paren_ternary_type : $ => seq(
-      $._t_openparen,
+      '(',
       $._ternary_type,
-      $._t_closeparen,
+      ')',
     ),
 
     __ternary_type : $ => seq(
       alias($._obvious_type, $.on_true),
-      $._kw_when,
+      'when',
       // expr_level > 0
       alias($.rhs_expression, $.cond),
-      $._kw_else,
+      'else',
       alias($.type, $.on_false)
     ),
 
     // parse_type
     _type_maybe_in_parentheses : $ => choice(
       seq(
-        $._t_openparen,
+        '(',
         $._type_maybe_in_parentheses,
-        $._t_closeparen
+        ')'
       ),
       $.type,
     ),
@@ -3063,10 +3173,10 @@ module.exports = grammar({
     // krnowak: values
 
     literal_value : $ => seq(
-      $._t_openbrace,
+      '{',
       // TODO: expr_level = 0
       optional($._value_element_list),
-      $._t_closebrace,
+      '}',
     ),
 
     _value_element_list : $ => repeatComma1Trailing($, $._value_element),
@@ -3078,7 +3188,7 @@ module.exports = grammar({
 
     key_value : $ => seq(
       $._value,
-      $._t_eq,
+      '=',
       $._value,
     ),
 
@@ -3128,37 +3238,37 @@ module.exports = grammar({
     ),
 
     _field_identifier_list_sep : $ => seq(
-      $._t_comma,
+      ',',
       optional($.field_prefixes),
     ),
 
     // krnowak: misc
 
     _call_paren_part : $ => seq(
-      $._t_openparen,
+      '(',
       optional($._call_arg_list),
-      $._t_closeparen,
+      ')',
     ),
 
     _call_arg_list : $ => repeatComma1Trailing($, $._call_arg),
 
     _call_arg : $ => choice(
       seq(
-        optional($._t_ellipsis),
+        optional('..'),
         // TODO: expr_level = 0
         $.rhs_expression,
       ),
       seq(
         $.identifier,
         optional(seq(
-          $._t_eq,
+          '=',
           $._value,
         )),
       ),
     ),
 
     _statement_separator : $ => choice(
-      $._t_semicolon,
+      ';',
       $._implicit_semicolon,
       $._wide_implicit_semicolon,
     ),
@@ -3210,7 +3320,7 @@ module.exports = grammar({
       $.escape_sequence,
     )),
 
-
+    /*
     _kw_break : $ => alias($.__kw_break, 'break'),
     _kw_context : $ => alias($.__kw_context, 'context'),
     _kw_continue : $ => alias($.__kw_continue, 'continue'),
@@ -3308,7 +3418,23 @@ module.exports = grammar({
     _t_subeq : $ => alias($.__t_subeq, '-='),
     _t_xor : $ => alias($.__t_xor, '~'),
     _t_xoreq : $ => alias($.__t_xoreq, '~='),
+     */
 
+    // for some reason, doing "alias('something', $.stuff)" is not
+    // making 'something' available to highlighting, _m_ stands for
+    // missing
+    _m_not_in : _ => 'not_in',
+    _m_or_else : _ => 'or_else',
+    _m_andnot : _ => '&~',
+    _m_cmpand : _ => '&&',
+    _m_cmpeq : _ => '==',
+    _m_cmpor : _ => '||',
+    _m_gt : _ => '>',
+    _m_gteq : _ => '>=',
+    _m_lt : _ => '<',
+    _m_lteq : _ => '<=',
+    _m_modmod : _ => '%%',
+    _m_noteq : _ => '!=',
 
   }
 });
@@ -3316,30 +3442,30 @@ module.exports = grammar({
 function repeatComma1Trailing(dollar, rule) {
   return repeatSep1Trailing(
     rule,
-    dollar._t_comma,
-    dollar._t_comma,
+    ',', //dollar._t_comma,
+    ',', //dollar._t_comma,
   );
 }
 
 function repeatCommaTrailing(dollar, rule) {
   return repeatSepTrailing(
     rule,
-    dollar._t_comma,
-    dollar._t_comma,
+    ',', //dollar._t_comma,
+    ',', //dollar._t_comma,
   );
 }
 
 function repeatComma1(dollar, rule) {
   return repeatSep1(
     rule,
-    dollar._t_comma,
+    ',', //dollar._t_comma,
   );
 }
 
 function repeatComma(dollar, rule) {
   return repeatSep(
     rule,
-    dollar._t_comma,
+    ',', //dollar._t_comma,
   );
 }
 
@@ -3374,6 +3500,7 @@ function binOpPrecs(dollar, flags) {
     // a pita - basically would need to fork all the expressions, even
     // atom ones, so the parentheses_expression would keep the "no
     // range operators" flag.
+    /*
     [dollar._t_rangefull, 2],
     [dollar._t_rangehalf, 2],
     [dollar._kw_or_else, 1],
@@ -3397,11 +3524,35 @@ function binOpPrecs(dollar, flags) {
     [dollar._t_shr, 7],
     [dollar._t_sub, 6],
     [dollar._t_xor, 6],
+    */
+    ['..=', 2],
+    ['..<', 2],
+    [dollar._m_or_else, 1],
+    ['+', 6],
+    ['&', 7],
+    [dollar._m_andnot, 7],
+    [dollar._m_cmpand, 4],
+    [dollar._m_cmpeq, 5],
+    [dollar._m_noteq, 5],
+    [dollar._m_cmpor, 3],
+    [dollar._m_gt, 5],
+    [dollar._m_gteq, 5],
+    [dollar._m_lt, 5],
+    [dollar._m_lteq, 5],
+    ['%', 7],
+    [dollar._m_modmod, 7],
+    ['*', 7],
+    ['|', 6],
+    ['/', 7],
+    ['<<', 7],
+    ['>>', 7],
+    ['-', 6],
+    ['~', 6],
   ];
   if ((flags & NO_IN_OPERATORS) == 0) {
     bin_op_precs.push(
-      [dollar._kw_in, 6],
-      [dollar._kw_not_in, 6],
+      ['in', 6],
+      [dollar._m_not_in, 6],
     );
   }
   return bin_op_precs;
