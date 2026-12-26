@@ -1,0 +1,141 @@
+====================
+Return statement with trailing comma
+====================
+
+package foo
+
+{
+  return a, b,
+}
+
+{
+  return a,
+         b,
+}
+
+{ return a, b, }
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (block_statement
+    (return_statement
+      (identifier)
+      (identifier)))
+  (block_statement
+    (return_statement
+      (identifier)
+      (identifier)))
+  (block_statement
+    (return_statement
+      (identifier)
+      (identifier))))
+
+====================
+Some multiline ternary expression
+====================
+
+package foo
+
+x := 1 \
+if c else 2.5
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (var_declaration
+    (names
+      (identifier))
+    (values
+      (ternary_if_expression
+        (on_true
+          (integer))
+        (cond
+          (identifier))
+        (on_false
+          (float))))))
+
+====================
+Procedure literals vs types + blocks
+====================
+
+package foo
+
+a :: proc() {}
+a :: proc()
+{}
+a :: proc()
+
+{}
+
+a :: proc() -> ! {}
+a :: proc() -> !
+{}
+a :: proc() -> !
+
+{}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_literal
+        (procedure_type
+          (parameters))
+        (block_statement))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_literal
+        (procedure_type
+          (parameters))
+        (block_statement))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters))))
+  (block_statement)
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_literal
+        (procedure_type
+          (parameters)
+          (procedure_results
+            (diverging)))
+        (block_statement))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_literal
+        (procedure_type
+          (parameters)
+          (procedure_results
+            (diverging)))
+        (block_statement))))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters)
+        (procedure_results
+          (diverging)))))
+  (block_statement))
