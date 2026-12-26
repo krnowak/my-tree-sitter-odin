@@ -984,6 +984,65 @@ p :: #type proc()
           (parameters))))))
 
 ====================
+All field prefixes
+====================
+
+package foo
+
+p :: proc(using foo, #by_ptr a, #any_int int, #c_vararg foo, #const bar, #no_alias #no_broadcast stuff, #soa_split #subtype arg)
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (const_declaration
+    (names
+      (identifier))
+    (values
+      (procedure_type
+        (parameters
+          (field
+            (field_prefixes
+              (using))
+            (identifier))
+          (field
+            (field_prefixes
+              (directive
+                (d_by_ptr)))
+            (identifier))
+          (field
+            (field_prefixes
+              (directive
+                (d_any_int)))
+            (identifier))
+          (field
+            (field_prefixes
+              (directive
+                (d_c_vararg)))
+            (identifier))
+          (field
+            (field_prefixes
+              (directive
+                (d_const)))
+            (identifier))
+          (field
+            (field_prefixes
+              (directive
+                (d_no_alias))
+              (directive
+                (d_no_broadcast)))
+            (identifier))
+          (field
+            (field_prefixes
+              (directive
+                (d_soa_split))
+              (directive
+                (d_subtype)))
+            (identifier)))))))
+
+====================
 Polymorphic procedure types
 ====================
 
