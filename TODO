@@ -1,5 +1,3 @@
-- Write corpus tests and adjust grammar so it does not look horrible
-
 - tests:
 
   - "return a, b," probably only works if followed up by explicit semicolon or closing brace
@@ -9,18 +7,8 @@
     if c else 2
   - expression chains (call atom expression is a followup of a set of other atom expressions)
 
-- types
-
-  - either drop the obvious type stuff in favor of operands or
-
-  - use right associativity for instantiated type, instantiated package type and package type instead of precedences
-
-    - my understanding is that right associativity causes the parser to pick the longest match, so instantiated package type would be preferred over package type followed by call atom expression and stuff like that
-
 - named literal values:
 
   - is odin not allowing bit fields an omission or on purpose?
 
     - https://github.com/odin-lang/Odin/pull/8967
-
--
