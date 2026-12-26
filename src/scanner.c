@@ -1037,7 +1037,16 @@ odin_scanner_scan(OdinScanner *scanner, TSLexer *lexer, const bool *valid_symbol
     } // end lookahead == \n
 
     ODIN_SKIP_WHITESPACE_OR_RETF(lexer, ODIN_SKIP_NEWLINES);
-    ODIN_RETF_ON_EOF(lexer);
+    if (odin_eof(lexer)) {
+      if (valid_symbols[ODIN_IMPLICIT_SEMICOLON] &&
+          !scanner->added_semicolon_at_eof) {
+        LOG_LEXER(lexer, "adding implicit semicolon at eof");
+        lexer->result_symbol = ODIN_IMPLICIT_SEMICOLON;
+        scanner->added_semicolon_at_eof = true;
+        return true;
+      }
+      return false;
+    }
 
     // Insert an empty implicit newline if we find a closing brace. I
     // don't like empty tokens, but eh. This is to allow snippets

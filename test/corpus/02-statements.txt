@@ -581,6 +581,7 @@ package foo
 return
 return a
 return a, b
+return a, b,
 
 ---
 
@@ -590,6 +591,9 @@ return a, b
       (identifier)))
   (return_statement)
   (return_statement
+    (identifier))
+  (return_statement
+    (identifier)
     (identifier))
   (return_statement
     (identifier)
