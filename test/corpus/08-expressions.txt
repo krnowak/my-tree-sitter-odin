@@ -2704,3 +2704,385 @@ for a = #partial (foo{}); foo {}
     (for_cond
       (identifier))
     (block_statement)))
+
+====================
+Binary expressions
+====================
+
+package foo
+
+a ..= b = a ..< b
+if a or_else b = a + b; foo {}
+for a & b = a &~ b; foo {}
+
+a && b
+a == b
+a != b
+a || b
+a > b
+a >= b
+a < b
+a <= b
+a % b
+a %% b
+a * b
+a | b
+a / b
+a << b
+a >> b
+a - b
+a ~ b
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (binary_expression
+        (identifier)
+        (op)
+        (identifier)))
+    (op)
+    (rhs_expressions
+      (binary_expression
+        (identifier)
+        (op)
+        (identifier))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (binary_expression
+            (identifier)
+            (op)
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (binary_expression
+            (identifier)
+            (op)
+            (identifier)))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (binary_expression
+            (identifier)
+            (op)
+            (identifier)))
+        (op)
+        (rhs_expressions
+          (binary_expression
+            (identifier)
+            (op)
+            (identifier)))))
+    (for_cond
+      (identifier))
+    (block_statement))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (op)
+      (identifier))))
+
+====================
+Ternary expressions
+====================
+
+package foo
+
+1 if b else 0.1 = 1 if b else 0.1
+1 when b else 0.1 = 1 when b else 0.1
+a ? 1 : 0.1 = a ? 1 : 0.1
+if 1 if b else 0.1 = 1 if b else 0.1; foo {}
+if 1 when b else 0.1 = 1 when b else 0.1; foo {}
+if a ? 1 : 0.1 = a ? 1 : 0.1; foo {}
+for 1 if b else 0.1 = 1 if b else 0.1; foo {}
+for 1 when b else 0.1 = 1 when b else 0.1; foo {}
+for a ? 1 : 0.1 = a ? 1 : 0.1; foo {}
+
+---
+
+(source_file
+  (package
+    (package_name
+      (identifier)))
+  (assign_statement
+    (lhs_expressions
+      (ternary_if_expression
+        (on_true
+          (integer))
+        (cond
+          (identifier))
+        (on_false
+          (float))))
+    (op)
+    (rhs_expressions
+      (ternary_if_expression
+        (on_true
+          (integer))
+        (cond
+          (identifier))
+        (on_false
+          (float)))))
+  (assign_statement
+    (lhs_expressions
+      (ternary_when_expression
+        (on_true
+          (integer))
+        (cond
+          (identifier))
+        (on_false
+          (float))))
+    (op)
+    (rhs_expressions
+      (ternary_when_expression
+        (on_true
+          (integer))
+        (cond
+          (identifier))
+        (on_false
+          (float)))))
+  (assign_statement
+    (lhs_expressions
+      (ternary_c_expression
+        (cond
+          (identifier))
+        (on_true
+          (integer))
+        (on_false
+          (float))))
+    (op)
+    (rhs_expressions
+      (ternary_c_expression
+        (cond
+          (identifier))
+        (on_true
+          (integer))
+        (on_false
+          (float)))))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (ternary_if_expression
+            (on_true
+              (integer))
+            (cond
+              (identifier))
+            (on_false
+              (float))))
+        (op)
+        (rhs_expressions
+          (ternary_if_expression
+            (on_true
+              (integer))
+            (cond
+              (identifier))
+            (on_false
+              (float))))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (ternary_when_expression
+            (on_true
+              (integer))
+            (cond
+              (identifier))
+            (on_false
+              (float))))
+        (op)
+        (rhs_expressions
+          (ternary_when_expression
+            (on_true
+              (integer))
+            (cond
+              (identifier))
+            (on_false
+              (float))))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (if_statement
+    (if_init
+      (assign_statement
+        (lhs_expressions
+          (ternary_c_expression
+            (cond
+              (identifier))
+            (on_true
+              (integer))
+            (on_false
+              (float))))
+        (op)
+        (rhs_expressions
+          (ternary_c_expression
+            (cond
+              (identifier))
+            (on_true
+              (integer))
+            (on_false
+              (float))))))
+    (if_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (ternary_if_expression
+            (on_true
+              (integer))
+            (cond
+              (identifier))
+            (on_false
+              (float))))
+        (op)
+        (rhs_expressions
+          (ternary_if_expression
+            (on_true
+              (integer))
+            (cond
+              (identifier))
+            (on_false
+              (float))))))
+    (for_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (ternary_when_expression
+            (on_true
+              (integer))
+            (cond
+              (identifier))
+            (on_false
+              (float))))
+        (op)
+        (rhs_expressions
+          (ternary_when_expression
+            (on_true
+              (integer))
+            (cond
+              (identifier))
+            (on_false
+              (float))))))
+    (for_cond
+      (identifier))
+    (block_statement))
+  (for_statement
+    (for_init
+      (assign_statement
+        (lhs_expressions
+          (ternary_c_expression
+            (cond
+              (identifier))
+            (on_true
+              (integer))
+            (on_false
+              (float))))
+        (op)
+        (rhs_expressions
+          (ternary_c_expression
+            (cond
+              (identifier))
+            (on_true
+              (integer))
+            (on_false
+              (float))))))
+    (for_cond
+      (identifier))
+    (block_statement))
+)

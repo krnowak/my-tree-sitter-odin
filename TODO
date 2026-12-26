@@ -23,6 +23,4 @@
 
     - https://github.com/odin-lang/Odin/pull/8967
 
-  - filter through directive with type, probably not every type there is treated as a literal one
-
-  - parentheses expression is too wide for a literal type
+-

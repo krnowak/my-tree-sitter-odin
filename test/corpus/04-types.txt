@@ -423,18 +423,24 @@ un : (uint when (a == b) else
     (names
       (identifier))
     (ternary_type
-      (identifier)
-      (parentheses_expression
-        (binary_expression
-          (identifier)
-          (op)
-          (identifier)))
-      (ternary_type
-        (identifier)
-        (binary_expression
-          (identifier)
-          (op)
-          (integer))
-        (identifier)))
+      (on_true
+        (identifier))
+      (cond
+        (parentheses_expression
+          (binary_expression
+            (identifier)
+            (op)
+            (identifier))))
+      (on_false
+        (ternary_type
+          (on_true
+            (identifier))
+          (cond
+            (binary_expression
+              (identifier)
+              (op)
+              (integer)))
+          (on_false
+            (identifier)))))
     (values
       (uninit))))

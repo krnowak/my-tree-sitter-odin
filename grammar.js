@@ -577,7 +577,6 @@ module.exports = grammar({
     ],
     // For types:
     [
-      'ternary_type',
       'instantiated_package_type',
       'package_type',
       'instantiated_type',
@@ -1280,141 +1279,219 @@ module.exports = grammar({
     lhs_expression : $ => choice(
       $.lhs_unary_expression,
       alias($.lhs_binary_expression, $.binary_expression),
-      alias($.lhs_ternary_expression, $.ternary_expression),
+      $._lhs_ternary_expression,
     ),
 
     rhs_expression : $ => choice(
       $.rhs_unary_expression,
       alias($.rhs_binary_expression, $.binary_expression),
-      alias($.rhs_ternary_expression, $.ternary_expression),
+      $._rhs_ternary_expression,
     ),
 
     lhs_expression_cc : $ => choice(
       $.lhs_unary_expression_cc,
       alias($.lhs_binary_expression_cc, $.binary_expression),
-      alias($.lhs_ternary_expression_cc, $.ternary_expression),
+      $._lhs_ternary_expression_cc,
     ),
 
     rhs_expression_cc : $ => choice(
       $.rhs_unary_expression_cc,
       alias($.rhs_binary_expression_cc, $.binary_expression),
-      alias($.rhs_ternary_expression_cc, $.ternary_expression),
+      $._rhs_ternary_expression_cc,
     ),
 
     lhs_expression_cc_nie : $ => choice(
       $.lhs_unary_expression_cc,
       alias($.lhs_binary_expression_cc_nie, $.binary_expression),
-      alias($.lhs_ternary_expression_cc_nie, $.ternary_expression),
+      $._lhs_ternary_expression_cc_nie,
     ),
 
     rhs_expression_cc_nie : $ => choice(
       $.rhs_unary_expression_cc,
       alias($.rhs_binary_expression_cc_nie, $.binary_expression),
-      alias($.rhs_ternary_expression_cc_nie, $.ternary_expression),
+      $._rhs_ternary_expression_cc_nie,
     ),
 
     // ternary expressions
 
-    lhs_ternary_expression : $ => prec.right('binary', choice(
-      seq(
-        $.lhs_expression,
-        choice($._kw_if, $._kw_when),
-        $.lhs_expression,
-        $._kw_else,
-        $.lhs_expression,
-      ),
-      seq(
-        $.lhs_expression,
-        $._t_question,
-        $.lhs_expression,
-        $._t_colon,
-        $.lhs_expression,
-      ),
+    _lhs_ternary_expression : $ => choice(
+      alias($._lhs_ternary_if_expression, $.ternary_if_expression),
+      alias($._lhs_ternary_c_expression, $.ternary_c_expression),
+      alias($._lhs_ternary_when_expression, $.ternary_when_expression),
+    ),
+
+    _lhs_ternary_if_expression : $ => prec.right(seq(
+      alias($.lhs_expression, $.on_true),
+      $._kw_if,
+      alias($.lhs_expression, $.cond),
+      $._kw_else,
+      alias($.lhs_expression, $.on_false),
     )),
 
-    rhs_ternary_expression : $ => prec.right('binary', choice(
-      seq(
-        $.rhs_expression,
-        choice($._kw_if, $._kw_when),
-        $.rhs_expression,
-        $._kw_else,
-        $.rhs_expression,
-      ),
-      seq(
-        $.rhs_expression,
-        $._t_question,
-        $.rhs_expression,
-        $._t_colon,
-        $.rhs_expression,
-      ),
+    _lhs_ternary_c_expression : $ => prec.right(seq(
+      alias($.lhs_expression, $.cond),
+      $._t_question,
+      alias($.lhs_expression, $.on_true),
+      $._t_colon,
+      alias($.lhs_expression, $.on_false),
     )),
 
-    lhs_ternary_expression_cc : $ => prec.right('binary', choice(
-      seq(
-        $.lhs_expression_cc,
-        choice($._kw_if, $._kw_when),
-        $.lhs_expression_cc,
-        $._kw_else,
-        $.lhs_expression_cc,
-      ),
-      seq(
-        $.lhs_expression_cc,
-        $._t_question,
-        $.lhs_expression_cc,
-        $._t_colon,
-        $.lhs_expression_cc,
-      ),
+    _lhs_ternary_when_expression : $ => prec.right(seq(
+      alias($.lhs_expression, $.on_true),
+      $._kw_when,
+      alias($.lhs_expression, $.cond),
+      $._kw_else,
+      alias($.lhs_expression, $.on_false),
     )),
 
-    rhs_ternary_expression_cc : $ => prec.right('binary', choice(
-      seq(
-        $.rhs_expression_cc,
-        choice($._kw_if, $._kw_when),
-        $.rhs_expression_cc,
-        $._kw_else,
-        $.rhs_expression_cc,
-      ),
-      seq(
-        $.rhs_expression_cc,
-        $._t_question,
-        $.rhs_expression_cc,
-        $._t_colon,
-        $.rhs_expression_cc,
-      ),
+    _rhs_ternary_expression : $ => choice(
+      alias($._rhs_ternary_if_expression, $.ternary_if_expression),
+      alias($._rhs_ternary_c_expression, $.ternary_c_expression),
+      alias($._rhs_ternary_when_expression, $.ternary_when_expression),
+    ),
+
+    _rhs_ternary_if_expression : $ => prec.right(seq(
+      alias($.rhs_expression, $.on_true),
+      $._kw_if,
+      alias($.rhs_expression, $.cond),
+      $._kw_else,
+      alias($.rhs_expression, $.on_false),
     )),
 
-    lhs_ternary_expression_cc_nie : $ => prec.right('binary', choice(
-      seq(
-        $.lhs_expression_cc_nie,
-        choice($._kw_if, $._kw_when),
-        $.lhs_expression_cc_nie,
-        $._kw_else,
-        $.lhs_expression_cc_nie,
-      ),
-      seq(
-        $.lhs_expression_cc_nie,
-        $._t_question,
-        $.lhs_expression_cc_nie,
-        $._t_colon,
-        $.lhs_expression_cc_nie,
-      ),
+    _rhs_ternary_c_expression : $ => prec.right(seq(
+      alias($.rhs_expression, $.cond),
+      $._t_question,
+      alias($.rhs_expression, $.on_true),
+      $._t_colon,
+      alias($.rhs_expression, $.on_false),
     )),
 
-    rhs_ternary_expression_cc_nie : $ => prec.right('binary', choice(
-      seq(
-        $.rhs_expression_cc_nie,
-        choice($._kw_if, $._kw_when),
-        $.rhs_expression_cc_nie,
-        $._kw_else,
-        $.rhs_expression_cc_nie,
-      ),
-      seq(
-        $.rhs_expression_cc_nie,
-        $._t_question,
-        $.rhs_expression_cc_nie,
-        $._t_colon,
-        $.rhs_expression_cc_nie,
-      ),
+    _rhs_ternary_when_expression : $ => prec.right(seq(
+      alias($.rhs_expression, $.on_true),
+      $._kw_when,
+      alias($.rhs_expression, $.cond),
+      $._kw_else,
+      alias($.rhs_expression, $.on_false),
+    )),
+
+    _lhs_ternary_expression_cc : $ => choice(
+      alias($._lhs_ternary_if_expression_cc, $.ternary_if_expression),
+      alias($._lhs_ternary_c_expression_cc, $.ternary_c_expression),
+      alias($._lhs_ternary_when_expression_cc, $.ternary_when_expression),
+    ),
+
+    _lhs_ternary_if_expression_cc : $ => prec.right(seq(
+      alias($.lhs_expression_cc, $.on_true),
+      $._kw_if,
+      alias($.lhs_expression_cc, $.cond),
+      $._kw_else,
+      alias($.lhs_expression_cc, $.on_false),
+    )),
+
+    _lhs_ternary_c_expression_cc : $ => prec.right(seq(
+      alias($.lhs_expression_cc, $.cond),
+      $._t_question,
+      alias($.lhs_expression_cc, $.on_true),
+      $._t_colon,
+      alias($.lhs_expression_cc, $.on_false),
+    )),
+
+    _lhs_ternary_when_expression_cc : $ => prec.right(seq(
+      alias($.lhs_expression_cc, $.on_true),
+      $._kw_when,
+      alias($.lhs_expression_cc, $.cond),
+      $._kw_else,
+      alias($.lhs_expression_cc, $.on_false),
+    )),
+
+    _rhs_ternary_expression_cc : $ => choice(
+      alias($._rhs_ternary_if_expression_cc, $.ternary_if_expression),
+      alias($._rhs_ternary_c_expression_cc, $.ternary_c_expression),
+      alias($._rhs_ternary_when_expression_cc, $.ternary_when_expression),
+    ),
+
+    _rhs_ternary_if_expression_cc : $ => prec.right(seq(
+      alias($.rhs_expression_cc, $.on_true),
+      $._kw_if,
+      alias($.rhs_expression_cc, $.cond),
+      $._kw_else,
+      alias($.rhs_expression_cc, $.on_false),
+    )),
+
+    _rhs_ternary_c_expression_cc : $ => prec.right(seq(
+      alias($.rhs_expression_cc, $.cond),
+      $._t_question,
+      alias($.rhs_expression_cc, $.on_true),
+      $._t_colon,
+      alias($.rhs_expression_cc, $.on_false),
+    )),
+
+    _rhs_ternary_when_expression_cc : $ => prec.right(seq(
+      alias($.rhs_expression_cc, $.on_true),
+      $._kw_when,
+      alias($.rhs_expression_cc, $.cond),
+      $._kw_else,
+      alias($.rhs_expression_cc, $.on_false),
+    )),
+
+    _lhs_ternary_expression_cc_nie : $ => choice(
+      alias($._lhs_ternary_if_expression_cc_nie, $.ternary_if_expression),
+      alias($._lhs_ternary_c_expression_cc_nie, $.ternary_c_expression),
+      alias($._lhs_ternary_when_expression_cc_nie, $.ternary_when_expression),
+    ),
+
+    _lhs_ternary_if_expression_cc_nie : $ => prec.right(seq(
+      alias($.lhs_expression_cc_nie, $.on_true),
+      $._kw_if,
+      alias($.lhs_expression_cc_nie, $.cond),
+      $._kw_else,
+      alias($.lhs_expression_cc_nie, $.on_false),
+    )),
+
+    _lhs_ternary_c_expression_cc_nie : $ => prec.right(seq(
+      alias($.lhs_expression_cc_nie, $.cond),
+      $._t_question,
+      alias($.lhs_expression_cc_nie, $.on_true),
+      $._t_colon,
+      alias($.lhs_expression_cc_nie, $.on_false),
+    )),
+
+    _lhs_ternary_when_expression_cc_nie : $ => prec.right(seq(
+      alias($.lhs_expression_cc_nie, $.on_true),
+      $._kw_when,
+      alias($.lhs_expression_cc_nie, $.cond),
+      $._kw_else,
+      alias($.lhs_expression_cc_nie, $.on_false),
+    )),
+
+    _rhs_ternary_expression_cc_nie : $ => choice(
+      alias($._rhs_ternary_if_expression_cc_nie, $.ternary_if_expression),
+      alias($._rhs_ternary_c_expression_cc_nie, $.ternary_c_expression),
+      alias($._rhs_ternary_when_expression_cc_nie, $.ternary_when_expression),
+    ),
+
+    _rhs_ternary_if_expression_cc_nie : $ => prec.right(seq(
+      alias($.rhs_expression_cc_nie, $.on_true),
+      $._kw_if,
+      alias($.rhs_expression_cc_nie, $.cond),
+      $._kw_else,
+      alias($.rhs_expression_cc_nie, $.on_false),
+    )),
+
+    _rhs_ternary_c_expression_cc_nie : $ => prec.right(seq(
+      alias($.rhs_expression_cc_nie, $.cond),
+      $._t_question,
+      alias($.rhs_expression_cc_nie, $.on_true),
+      $._t_colon,
+      alias($.rhs_expression_cc_nie, $.on_false),
+    )),
+
+    _rhs_ternary_when_expression_cc_nie : $ => prec.right(seq(
+      alias($.rhs_expression_cc_nie, $.on_true),
+      $._kw_when,
+      alias($.rhs_expression_cc_nie, $.cond),
+      $._kw_else,
+      alias($.rhs_expression_cc_nie, $.on_false),
     )),
 
     // binary expressions
@@ -2905,8 +2982,8 @@ module.exports = grammar({
 
     // parse_type_or_ident, a subset of atom expression
     type : $ => prec.right(choice(
-      prec('obvious_type', $._obvious_type),
-      prec('ternary_type', alias($._ternary_type, $.ternary_type)),
+      $._obvious_type,
+      alias($._ternary_type, $.ternary_type),
     )),
 
     _obvious_type : $ => prec('obvious_type', choice(
@@ -2950,10 +3027,10 @@ module.exports = grammar({
       $._t_closeparen,
     )),
 
-    _ternary_type : $ => prec('ternary_type', choice(
+    _ternary_type : $ => choice(
       $._paren_ternary_type,
       $.__ternary_type,
-    )),
+    ),
 
     _paren_ternary_type : $ => seq(
       $._t_openparen,
@@ -2962,12 +3039,12 @@ module.exports = grammar({
     ),
 
     __ternary_type : $ => seq(
-      $._obvious_type,
+      alias($._obvious_type, $.on_true),
       $._kw_when,
       // expr_level > 0
-      $.rhs_expression,
+      alias($.rhs_expression, $.cond),
       $._kw_else,
-      $.type,
+      alias($.type, $.on_false)
     ),
 
     // parse_type
