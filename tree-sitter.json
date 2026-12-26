@@ -10,7 +10,8 @@
         "odin"
       ],
       "injection-regex": "^odin$",
-      "class-name": "TreeSitterOdin"
+      "class-name": "TreeSitterOdin",
+      "highlights": "queries/highlights.scm"
     }
   ],
   "metadata": {

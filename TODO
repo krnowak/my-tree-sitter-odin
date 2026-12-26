@@ -2,6 +2,14 @@
 
   - expression chains (call atom expression is a followup of a set of other atom expressions)
 
+- generated file size:
+
+  - see if replacing __t_question and _t_question with '?' (and same
+    for the rest) will reduce the size of generated parser.c
+
+    - adding aliases blew the size of the file by another 10mb and the
+      size of built library by 3mb, crazy
+
 - named literal values:
 
   - is odin not allowing bit fields an omission or on purpose?
